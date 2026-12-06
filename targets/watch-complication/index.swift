@@ -4,7 +4,7 @@ import WidgetKit
 // Watch face complications. The watch app saves the iPhone's summary to the App Group
 // (targets/watch/index.swift); the timeline works out each hour itself, so recovery keeps
 // counting down while the phone is away.
-private let lime = Color(red: 0xC8 / 255, green: 0xFA / 255, blue: 0x3C / 255)
+private let cobalt = Color(red: 0xAA / 255, green: 0xB8 / 255, blue: 0xFF / 255)
 
 struct Entry: TimelineEntry {
   let date: Date
@@ -61,7 +61,7 @@ struct ComplicationView: View {
       Text(percentText)
     }
     .gaugeStyle(.accessoryCircularCapacity)
-    .tint(lime)
+    .tint(cobalt)
     .accessibilityLabel(entry.recovery.map { "\($0.percent)% recovered" } ?? "Muscle Pal")
   }
 
@@ -70,7 +70,7 @@ struct ComplicationView: View {
       .font(.title3)
       .widgetLabel {
         Gauge(value: percent, in: 0...100) { Text("") } currentValueLabel: { Text(percentText) }
-          .tint(lime)
+          .tint(cobalt)
       }
   }
 
@@ -80,7 +80,7 @@ struct ComplicationView: View {
 
   private var rectangular: some View {
     VStack(alignment: .leading, spacing: 1) {
-      Text("Muscle Pal").font(.headline).foregroundStyle(lime).widgetAccentable()
+      Text("Muscle Pal").font(.headline).foregroundStyle(cobalt).widgetAccentable()
       if let recovery = entry.recovery {
         Text("\(recovery.percent)% recovered").font(.body.weight(.semibold))
         Text(recovery.resting.isEmpty ? "All muscles ready" : recovery.resting.map(\.name).joined(separator: ", "))

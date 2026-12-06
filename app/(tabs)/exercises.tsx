@@ -112,7 +112,7 @@ function ExerciseCard({
         />
         {done && (
           <View style={styles.today}>
-            <Icon name="checkmark" size={13} color={colors.accent} />
+            <Icon name="checkmark" size={13} color="#AAB8FF" />
             {/* Always light: the badge is a dark chip on the white poster in both themes. */}
             <Text style={[s.caption, { color: "#FFFFFF" }]}>Today</Text>
           </View>

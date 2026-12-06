@@ -22,12 +22,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors, useScheme } from "../theme";
 import { s, type IconName } from "./ui";
 import { motion } from "./motion";
-/** `icon` (e.g. a trophy for a new best) shows in lime before the text. */
+/** `icon` (e.g. a trophy for a new best) shows in cobalt before the text. */
 type Message = { text: string; undo: () => void; icon?: IconName };
 /** How long Undo stays available. */
 const visibleMs = 10000;
 const Context = createContext<(message: Message) => void>(() => {});
-/** Thin lime line that runs down while Undo is still available. Hidden with Reduce Motion. */
+/** Thin cobalt line that runs down while Undo is still available. Hidden with Reduce Motion. */
 function Countdown() {
   const reduced = useReducedMotion();
   const left = useSharedValue(1);

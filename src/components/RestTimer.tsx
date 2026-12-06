@@ -22,7 +22,7 @@ import { syncRestNotification } from "../workout/restNotification";
 import { useSettings } from "../storage/store";
 import { colors, themed, useScheme } from "../theme";
 
-/** Lime line that runs down with the rest. Hidden with Reduce Motion. */
+/** CobaltInk line that runs down with the rest. Hidden with Reduce Motion. */
 function RestLine({ timer }: { timer: RestTimer }) {
   const reduced = useReducedMotion();
   const left = useSharedValue(1);
@@ -136,7 +136,7 @@ export function RestControl({ seconds }: { seconds: number }) {
   );
 }
 
-/** Round button that starts (or restarts) the rest timer; its icon turns lime while resting. */
+/** Round button that starts (or restarts) the rest timer; its icon turns cobalt while resting. */
 export function RestStartButton({ seconds }: { seconds: number }) {
   const { timer } = useRestTimer();
   return (

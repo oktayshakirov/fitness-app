@@ -11,6 +11,8 @@ name: M5 onboarding and profile
       - tapOn: Continue
       - tapOn: Pounds
       - tapOn: Continue
+      - assertVisible: Automatic
+      - tapOn: Continue
       - tapOn: Start training
 - scrollUntilVisible:
     element: About recovery

@@ -18,8 +18,8 @@ const tabs = [
 /**
  * The tab bar renders a focused and an unfocused copy of every icon and swaps
  * them instantly, so `focused` never changes for one copy. `active` is the real
- * selection: when it turns on, the focused copy's lime pill springs from 60 %.
- * Opacity stays 1 so the dark active glyph is never left on the dark bar.
+ * selection: when it turns on, the focused copy's cobalt pill springs from 60 %.
+ * Opacity stays 1 so the active glyph is never left on the dark bar.
  */
 function TabIcon({ tab, focused, active }: { tab: (typeof tabs)[number]; focused: boolean; active: boolean }) {
   const color = focused ? colors.onAccent : colors.secondary;
@@ -90,7 +90,7 @@ export default function TabsLayout() {
               style={[
                 StyleSheet.absoluteFill,
                 {
-                  backgroundColor: scheme === "dark" ? "rgba(26,26,28,0.7)" : "rgba(255,255,255,0.72)",
+                  backgroundColor: scheme === "dark" ? "rgba(32,34,40,0.8)" : "rgba(255,255,255,0.72)",
                   borderWidth: scheme === "dark" ? 0 : 1,
                   borderColor: colors.separator,
                   borderRadius: 35,

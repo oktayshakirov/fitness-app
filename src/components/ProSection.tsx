@@ -21,7 +21,7 @@ export function ProSection() {
           <View style={{ gap: 8 }}>
             {perks.map((perk) => (
               <View key={perk} style={[s.row, { gap: 10 }]}>
-                <Icon name="checkmark-circle" size={20} color={colors.accent} />
+                <Icon name="checkmark-circle" size={20} color={colors.accentInk} />
                 <Text style={s.text}>{perk}</Text>
               </View>
             ))}

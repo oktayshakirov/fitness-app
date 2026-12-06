@@ -10,7 +10,7 @@ import { colors } from "../theme";
 
 /**
  * Per-exercise progress as columns, one per session (last 12), drawn with
- * plain views. Emphasis form: the latest session is lime, earlier ones a gray
+ * plain views. Emphasis form: the latest session is cobalt, earlier ones a gray
  * that still clears 3:1 on the card (#6E6E73, validated). Single series, so no
  * legend; columns start at zero, are at most 24 pt wide with 4 pt rounded tops
  * on a hairline baseline. Labels are sparing: the readout and the first/last

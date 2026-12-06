@@ -34,7 +34,7 @@ export const defaults: Settings = {
   weeklyGoal: defaultGoal,
   favorites: [],
   restAlerts: false,
-  appearance: "system",
+  appearance: "light",
   onboarded: false,
 };
 export function parsePreferences(value: unknown): Preferences {
@@ -61,6 +61,6 @@ export function parsePreferences(value: unknown): Preferences {
     weeklyGoal: (goalChoices as readonly number[]).includes(goal) ? goal : defaultGoal,
     favorites: [...new Set(favorites)].slice(0, 500),
     restAlerts: v.restAlerts === true,
-    appearance: v.appearance === "light" || v.appearance === "dark" ? v.appearance : "system",
+    appearance: v.appearance === "system" || v.appearance === "dark" ? v.appearance : defaults.appearance,
   };
 }

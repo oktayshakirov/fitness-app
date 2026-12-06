@@ -23,7 +23,7 @@ no workout tracking, no standalone mode.
 - `src/widget/sync.tsx`: builds the summary (`buildWidgetData`) on every log, settings or Pro change and when
   the app goes to the background. iOS sends it to the watch. Android currently only feeds the home screen
   widgets.
-- Colours: lime `#C8FA3C` on black.
+- Colours: pale cobalt `#AAB8FF` text on graphite `#16181D`.
 
 ## What to build
 

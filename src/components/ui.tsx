@@ -54,7 +54,7 @@ export function Heading({
     </View>
   );
 }
-/** Section header: white title with an optional lime "See all"-style link. */
+/** Section header: white title with an optional cobalt "See all"-style link. */
 export function SectionTitle({
   title,
   action,
@@ -86,7 +86,7 @@ export function Card({
 }: PropsWithChildren<{ style?: StyleProp<ViewStyle> }>) {
   return <View style={[s.card, style]}>{children}</View>;
 }
-/** Round icon badge: lime with a dark glyph, or dim with a lime glyph. */
+/** Round icon badge: cobalt with a white glyph, or dim with a cobalt glyph. */
 export function IconCircle({
   name,
   size = 40,
@@ -112,7 +112,7 @@ export function IconCircle({
       <Icon
         name={name}
         size={size * 0.5}
-        color={color ? colors.onAccent : dim ? colors.accentInk : colors.onAccent}
+        color={color ? colors.onState : dim ? colors.accentInk : colors.onAccent}
       />
     </View>
   );
@@ -191,7 +191,7 @@ export function IconButton({
   color?: string;
   /** For toggles such as a favourite star. */
   selected?: boolean;
-  /** A lime dot on the corner: something behind this button is active, e.g. a search. */
+  /** A cobalt dot on the corner: something behind this button is active, e.g. a search. */
   badge?: boolean;
 }) {
   return (
@@ -236,7 +236,7 @@ export function Button({
   title: string;
   onPress: () => void;
   icon?: IconName;
-  /** Trailing dark circle with an arrow, as on the main call to action. */
+  /** Trailing contrasting circle with an arrow, as on the main call to action. */
   arrow?: boolean;
   secondary?: boolean;
   destructive?: boolean;
@@ -271,7 +271,7 @@ export function Button({
     </PressableScale>
   );
 }
-/** Small lime-on-dim pill for header shortcuts such as "Today" or "Clear". */
+/** Small cobalt-on-dim pill for header shortcuts such as "Today" or "Clear". */
 export function PillButton({
   title,
   label,
@@ -369,7 +369,7 @@ export function Chip({
     </PressableScale>
   );
 }
-/** Label whose colour follows the sliding pill: dark on lime, grey elsewhere. */
+/** Label whose colour follows the sliding pill: white on cobalt, grey elsewhere. */
 function SegmentLabel({
   title,
   index,
@@ -403,7 +403,7 @@ function SegmentLabel({
     </Animated.Text>
   );
 }
-/** Pill segmented control; a lime pill slides to the selected segment. */
+/** Pill segmented control; a cobalt pill slides to the selected segment. */
 export function Segmented<T extends string>({
   options,
   value,
@@ -450,7 +450,7 @@ export function Segmented<T extends string>({
               void Haptics.selectionAsync();
               onChange(option.value);
             }}
-            // Until measured there is no pill, so the segment itself is lime.
+            // Until measured there is no pill, so the segment itself is cobalt.
             style={[s.segment, selected && !segment && { backgroundColor: colors.accent }]}
           >
             <SegmentLabel title={option.title} index={i} segment={segment} x={x} selected={selected} />

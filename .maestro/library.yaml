@@ -77,4 +77,5 @@ name: M1 and M2 native smoke
 - scrollUntilVisible:
     element: "Credits & licences.*"
     direction: DOWN
+    timeout: 45000
 - takeScreenshot: credits

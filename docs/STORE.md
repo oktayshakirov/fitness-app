@@ -16,7 +16,7 @@ accounts or listings exist yet (MVP rule: no accounts or submissions without Okt
 - **Contact email:** muscle-pal@oktayshakirov.com.
 - **Privacy page:** https://oktayshakirov.com/privacy-policy/muscle-pal.html, in the portfolio repo
   with the other apps. Update it before any version with ads or purchases ships.
-- **Icon:** the chest logo in `assets/brand/chest-identity`. `swift scripts/make_brand_assets.swift`
+- **Icon:** a mid-squat frame from the Blender pipeline with an orbit ring on cobalt. `swift scripts/make_brand_assets.swift`
   builds the app icon, Android layers, splash and favicon from it.
 - **Pricing:** free with ads; Muscle Pal Pro at €2.99/month or €29.99 lifetime, matching Drone Pal. Set in App Store Connect and Play Console; the RevenueCat paywall reads them.
 

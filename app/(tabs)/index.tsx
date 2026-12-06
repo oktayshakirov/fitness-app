@@ -40,7 +40,7 @@ const counts = Object.fromEntries(
     exercises.filter((e) => [...e.primary, ...e.secondary].includes(m)).length,
   ]),
 ) as Record<Muscle, number>;
-/** Mon–Sun bars: lime for days with a log, outlined today. */
+/** Mon–Sun bars: cobalt for days with a log, outlined today. */
 function WeekStrip({ days, today }: { days: { key: string; active: boolean }[]; today: string }) {
   return (
     <View style={[s.row, { gap: 4 }]}>
@@ -225,7 +225,7 @@ export default function Home() {
                 <Text style={{ color: colors.onAccent, fontSize: 16, fontWeight: "600" }}>% ready</Text>
               </Text>
             </View>
-            <ProgressBar value={readyShare / 100} fill={colors.onAccent} track="rgba(11,11,12,0.15)" />
+            <ProgressBar value={readyShare / 100} fill={colors.onAccent} track="rgba(255,255,255,0.24)" />
           </PressableScale>
           <View style={[s.row, { gap: 12, alignItems: "stretch" }]}>
             <Stat

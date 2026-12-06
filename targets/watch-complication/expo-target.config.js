@@ -7,7 +7,7 @@ module.exports = {
   bundleIdentifier: ".watch.widget",
   deploymentTarget: "10.0",
   colors: {
-    $accent: "#C8FA3C",
+    $accent: "#AAB8FF",
   },
   entitlements: {
     "com.apple.security.application-groups": ["group.com.shadev.musclepal"],

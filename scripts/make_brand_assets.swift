@@ -1,5 +1,5 @@
 // Builds every shipped brand and muscle image from the source artwork:
-//   assets/brand/chest-identity/  -> app icon, Android adaptive layers, splash, favicon, logo
+//   assets/brand/studio/  -> app icon, Android adaptive layers, splash, favicon, logo
 //   assets/ui/muscle-groups/      -> assets/ui/muscles/<muscle>.png, trimmed and small for the UI
 // Run from the repo root: swift scripts/make_brand_assets.swift
 import CoreGraphics
@@ -76,10 +76,39 @@ func fitted(_ img: CGImage, size: Int, padding: CGFloat) -> CGImage {
   return c.makeImage()!
 }
 
-let identity = "assets/brand/chest-identity"
-let gradient = load("\(identity)/logo-gradient.png")
-let mark = load("\(identity)/logo-mark.png")
 let brand = "assets/brand"
+let cobalt = CGColor(srgbRed: 39/255, green: 71/255, blue: 245/255, alpha: 1)
+let paleBlue = CGColor(srgbRed: 190/255, green: 203/255, blue: 1, alpha: 1)
+// Three-quarter barbell back squat, 1.15 s into the pipeline's male loop.
+let squat = load("\(brand)/studio/barbell-squat.png")
+let art = canvas(1024, 1024)
+art.setStrokeColor(paleBlue)
+art.setLineWidth(14)
+art.saveGState()
+art.translateBy(x: 512, y: 512)
+art.rotate(by: .pi / 9)
+art.strokeEllipse(in: CGRect(x: -440, y: -305, width: 880, height: 610))
+art.restoreGState()
+let bounds = artBounds(squat)
+centred(squat, box: bounds, scale: 810 / max(bounds.width, bounds.height), in: art, size: 1024)
+let mark = art.makeImage()!
+func icon(background: CGColor) -> CGImage {
+  let c = canvas(1024, 1024, opaque: true)
+  let rect = CGRect(x: 0, y: 0, width: 1024, height: 1024)
+  c.setFillColor(background)
+  c.fill(rect)
+  c.draw(mark, in: rect)
+  return c.makeImage()!
+}
+let appIcon = icon(background: cobalt)
+let watchIcon = icon(background: CGColor(srgbRed: 103/255, green: 132/255, blue: 1, alpha: 1))
+write(watchIcon, "\(brand)/watch-icon.png")
+write(watchIcon, "targets/watch/Assets.xcassets/AppIcon.appiconset/App-Icon-1024x1024@1x.png")
+let widgetIcons = "targets/widget/Assets.xcassets/AppIcon.appiconset"
+for file in try FileManager.default.contentsOfDirectory(atPath: widgetIcons) where file.hasSuffix(".png") {
+  let path = "\(widgetIcons)/\(file)"
+  write(resized(appIcon, to: load(path).width), path)
+}
 
 /// The logo with the app name under it in Poppins, the name in `nameColor`.
 func splashImage(nameColor: CGColor) -> CGImage {
@@ -123,13 +152,10 @@ func fitInCircle(_ img: CGImage) -> CGImage {
   return c.makeImage()!
 }
 
-write(resized(gradient, to: 1024), "\(brand)/icon.png")
-write(resized(gradient, to: 196), "\(brand)/favicon.png")
-let lime = CGColor(srgbRed: 0xC8 / 255, green: 0xFA / 255, blue: 0x3C / 255, alpha: 1)
-// The lime is unreadable on a light background; light mode uses the darker accent ink (src/palettes.ts).
-let ink = CGColor(srgbRed: 0x40 / 255, green: 0x63 / 255, blue: 0x00 / 255, alpha: 1)
-let darkSplash = splashImage(nameColor: lime)
-let lightSplash = splashImage(nameColor: ink)
+write(resized(appIcon, to: 1024), "\(brand)/icon.png")
+write(resized(appIcon, to: 196), "\(brand)/favicon.png")
+let darkSplash = splashImage(nameColor: paleBlue)
+let lightSplash = splashImage(nameColor: cobalt)
 write(darkSplash, "\(brand)/splash.png")
 write(lightSplash, "\(brand)/splash-light.png")
 write(fitInCircle(darkSplash), "\(brand)/splash-android.png")
@@ -156,28 +182,39 @@ write(foregroundImage, "\(brand)/adaptive-foreground.png")
 
 // Legacy and round Android icons (older launchers): flat background, no glow ring at the edge.
 let flat = canvas(adaptiveSize, adaptiveSize, opaque: true)
-flat.setFillColor(CGColor(srgbRed: 0x0B / 255, green: 0x0B / 255, blue: 0x0C / 255, alpha: 1))
+flat.setFillColor(cobalt)
 flat.fill(CGRect(x: 0, y: 0, width: adaptiveSize, height: adaptiveSize))
 centred(mark, box: box, scale: CGFloat(adaptiveSize) * 0.36 / reach, in: flat, size: adaptiveSize)
 write(flat.makeImage()!, "\(brand)/icon-android.png")
 
-// Android themed icon: one colour, tinted by the launcher. The charcoal body drops out so the
-// outline and the chest stay readable.
-let source = pixels(foregroundImage)
-var mono = [UInt8](repeating: 0, count: source.count)
-for i in stride(from: 0, to: source.count, by: 4) where source[i + 3] > 0 {
-  let a = CGFloat(source[i + 3]) / 255
-  let r = CGFloat(source[i]) / 255 / a, g = CGFloat(source[i + 1]) / 255 / a, b = CGFloat(source[i + 2]) / 255 / a
-  let luma = 0.2126 * r + 0.7152 * g + 0.0722 * b
-  let t = min(1, max(0, (luma - 0.3) / 0.25))
-  let v = UInt8(255 * a * t * t * (3 - 2 * t))
-  (mono[i], mono[i + 1], mono[i + 2], mono[i + 3]) = (v, v, v, v)
-}
+// A single alpha silhouette stays legible when tinted by the launcher.
 let monoContext = canvas(adaptiveSize, adaptiveSize)
-monoContext.data!.copyMemory(from: mono, byteCount: mono.count)
-write(monoContext.makeImage()!, "\(brand)/adaptive-monochrome.png")
-// Android status-bar icon: white on transparent, as large as the 96 px canvas allows.
-write(fitted(monoContext.makeImage()!, size: 96, padding: 0.02), "\(brand)/notification-icon.png")
+let monoRect = CGRect(x: 0, y: 0, width: adaptiveSize, height: adaptiveSize)
+monoContext.clip(to: monoRect, mask: foregroundImage)
+monoContext.setFillColor(CGColor(gray: 1, alpha: 1))
+monoContext.fill(monoRect)
+let mono = monoContext.makeImage()!
+write(mono, "\(brand)/adaptive-monochrome.png")
+write(fitted(mono, size: 96, padding: 0.02), "\(brand)/notification-icon.png")
+let wearLayers = "targets/wear/src/main/res/drawable-nodpi"
+write(foregroundImage, "\(wearLayers)/launcher_foreground.png")
+write(mono, "\(wearLayers)/launcher_monochrome.png")
+
+// Keep the shading of the source artwork while moving yellow-green highlights into blue.
+func studioHighlights(_ image: CGImage) -> CGImage {
+  let c = canvas(image.width, image.height)
+  c.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+  let bytes = c.data!.assumingMemoryBound(to: UInt8.self)
+  for i in stride(from: 0, to: image.width * image.height * 4, by: 4) {
+    let r = Double(bytes[i]), g = Double(bytes[i + 1]), b = Double(bytes[i + 2])
+    if g >= r * 0.96, g > b * 1.25, r > b * 1.15 {
+      bytes[i] = UInt8(b)
+      bytes[i + 1] = UInt8(b + (g - b) * 0.30)
+      bytes[i + 2] = UInt8(g)
+    }
+  }
+  return c.makeImage()!
+}
 
 // Muscle icons: the artwork is 1254 px with wide margins; the UI shows it at 28-64 pt.
 let muscles = [
@@ -187,7 +224,7 @@ let muscles = [
 let output = "assets/ui/muscles"
 try FileManager.default.createDirectory(atPath: output, withIntermediateDirectories: true)
 for muscle in muscles {
-  write(fitted(load("assets/ui/muscle-groups/\(muscle).png"), size: 256, padding: 0.03), "\(output)/\(muscle).png")
+  write(fitted(studioHighlights(load("assets/ui/muscle-groups/\(muscle).png")), size: 256, padding: 0.03), "\(output)/\(muscle).png")
 }
 
 // Model pictures: 2:3 full body with the figure filling the height, so male and female line up,
@@ -195,7 +232,7 @@ for muscle in muscles {
 let models = "assets/ui/models"
 try FileManager.default.createDirectory(atPath: models, withIntermediateDirectories: true)
 for model in ["male", "female"] {
-  let body = load("assets/ui/model-placeholders/\(model)-full-body.png")
+  let body = studioHighlights(load("assets/ui/model-placeholders/\(model)-full-body.png"))
   let (w, h) = (600, 900)
   let area = artBounds(body)
   let scale = CGFloat(h) * 0.96 / area.height
@@ -207,6 +244,6 @@ for model in ["male", "female"] {
       width: area.width * scale, height: area.height * scale))
   write(c.makeImage()!, "\(models)/\(model)-body.png")
   write(
-    resized(load("assets/ui/model-placeholders/\(model)-profile.png"), to: 256, opaque: false),
+    resized(studioHighlights(load("assets/ui/model-placeholders/\(model)-profile.png")), to: 256, opaque: false),
     "\(models)/\(model)-profile.png")
 }

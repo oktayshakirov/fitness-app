@@ -5,7 +5,7 @@ import WidgetKit
 // The iPhone app sends its recovery summary over WatchConnectivity
 // (modules/watch-connectivity); the watch keeps the newest copy in its App Group, where the
 // complications read it too.
-private let lime = Color(red: 0xC8 / 255, green: 0xFA / 255, blue: 0x3C / 255)
+private let cobalt = Color(red: 0xAA / 255, green: 0xB8 / 255, blue: 0xFF / 255)
 
 final class Store: NSObject, ObservableObject, WCSessionDelegate {
   @Published var data: WidgetData? = loadSavedData()
@@ -50,6 +50,7 @@ struct ContentView: View {
         }
       }
       .navigationTitle("Muscle Pal")
+      .containerBackground(Color(red: 22/255, green: 24/255, blue: 29/255), for: .navigation)
     }
   }
 }
@@ -67,14 +68,14 @@ struct Summary: View {
           Text("\(recovery.percent)%").font(.system(.title3, design: .rounded).weight(.bold))
         }
         .gaugeStyle(.accessoryCircularCapacity)
-        .tint(lime)
+        .tint(cobalt)
         .scaleEffect(1.3)
         .padding(.vertical, 10)
         Text("recovered").font(.footnote).foregroundStyle(.secondary)
         if recovery.streak > 0 {
           Label("\(recovery.streak)-day streak", systemImage: "flame.fill")
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(lime)
+            .foregroundStyle(cobalt)
         }
       }
       .frame(maxWidth: .infinity)
@@ -104,7 +105,7 @@ struct Message: View {
 
   var body: some View {
     VStack(spacing: 10) {
-      Image(systemName: icon).font(.title2).foregroundStyle(lime)
+      Image(systemName: icon).font(.title2).foregroundStyle(cobalt)
       Text(text).font(.footnote).multilineTextAlignment(.center)
     }
     .padding()
@@ -117,7 +118,7 @@ struct MusclePalWatchApp: App {
 
   var body: some Scene {
     WindowGroup {
-      ContentView().environmentObject(store)
+      ContentView().environmentObject(store).tint(cobalt)
     }
   }
 }

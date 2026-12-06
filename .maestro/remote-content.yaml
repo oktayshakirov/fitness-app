@@ -26,6 +26,7 @@ name: M6 remote content (after a staged v0.3.1 fixture and a JS restart)
       - tapOn: Continue
       - tapOn: Kilograms
       - tapOn: Continue
+      - tapOn: Continue
       - tapOn: Start training
 - openLink: "fitness://exercises"
 - extendedWaitUntil:

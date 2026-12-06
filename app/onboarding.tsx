@@ -29,7 +29,7 @@ const appearanceChoices: { value: Appearance; title: string; detail: string; ico
   { value: "light", title: "Light", detail: "Bright screens for daytime", icon: "sunny-outline" },
   { value: "dark", title: "Dark", detail: "Easy on the eyes in the gym", icon: "moon-outline" },
 ];
-/** Page dot that stretches into a lime bar for the current step. */
+/** Page dot that stretches into a cobalt bar for the current step. */
 function Dot({ active }: { active: boolean }) {
   // Copy the colour out first: a worklet freezes the objects it captures, and `colors` changes with the theme.
   const fill = active ? colors.accentInk : colors.surface3;

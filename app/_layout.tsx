@@ -5,7 +5,6 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { ToastProvider } from "../src/components/Toast";
 import { RestTimerHost } from "../src/components/RestTimer";
 import { Stack } from "expo-router";
-import { StatusBar } from "expo-status-bar";
 import { ThemeProvider, DarkTheme, DefaultTheme } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useEffect, useLayoutEffect } from "react";
@@ -72,9 +71,9 @@ export default function RootLayout() {
       >
         <SafeAreaProvider>
           <ToastProvider>
-            <StatusBar style={scheme === "dark" ? "light" : "dark"} />
             <Stack
               screenOptions={{
+                statusBarStyle: scheme === "dark" ? "light" : "dark",
                 headerShown: false,
                 contentStyle: { backgroundColor: colors.bg },
               }}

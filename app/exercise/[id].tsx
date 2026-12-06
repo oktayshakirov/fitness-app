@@ -315,7 +315,7 @@ export default function ExerciseDetail() {
                     ["barbell", equipmentSummary(exercise), false],
                     ["flash", exercise.primary.map(label).join(", "), true],
                   ] as const
-                ).map(([icon, text, lime]) => (
+                ).map(([icon, text, accented]) => (
                   <View
                     key={icon}
                     style={[
@@ -325,20 +325,20 @@ export default function ExerciseDetail() {
                         paddingHorizontal: 12,
                         minHeight: 32,
                         borderRadius: 16,
-                        backgroundColor: lime ? colors.accent : "transparent",
+                        backgroundColor: accented ? colors.accent : "transparent",
                         borderWidth: 1,
-                        borderColor: lime ? colors.accent : colors.surface3,
+                        borderColor: accented ? colors.accent : colors.surface3,
                       },
                     ]}
                   >
-                    {lime && exercise.primary[0] ? (
+                    {accented && exercise.primary[0] ? (
                       <View style={{ marginLeft: -8, padding: 2, borderRadius: 14, backgroundColor: colors.onAccent }}>
                         <MuscleIcon muscle={exercise.primary[0]} size={22} />
                       </View>
                     ) : (
-                      <Icon name={icon} size={14} color={lime ? colors.onAccent : colors.secondary} />
+                      <Icon name={icon} size={14} color={accented ? colors.onAccent : colors.secondary} />
                     )}
-                    <Text style={[s.caption, { color: lime ? colors.onAccent : colors.text }]}>{text}</Text>
+                    <Text style={[s.caption, { color: accented ? colors.onAccent : colors.text }]}>{text}</Text>
                   </View>
                 ))}
               </View>

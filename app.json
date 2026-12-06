@@ -29,7 +29,7 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/brand/adaptive-foreground.png",
         "monochromeImage": "./assets/brand/adaptive-monochrome.png",
-        "backgroundColor": "#0B0B0C"
+        "backgroundColor": "#2747F5"
       },
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
@@ -53,20 +53,20 @@
         "expo-splash-screen",
         {
           "image": "./assets/brand/splash-light.png",
-          "backgroundColor": "#F2F2F7",
+          "backgroundColor": "#F5F5F2",
           "imageWidth": 240,
           "resizeMode": "contain",
           "dark": {
             "image": "./assets/brand/splash.png",
-            "backgroundColor": "#0B0B0C"
+            "backgroundColor": "#16181D"
           },
           "android": {
             "image": "./assets/brand/splash-android-light.png",
-            "backgroundColor": "#F2F2F7",
+            "backgroundColor": "#F5F5F2",
             "imageWidth": 288,
             "dark": {
               "image": "./assets/brand/splash-android.png",
-              "backgroundColor": "#0B0B0C"
+              "backgroundColor": "#16181D"
             }
           }
         }
@@ -79,7 +79,7 @@
         "expo-notifications",
         {
           "icon": "./assets/brand/notification-icon.png",
-          "color": "#C8FA3C",
+          "color": "#2747F5",
           "enableRemoteNotifications": false
         }
       ],
@@ -195,7 +195,7 @@
     "web": {
       "favicon": "./assets/brand/favicon.png",
       "name": "Muscle Pal",
-      "backgroundColor": "#0B0B0C"
+      "backgroundColor": "#F5F5F2"
     }
   }
 }

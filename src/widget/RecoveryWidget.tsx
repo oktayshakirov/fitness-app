@@ -1,8 +1,8 @@
 import { FlexWidget, TextWidget } from "react-native-android-widget";
 import type { WidgetView } from "./data";
 
-const BG = "#0B0B0C";
-const LIME = "#C8FA3C";
+const BG = "#16181D";
+const ACCENT_INK = "#AAB8FF";
 const TEXT = "#FFFFFF";
 const MUTED = "#9B9BA3";
 
@@ -27,7 +27,7 @@ export function RecoveryWidget({ view, width = 0 }: { view: WidgetView | null; w
         justifyContent: "space-between",
       }}
     >
-      <TextWidget text="Muscle Pal" style={{ color: LIME, fontSize: 13, fontWeight: "700" }} />
+      <TextWidget text="Muscle Pal" style={{ color: ACCENT_INK, fontSize: 13, fontWeight: "700" }} />
       {view ? (
         <FlexWidget style={{ width: "match_parent" }}>
           <TextWidget text={`${view.percent}%`} style={{ color: TEXT, fontSize: wide ? 40 : 36, fontWeight: "700" }} />
@@ -39,7 +39,7 @@ export function RecoveryWidget({ view, width = 0 }: { view: WidgetView | null; w
             style={{ color: TEXT, fontSize: 12, marginTop: 6 }}
           />
           {view.streak > 0 && (
-            <TextWidget text={`${view.streak}-day streak`} style={{ color: LIME, fontSize: 12, marginTop: 2 }} />
+            <TextWidget text={`${view.streak}-day streak`} style={{ color: ACCENT_INK, fontSize: 12, marginTop: 2 }} />
           )}
         </FlexWidget>
       ) : (

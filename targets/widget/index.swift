@@ -4,8 +4,16 @@ import WidgetKit
 // The app writes "data" to the App Group (src/widget/sync.tsx). The widget works out what to show
 // for each hour itself, so recovery keeps counting down without the app being opened.
 private let appGroup = "group.com.shadev.musclepal"
-private let lime = Color(red: 0xC8 / 255, green: 0xFA / 255, blue: 0x3C / 255)
-private let background = Color(red: 0x0B / 255, green: 0x0B / 255, blue: 0x0C / 255)
+private let cobalt = Color(UIColor { traits in
+  traits.userInterfaceStyle == .dark
+    ? UIColor(red: 170/255, green: 184/255, blue: 1, alpha: 1)
+    : UIColor(red: 39/255, green: 71/255, blue: 245/255, alpha: 1)
+})
+private let background = Color(UIColor { traits in
+  traits.userInterfaceStyle == .dark
+    ? UIColor(red: 22/255, green: 24/255, blue: 29/255, alpha: 1)
+    : .white
+})
 
 struct RestingMuscle: Codable {
   let name: String
@@ -86,19 +94,19 @@ struct RecoveryView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
-      Text("Muscle Pal").font(.system(size: 13, weight: .bold)).foregroundColor(lime)
+      Text("Muscle Pal").font(.system(size: 13, weight: .bold)).foregroundColor(cobalt)
       Spacer(minLength: 4)
       if entry.isPro {
-        Text("\(entry.percent)%").font(.system(size: 38, weight: .bold, design: .rounded)).foregroundColor(.white)
-        Text("recovered").font(.system(size: 13)).foregroundColor(.gray)
+        Text("\(entry.percent)%").font(.system(size: 38, weight: .bold, design: .rounded)).foregroundColor(.primary)
+        Text("recovered").font(.system(size: 13)).foregroundColor(.secondary)
         Spacer(minLength: 4)
-        Text(restingText).font(.system(size: 12, weight: .medium)).foregroundColor(.white).lineLimit(2)
+        Text(restingText).font(.system(size: 12, weight: .medium)).foregroundColor(.primary).lineLimit(2)
         if entry.streak > 0 {
-          Text("\(entry.streak)-day streak").font(.system(size: 12, weight: .semibold)).foregroundColor(lime)
+          Text("\(entry.streak)-day streak").font(.system(size: 12, weight: .semibold)).foregroundColor(cobalt)
         }
       } else {
-        Text("Muscle recovery").font(.system(size: 17, weight: .bold)).foregroundColor(.white)
-        Text("Upgrade to Pro to use this widget").font(.system(size: 12)).foregroundColor(.gray)
+        Text("Muscle recovery").font(.system(size: 17, weight: .bold)).foregroundColor(.primary)
+        Text("Upgrade to Pro to use this widget").font(.system(size: 12)).foregroundColor(.secondary)
       }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)

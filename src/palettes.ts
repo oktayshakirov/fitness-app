@@ -2,48 +2,48 @@
 export type Scheme = "dark" | "light";
 
 const dark = {
-  bg: "#0B0B0C",
-  surface: "#1A1A1C",
-  surface2: "#252528",
-  surface3: "#323236",
+  bg: "#16181D",
+  surface: "#202228",
+  surface2: "#292C32",
+  surface3: "#34373E",
   separator: "rgba(255,255,255,0.08)",
   text: "#FFFFFF",
   secondary: "rgba(235,235,245,0.62)",
-  tertiary: "rgba(235,235,245,0.32)",
-  /** Lime fills: buttons, selection, the recovery card. Text on them is `onAccent`. */
-  accent: "#C8FA3C",
-  /** Lime as text or an icon on a plain surface; darker in light mode so it stays readable. */
-  accentInk: "#C8FA3C",
-  onAccent: "#0B0B0C",
-  accentDim: "rgba(200,250,60,0.14)",
-  trained: "#FF4D3D",
+  tertiary: "#B1B4BC",
+  /** Cobalt fills: buttons, selection, the recovery card. Text on them is `onAccent`. */
+  accent: "#2747F5",
+  /** Cobalt as text or an icon on a plain surface; darker in light mode so it stays readable. */
+  accentInk: "#AAB8FF",
+  onAccent: "#FFFFFF",
+  accentDim: "rgba(139,160,255,0.16)",
+  trained: "#FF6254",
   recovering: "#FF9F0A",
   almost: "#FFD60A",
-  ready: "#C8FA3C",
+  ready: "#66D69D",
   /** Icon drawn on a recovery-state colour. */
-  onState: "#0B0B0C",
+  onState: "#111318",
   chartPast: "#6E6E73",
   chartPastSelected: "#A1A1A6",
 };
 export type Palette = { [K in keyof typeof dark]: string };
 
 const light: Palette = {
-  bg: "#F2F2F7",
+  bg: "#F5F5F2",
   surface: "#FFFFFF",
-  surface2: "#EBEBF0",
-  surface3: "#DCDCE3",
+  surface2: "#ECEDE9",
+  surface3: "#DEDFDB",
   separator: "rgba(0,0,0,0.08)",
-  text: "#0B0B0C",
+  text: "#111318",
   secondary: "rgba(60,60,67,0.80)",
-  tertiary: "rgba(60,60,67,0.30)",
-  accent: "#C8FA3C",
-  accentInk: "#406300",
-  onAccent: "#0B0B0C",
-  accentDim: "rgba(110,170,0,0.16)",
+  tertiary: "#595D66",
+  accent: "#2747F5",
+  accentInk: "#2747F5",
+  onAccent: "#FFFFFF",
+  accentDim: "rgba(39,71,245,0.10)",
   trained: "#C8261B",
   recovering: "#A64B00",
   almost: "#7F6000",
-  ready: "#406300",
+  ready: "#176442",
   onState: "#FFFFFF",
   chartPast: "#8E8E93",
   chartPastSelected: "#48484A",
@@ -54,4 +54,4 @@ export const palettes: Record<Scheme, Palette> = { dark, light };
  * The colours of the active scheme. Changed in place by `setScheme` in theme.ts, so `colors.text`
  * keeps working everywhere; screens call `useScheme()` so they re-render when it changes.
  */
-export const colors: Palette = { ...dark };
+export const colors: Palette = { ...light };

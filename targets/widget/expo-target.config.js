@@ -4,8 +4,8 @@ module.exports = {
   icon: "../../assets/brand/icon.png",
   deploymentTarget: "16.4",
   colors: {
-    $accent: "#C8FA3C",
-    $widgetBackground: "#0B0B0C",
+    $accent: "#2747F5",
+    $widgetBackground: "#16181D",
   },
   entitlements: {
     "com.apple.security.application-groups": ["group.com.shadev.musclepal"],

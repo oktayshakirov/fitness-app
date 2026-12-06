@@ -32,7 +32,7 @@ for (const [scheme, colors] of Object.entries(palettes)) {
   const backgrounds = { bg: colors.bg, surface: colors.surface, surface2: colors.surface2 };
 
   test(`${scheme}: text colours meet WCAG AA (4.5:1) on every background`, () => {
-    for (const fg of ["text", "secondary", "accentInk", "trained", "recovering", "almost", "ready"] as const) {
+    for (const fg of ["text", "secondary", "tertiary", "accentInk", "trained", "recovering", "almost", "ready"] as const) {
       for (const [name, bg] of Object.entries(backgrounds)) {
         const r = ratio(colors[fg], bg);
         assert.ok(r >= 4.5, `${fg} on ${name} is ${r.toFixed(2)}:1`);
