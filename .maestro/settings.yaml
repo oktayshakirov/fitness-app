@@ -20,10 +20,17 @@ name: M5 onboarding and profile
 - tapOn: "Profile.*"
 # Profile keeps its scroll position between runs.
 - scrollUntilVisible:
-    element: Female model
+    element: Your training
     direction: UP
-- assertVisible: Weight units
+- scrollUntilVisible:
+    element: Female model
+    direction: DOWN
+    centerElement: true
 - tapOn: Female model
+- scrollUntilVisible:
+    element: lb
+    direction: DOWN
+    centerElement: true
 - tapOn: lb
 - scrollUntilVisible:
     element: Slow

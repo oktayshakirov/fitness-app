@@ -1,23 +1,27 @@
 appId: com.shadev.musclepal
 name: M2 gestures and lifecycle
 ---
-- openLink: fitness://exercises
-- openLink: fitness://exercise/barbell_back_squat?equipment=barbell
+- launchApp
+- tapOn: "Exercises.*"
 - runFlow:
     when:
-      visible: Open
+      visible: Clear filters
     commands:
-      - tapOn: Open
+      - tapOn: Clear filters
+- tapOn: Barbell
+- assertVisible: 5 exercises
+- tapOn:
+    id: exercise-barbell_back_squat
 - assertVisible: 1 of 5
 - swipe:
-    start: 50%, 50%
-    end: 50%, 25%
-    duration: 500
+    start: 35%, 45%
+    end: 35%, 22%
+    duration: 270
 - assertVisible: 2 of 5
 - swipe:
-    start: 50%, 25%
-    end: 50%, 50%
-    duration: 500
+    start: 35%, 22%
+    end: 35%, 45%
+    duration: 270
 - assertVisible: 1 of 5
 - pressKey: Home
 - launchApp:
@@ -27,5 +31,5 @@ name: M2 gestures and lifecycle
 - swipe:
     start: 25%, 35%
     end: 85%, 35%
-    duration: 500
+    duration: 270
 - assertNotVisible: Close exercise
