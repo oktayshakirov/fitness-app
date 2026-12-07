@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { router, useLocalSearchParams } from "expo-router";
-import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
+import { AccessibilityInfo, Switch, Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 import { Text } from "../../src/components/Text";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -137,6 +137,15 @@ function MuscleLine({ muscles, color, title }: { muscles: Muscle[]; color: strin
     </View>
   );
 }
+function CoachSwitch({ label, value, onChange }: { label: string; value: boolean; onChange: (value: boolean) => void }) {
+  return <Pressable accessibilityRole="switch" accessibilityLabel={label} accessibilityState={{ checked: value }}
+    onPress={() => onChange(!value)} style={[s.row, { minHeight: 44, gap: 6 }]}>
+    <Text style={s.footnote}>{label}</Text>
+    <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <Switch accessible={false} value={value} trackColor={{ true: colors.accent }} />
+    </View>
+  </Pressable>;
+}
 export default function ExerciseDetail() {
   useScheme();
   const { model, units, restSeconds, favorites } = useSettings();
@@ -184,6 +193,17 @@ export default function ExerciseDetail() {
     preferredView = next;
     setView(next);
   };
+  const [compare, setCompare] = useState(false);
+  const [alternate, setAlternate] = useState<CameraView>("side");
+  const [reader, setReader] = useState(true);
+  const [cueChoice, setCueChoice] = useState<boolean>();
+  useEffect(() => {
+    let current = true;
+    const sub = AccessibilityInfo.addEventListener("screenReaderChanged", value => { current = false; setReader(value); });
+    AccessibilityInfo.isScreenReaderEnabled().then(value => { if (current) setReader(value); });
+    return () => { current = false; sub.remove(); };
+  }, []);
+  const showCues = cueChoice ?? !reader;
   const [visible, setVisible] = useState(true);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const { width, height } = useWindowDimensions();
@@ -246,6 +266,9 @@ export default function ExerciseDetail() {
   const views = viewOrder.filter((v) => media[v]);
   const selected = media[view] ? view : views[0]!;
   const current = media[selected]!;
+  const alternatives = views.filter(v => v !== selected);
+  const second = alternatives.includes(alternate) ? alternate : alternatives[0];
+  const comparing = compare && !!second;
   const body = bodyFor(model);
   const tints = Object.fromEntries([
     ...exercise.secondary.map((m) => [m, colors.recovering]),
@@ -288,12 +311,25 @@ export default function ExerciseDetail() {
           scrollEventThrottle={32}
           contentContainerStyle={[{ padding: 16, paddingTop: 4, gap: 16, paddingBottom: 32 }, s.column]}
         >
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 14 }}>
+            {views.length > 1 && <CoachSwitch label="Compare angles" value={compare} onChange={setCompare} />}
+            {exercise.cues.length > 0 && <CoachSwitch label="Timed cues" value={showCues} onChange={setCueChoice} />}
+          </View>
           <GestureDetector gesture={gesture}>
-            <View collapsable={false} style={{ width: videoWidth, alignSelf: "center" }}>
-              <ExerciseVideo media={current} visible={visible} />
+            <View collapsable={false} style={{ width: comparing ? Math.min(width - 32, contentWidth - 32, height * 0.75) : videoWidth, alignSelf: "center" }}>
+              <ExerciseVideo media={current} second={comparing ? media[second!] : undefined} visible={visible}
+                cues={showCues ? exercise.cues : undefined} cueTimes={exercise.cueTimes} />
             </View>
           </GestureDetector>
+          {comparing && <SectionLabel title={width < 520 ? "Top camera" : "Left camera"} />}
           <AnglePicker media={media} value={selected} onChange={chooseView} />
+          {comparing && <>
+            <SectionLabel title={width < 520 ? "Bottom camera" : "Right camera"} />
+            <AnglePicker media={media} value={second!} onChange={v => {
+              if (v === selected) chooseView(second!);
+              setAlternate(v);
+            }} />
+          </>}
           <Animated.View
             key={exercise.id}
             entering={

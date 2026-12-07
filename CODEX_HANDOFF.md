@@ -1,4 +1,18 @@
-# Phase 1 — Muscle Pal studio identity
+# Muscle Pal review handoff
+
+## Phase 2 — Offline form coach
+
+Fresh installs open in Dark. Onboarding plays the app’s squat loop with a working camera picker. Today’s lift uses the chosen model and opens the guide at the selected angle. The daily selection prioritizes ready lifts in routines, then ready favourites and other ready exercises. Routines and training stats sit above muscle readiness.
+
+Compare angles and Timed cues are free. The cameras share play, pause and half-speed controls, restart together at the loop boundary and correct drift against the primary player. Captions follow motion-spec timing for the 30 bundled exercises. They occupy a separate band below the model. The default switches them off when a screen reader is active.
+
+[Watch the iPad walkthrough from onboarding to logging](docs/reviews/phase-2/form-coach.mp4) · [iPhone stacked cameras](docs/reviews/phase-2/iphone-compare.png) · [iPad side-by-side cameras](docs/reviews/phase-2/ipad-compare.png)
+
+TypeScript and 86 Node tests passed, including contrast and legacy content parsing. The 30 imported cue schedules matched the motion specs. iPhone 17 Pro and 13-inch iPad Pro simulator flows covered the camera handoff, comparison, half speed, logging and saved appearance. A separate larger-text iPad run checked the second angle picker and disabling and enabling cues. The navigation and library simulator flows passed. The review recording predates a final layout fix that keeps the playback controls stationary when cues wrap. The iPhone library run verified pause, resume and angle switching after that fix. The Android JavaScript bundle and offline assets exported successfully. Physical-device VoiceOver and Android playback remain unverified in this phase.
+
+Phase 2 is ready for visual review. Phase 3 expands the approved exercise library.
+
+## Phase 1 — Studio identity (historical)
 
 ## Visual changes
 
@@ -37,4 +51,4 @@ The phone captures are from an iPhone 17 Pro. The iPhone 17e widget gallery show
 
 ## Review status
 
-Phase 1 only. Review the visuals and collect the physical-device paywall captures before proceeding to Phase 2.
+The physical-device paywall capture remains open from Phase 1.

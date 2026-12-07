@@ -1,173 +1,258 @@
-import { useEffect, useRef, useState } from "react";
-import { AppState, Pressable, StyleSheet, View } from "react-native";
-import { Text } from "./Text";
-import { useVideoPlayer, VideoView } from "expo-video";
-import { Image } from "expo-image";
+import { useEffect, useState } from "react";
+import {
+  AppState,
+  Pressable,
+  StyleSheet,
+  View,
+  useWindowDimensions,
+} from "react-native";
 import { useIsFocused } from "expo-router";
+import { useEvent } from "expo";
+import { useVideoPlayer, VideoView, type VideoPlayer } from "expo-video";
+import { Image } from "expo-image";
 import { content, mediaBackground } from "../content";
 import type { ExerciseView } from "../content/types";
-import { colors, themed } from "../theme";
-import { IconButton, s } from "./ui";
-/** Slow motion stays on for the next exercise opened in this session. */
+import { colors } from "../theme";
+import { Text } from "./Text";
+import { s } from "./ui";
+
 let slowMotion = false;
-/** One decoder for this detail route. Source replacements are serialized; stale loads never play. */
-export function ExerciseVideo({
-  media,
-  visible,
-}: {
+interface Props {
   media: ExerciseView;
+  second?: ExerciseView;
   visible: boolean;
+  cues?: string[];
+  cueTimes?: number[];
+  compact?: boolean;
+}
+
+function Frame({
+  player,
+  media,
+}: {
+  player: VideoPlayer;
+  media: ExerciseView;
 }) {
-  const player = useVideoPlayer(null, (p) => {
-    p.loop = true;
-    p.muted = true;
-  });
-  const focused = useIsFocused();
-  const [active, setActive] = useState(AppState.currentState === "active");
-  const [paused, setPaused] = useState(false);
-  const [loaded, setLoaded] = useState("");
-  const [firstFrame, setFirstFrame] = useState("");
-  const [error, setError] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-  const [slow, setSlow] = useState(slowMotion);
-  const queue = useRef(Promise.resolve());
-  const path = media.video.path;
-  useEffect(() => {
-    const sub = AppState.addEventListener("change", (state) => {
-      setActive(state === "active");
-      if (state !== "active") player.pause();
-    });
-    return () => sub.remove();
-  }, [player]);
-  useEffect(() => {
-    let current = true;
-    player.pause();
-    setLoaded("");
-    setFirstFrame("");
-    setError(false);
-    setPaused(false);
-    queue.current = queue.current
-      .catch(() => {})
-      .then(async () => {
-        if (!current) return;
-        try {
-          await player.replaceAsync(content.resolve(media.video));
-          if (current) setLoaded(path);
-        } catch {
-          if (current) setError(true);
-        }
-      });
-    return () => {
-      current = false;
-      player.pause();
-    };
-  }, [player, path, attempt]);
-  useEffect(() => {
-    const sub = player.addListener("statusChange", (event) => {
-      if (event.status === "error") setError(true);
-    });
-    return () => sub.remove();
-  }, [player]);
-  useEffect(() => {
-    if (focused && active && visible && !paused && loaded === path && !error) {
-      // Only set the rate when playing: on iOS a non-zero rate starts playback.
-      player.playbackRate = slow ? 0.5 : 1;
-      player.play();
-    } else player.pause();
-    return () => player.pause();
-  }, [player, focused, active, visible, paused, loaded, path, error, slow]);
+  const [shown, setShown] = useState(false);
   return (
-    <View style={styles.container}>
-      {loaded === path && (
-        <VideoView
-          key={path + attempt}
-          player={player}
-          style={StyleSheet.absoluteFill}
-          nativeControls={false}
-          contentFit="contain"
-          surfaceType="textureView"
-          onFirstFrameRender={() => setFirstFrame(path)}
-        />
-      )}
-      {(firstFrame !== path || error) && (
+    <View style={{ flex: 1, backgroundColor: mediaBackground }}>
+      <VideoView
+        player={player}
+        nativeControls={false}
+        contentFit="contain"
+        surfaceType="textureView"
+        style={StyleSheet.absoluteFill}
+        onFirstFrameRender={() => setShown(true)}
+      />
+      {!shown && (
         <Image
-          pointerEvents="none"
           source={content.resolve(media.poster)}
-          contentFit="contain"
           style={StyleSheet.absoluteFill}
-          cachePolicy="memory-disk"
+          contentFit="contain"
         />
-      )}
-      <View style={styles.controls}>
-        {!error && (
-          <Pressable
-            accessibilityRole="switch"
-            accessibilityLabel="Slow motion"
-            accessibilityHint="Plays the loop at half speed"
-            accessibilityState={{ checked: slow }}
-            hitSlop={4}
-            onPress={() => {
-              slowMotion = !slow;
-              setSlow(!slow);
-            }}
-            style={({ pressed }) => [
-              styles.speed,
-              slow && { backgroundColor: colors.accent },
-              { opacity: pressed ? 0.7 : 1 },
-            ]}
-          >
-            <Text style={{ color: slow ? colors.onAccent : "#FFFFFF", fontSize: 14, fontWeight: "600" }}>0.5×</Text>
-          </Pressable>
-        )}
-        <View style={styles.pill}>
-          <IconButton
-            plain
-            name={error ? "refresh" : paused ? "play" : "pause"}
-            label={error ? "Retry video" : paused ? "Play video" : "Pause video"}
-            onPress={() => (error ? setAttempt((a) => a + 1) : setPaused((p) => !p))}
-          />
-        </View>
-      </View>
-      {error && (
-        <View accessibilityLiveRegion="polite" style={styles.error}>
-          <Text style={s.footnote}>Video unavailable. Tap retry.</Text>
-        </View>
       )}
     </View>
   );
 }
-const styles = themed(() => ({
-  container: {
-    width: "100%",
-    aspectRatio: 4 / 5,
-    backgroundColor: mediaBackground,
-    borderRadius: 24,
-    overflow: "hidden",
-  },
-  controls: {
-    position: "absolute",
-    right: 12,
-    bottom: 12,
-    flexDirection: "row",
-    gap: 8,
-  },
-  pill: { borderRadius: 22, backgroundColor: "rgba(0,0,0,0.55)" },
-  speed: {
-    minWidth: 56,
-    height: 44,
-    paddingHorizontal: 12,
-    borderRadius: 22,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "rgba(0,0,0,0.55)",
-  },
-  error: {
-    position: "absolute",
-    left: 12,
-    bottom: 16,
-    right: 64,
-    padding: 10,
-    borderRadius: 8,
-    backgroundColor: colors.surface,
-  },
-}));
+
+function Playback({
+  media,
+  second,
+  visible,
+  cues,
+  cueTimes,
+  compact,
+  retry,
+}: Props & { retry: () => void }) {
+  const { width } = useWindowDimensions();
+  const focused = useIsFocused();
+  const [active, setActive] = useState(AppState.currentState === "active");
+  const [paused, setPaused] = useState(false);
+  const [slow, setSlow] = useState(slowMotion);
+  const [cue, setCue] = useState(cueTimes?.[0] ? -1 : 0);
+  const primary = useVideoPlayer(content.resolve(media.video), (p) => {
+    p.muted = true;
+    p.loop = !second;
+    p.timeUpdateEventInterval = second ? 1 / 30 : 0.1;
+  });
+  const other = useVideoPlayer(
+    second ? content.resolve(second.video) : null,
+    (p) => {
+      p.muted = true;
+    },
+  );
+  const firstStatus = useEvent(primary, "statusChange", {
+    status: primary.status,
+  }).status;
+  const secondStatus = useEvent(other, "statusChange", {
+    status: other.status,
+  }).status;
+  const running =
+    visible &&
+    active &&
+    focused &&
+    !paused &&
+    firstStatus === "readyToPlay" &&
+    (!second || secondStatus === "readyToPlay");
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (state) =>
+      setActive(state === "active"),
+    );
+    return () => sub.remove();
+  }, []);
+  useEffect(() => {
+    if (!running) {
+      primary.pause();
+      other.pause();
+      if (
+        second &&
+        firstStatus === "readyToPlay" &&
+        secondStatus === "readyToPlay"
+      )
+        other.currentTime = primary.currentTime;
+      return;
+    }
+    const rate = slow ? 0.5 : 1;
+    if (second) {
+      other.currentTime = primary.currentTime;
+      other.playbackRate = rate;
+      other.play();
+    }
+    primary.playbackRate = rate;
+    primary.play();
+    const end = primary.addListener("playToEnd", () => {
+      if (!second) return;
+      primary.currentTime = 0;
+      other.currentTime = 0;
+      other.play();
+      primary.play();
+    });
+    const tick = primary.addListener("timeUpdate", ({ currentTime }) => {
+      // Compare native clocks at the same instant, since the event can arrive late.
+      if (second) {
+        const masterTime = primary.currentTime;
+        if (Math.abs(other.currentTime - masterTime) > 1 / 30)
+          other.currentTime = masterTime;
+      }
+      if (!cues?.length || !primary.duration) return;
+      const phase = currentTime / primary.duration;
+      let index = -1;
+      for (let i = 0; i < cues.length; i++) {
+        if (phase >= (cueTimes?.[i] ?? i / cues.length)) index = i;
+      }
+      setCue(index);
+    });
+    return () => {
+      end.remove();
+      tick.remove();
+      primary.pause();
+      other.pause();
+    };
+  }, [
+    primary,
+    other,
+    running,
+    firstStatus,
+    secondStatus,
+    second,
+    slow,
+    cues,
+    cueTimes,
+  ]);
+  const stacked = !!second && width < 520;
+  const error =
+    firstStatus === "error" || (!!second && secondStatus === "error");
+  return (
+    <View
+      style={{
+        overflow: "hidden",
+        borderRadius: 18,
+        backgroundColor: colors.surface2,
+      }}
+    >
+      <View
+        style={{
+          width: "100%",
+          aspectRatio: compact ? 1.65 : second ? (stacked ? 1 : 1.8) : 0.8,
+          flexDirection: stacked ? "column" : "row",
+          gap: 2,
+        }}
+      >
+        <Frame player={primary} media={media} />
+        {second && <Frame player={other} media={second} />}
+      </View>
+      {!!cues?.length && (
+        <View
+          style={{
+            paddingHorizontal: 14,
+            paddingVertical: 6,
+            backgroundColor: colors.surface,
+          }}
+        >
+          {/* The horizontal row takes the tallest caption’s natural height at any text size. */}
+          <View style={{ overflow: "hidden" }}>
+            <View style={{ flexDirection: "row", left: `${-100 * cue}%` }}>
+              {cues.map((line, index) => (
+                <View key={index} accessibilityElementsHidden={index !== cue}
+                  importantForAccessibility={index === cue ? "auto" : "no-hide-descendants"}
+                  style={{ width: "100%", flexShrink: 0 }}>
+                  <Text style={s.headline}>{line}</Text>
+                </View>
+              ))}
+            </View>
+          </View>
+        </View>
+      )}
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "flex-end",
+          gap: 16,
+          paddingHorizontal: 12,
+        }}
+      >
+        <Pressable
+          accessibilityRole="switch"
+          accessibilityLabel="Slow motion"
+          accessibilityState={{ checked: slow }}
+          onPress={() => {
+            slowMotion = !slow;
+            setSlow(!slow);
+          }}
+          style={{ minHeight: 44, justifyContent: "center" }}
+        >
+          <Text style={{ color: slow ? colors.accentInk : colors.text }}>
+            0.5×
+          </Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={
+            error ? "Retry video" : paused ? "Play video" : "Pause video"
+          }
+          onPress={() => (error ? retry() : setPaused(!paused))}
+          style={{ minWidth: 48, minHeight: 44, justifyContent: "center" }}
+        >
+          <Text style={s.headline}>
+            {error ? "Retry" : paused ? "Play" : "Pause"}
+          </Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+export function ExerciseVideo(props: Props) {
+  const [attempt, setAttempt] = useState(0);
+  return (
+    <Playback
+      {...props}
+      key={JSON.stringify([
+        props.media.video.path,
+        props.second?.video.path,
+        attempt,
+      ])}
+      retry={() => setAttempt((n) => n + 1)}
+    />
+  );
+}

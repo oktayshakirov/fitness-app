@@ -3,7 +3,7 @@
 Drafts for App Store Connect and Google Play. Nothing here has been submitted; no store
 accounts or listings exist yet (MVP rule: no accounts or submissions without Oktay's go-ahead).
 
-The first-launch preview shows the same squat from three camera angles. Home uses the selected athlete and carries the chosen camera into the offline exercise guide. [Review the dark Home screen](reviews/form-studio/home.png).
+The welcome screen plays an offline 3D loop with a live camera picker. Today's lift opens at the chosen angle. The free guide includes synchronized camera comparison, half-speed playback and cues that follow the rep.
 
 ## Decisions Oktay still has to make
 

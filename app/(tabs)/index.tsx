@@ -18,10 +18,10 @@ import {
 import Animated, { FadeIn, FadeOut, useAnimatedStyle, withTiming } from "react-native-reanimated";
 import { BodyFigure } from "../../src/components/BodyFigure";
 import { PressableScale, motion } from "../../src/components/motion";
-import { SquatStudy, type StudyAngle } from "../../src/components/SquatStudy";
+import { LiftPreview } from "../../src/components/LiftPreview";
 import { Avatar } from "../../src/components/Avatar";
-import { bodyFor, content, coverFor, exercises, label, mediaBackground } from "../../src/content";
-import { muscleIds, type Muscle } from "../../src/content/types";
+import { bodyFor, content, coverFor, exercises, label, mediaBackground, mediaFor, viewOrder } from "../../src/content";
+import { muscleIds, type CameraView, type Muscle } from "../../src/content/types";
 import { MuscleIcon } from "../../src/components/MuscleIcon";
 import { maybeShowPaywall, showPaywall, useIsPro } from "../../src/pro/pro";
 import { canAddRoutine, routineLimits } from "../../src/storage/routines";
@@ -64,8 +64,7 @@ function WeekStrip({ days, today }: { days: { key: string; active: boolean }[]; 
 export default function Home() {
   useScheme();
   const { model, recoverySpeed, weeklyGoal, favorites } = useSettings();
-  const [studyAngle, setStudyAngle] = useState<StudyAngle>("threeq");
-  const squat = exercises.find((exercise) => exercise.id === "barbell_back_squat");
+  const [studyAngle, setStudyAngle] = useState<CameraView>("threeq");
   const routines = useRoutines();
   const isPro = useIsPro();
   const entries = useEntries();
@@ -125,6 +124,14 @@ export default function Home() {
     () => suggestExercises(exercises, status, entries, favorites),
     [status, entries, favorites],
   );
+  const ready = exercises.filter(e => e.primary.every(m => status[m].state === "ready"));
+  const routineIds = new Set(routines.flatMap(r => r.exercises));
+  const candidates = [ready.filter(e => routineIds.has(e.id)), ready.filter(e => favorites.includes(e.id)), ready, exercises]
+    .find(pool => pool.length)!;
+  const dayNumber = Math.floor(Date.parse(today + "T00:00:00Z") / 86_400_000);
+  const lift = candidates[dayNumber % candidates.length]!;
+  const views = mediaFor(lift, model).views;
+  const selectedAngle = views[studyAngle] ? studyAngle : viewOrder.find(v => views[v])!;
   const body = bodyFor(model);
   const figure = body?.[side];
   const tints = Object.fromEntries(
@@ -162,7 +169,7 @@ export default function Home() {
       <ScrollView contentContainerStyle={[{ paddingBottom: tabBarSpace, gap: 14 }, s.column]}>
         <Heading
           eyebrow="Muscle Pal"
-          title="Form studio"
+          title="Today's lift"
           action={
             <View style={[s.row, { gap: 8 }]}>
               <IconButton
@@ -186,17 +193,17 @@ export default function Home() {
           }
         />
         <View style={{ paddingHorizontal: 20, gap: 14 }}>
-          {squat && (
+          {lift && (
             <View style={{ gap: 10 }}>
-              <SquatStudy model={model} onAngleChange={setStudyAngle} />
+              <LiftPreview exercise={lift} model={model} angle={selectedAngle} onAngle={setStudyAngle} />
               <PressableScale
                 accessibilityRole="button"
-                accessibilityLabel={`Study ${squat.name}`}
-                onPress={() => router.push({ pathname: "/exercise/[id]", params: { id: squat.id, view: studyAngle } })}
+                accessibilityLabel={`Study ${lift.name}`}
+                onPress={() => router.push({ pathname: "/exercise/[id]", params: { id: lift.id, view: selectedAngle } })}
                 style={[s.row, { gap: 12, minHeight: 52 }]}
               >
                 <View style={{ flex: 1 }}>
-                  <Text style={s.title}>{squat.name}</Text>
+                  <Text style={s.title}>{lift.name}</Text>
                   <Text style={s.footnote}>Exercise guide</Text>
                 </View>
                 <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: colors.accent }}>
@@ -205,45 +212,6 @@ export default function Home() {
               </PressableScale>
             </View>
           )}
-          <PressableScale
-            accessibilityRole="button"
-            accessibilityLabel={entries.length ? `${readyShare}% of muscles ready. Open exercises.` : "Muscle readiness. Log a lift to start tracking. Open exercises."}
-            onPress={() => open()}
-            style={[s.row, { backgroundColor: colors.surface, borderRadius: 16, padding: 14, gap: 12 }]}
-          >
-            <Icon name="pulse" size={22} color={colors.ready} />
-            <View style={{ flex: 1 }}>
-              <Text style={s.headline}>Muscle readiness</Text>
-              <Text style={s.footnote}>{!entries.length ? "Log a lift to start tracking" : resting.length ? `Resting: ${resting.slice(0, 3).map(label).join(", ")}${resting.length > 3 ? ` +${resting.length - 3}` : ""}` : "All muscle groups ready"}</Text>
-            </View>
-            {entries.length > 0 && <Text style={[s.headline, { color: colors.ready }]}>{readyShare}%</Text>}
-            <Icon name="chevron-forward" size={16} color={colors.secondary} />
-          </PressableScale>
-          <View style={[s.row, { gap: 12, alignItems: "stretch" }]}>
-            <Stat
-              label="Day streak"
-              value={stats.current}
-              unit={stats.current === 1 ? "day" : "days"}
-              icon="flame"
-              onPress={() => router.navigate("/(tabs)/history")}
-              hint="Opens History"
-              footer={
-                <Text numberOfLines={1} style={s.footnote}>
-                  {stats.longest ? `Best: ${plural(stats.longest, "day")}` : "Log today to start"}
-                </Text>
-              }
-            />
-            <Stat
-              label="This week"
-              value={thisWeek.length}
-              unit={`of ${weeklyGoal} days`}
-              icon={goalMet ? "trophy" : "barbell"}
-              onPress={() => router.navigate("/(tabs)/history")}
-              hint="Opens History"
-              description={`${goalMet ? "Weekly goal reached." : `${weeklyGoal - thisWeek.length} to go for your goal.`}${thisWeek.length ? ` Trained ${thisWeek.map((d) => d.name).join(", ")}.` : ""}`}
-              footer={<WeekStrip days={week} today={today} />}
-            />
-          </View>
           <SectionTitle
             title="Routines"
             action={routines.length ? "New" : undefined}
@@ -291,6 +259,31 @@ export default function Home() {
               <Button secondary icon="add" title="Create a routine" onPress={addRoutine} />
             </View>
           )}
+          <View style={[s.row, { gap: 12, alignItems: "stretch" }]}>
+            <Stat
+              label="Day streak"
+              value={stats.current}
+              unit={stats.current === 1 ? "day" : "days"}
+              icon="flame"
+              onPress={() => router.navigate("/(tabs)/history")}
+              hint="Opens History"
+              footer={
+                <Text numberOfLines={1} style={s.footnote}>
+                  {stats.longest ? `Best: ${plural(stats.longest, "day")}` : "Log today to start"}
+                </Text>
+              }
+            />
+            <Stat
+              label="This week"
+              value={thisWeek.length}
+              unit={`of ${weeklyGoal} days`}
+              icon={goalMet ? "trophy" : "barbell"}
+              onPress={() => router.navigate("/(tabs)/history")}
+              hint="Opens History"
+              description={`${goalMet ? "Weekly goal reached." : `${weeklyGoal - thisWeek.length} to go for your goal.`}${thisWeek.length ? ` Trained ${thisWeek.map((d) => d.name).join(", ")}.` : ""}`}
+              footer={<WeekStrip days={week} today={today} />}
+            />
+          </View>
           {suggestions.length > 0 && (
             <>
               <SectionTitle title="Ready to train" />
@@ -328,6 +321,21 @@ export default function Home() {
               </View>
             </>
           )}
+          <SectionTitle title="Muscle readiness" />
+          <PressableScale
+            accessibilityRole="button"
+            accessibilityLabel={entries.length ? `${readyShare}% of muscles ready. Open exercises.` : "Muscle readiness. Log a lift to start tracking. Open exercises."}
+            onPress={() => open()}
+            style={[s.row, { backgroundColor: colors.surface, borderRadius: 16, padding: 14, gap: 12 }]}
+          >
+            <Icon name="pulse" size={22} color={colors.ready} />
+            <View style={{ flex: 1 }}>
+              <Text style={s.headline}>Recovery estimate</Text>
+              <Text style={s.footnote}>{!entries.length ? "Log a lift to start tracking" : resting.length ? `Resting: ${resting.slice(0, 3).map(label).join(", ")}${resting.length > 3 ? ` +${resting.length - 3}` : ""}` : "All muscle groups ready"}</Text>
+            </View>
+            {entries.length > 0 && <Text style={[s.headline, { color: colors.ready }]}>{readyShare}%</Text>}
+            <Icon name="chevron-forward" size={16} color={colors.secondary} />
+          </PressableScale>
           {figure && (
             <>
               <SectionTitle title="Body map" />

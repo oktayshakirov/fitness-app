@@ -1,6 +1,6 @@
 # Design — studio palette
 
-Dark is the default. Graphite surfaces and warm white text frame an interactive three-camera squat study.
+Dark is the default. Graphite surfaces and warm white text frame the camera picker and the rendered athlete.
 Cobalt marks actions, selected controls and the active floating tab. Every cobalt fill carries white
 text or a white glyph. In dark mode the screen is graphite and standalone links use a lighter blue.
 Recovery uses red, orange, ochre or yellow, and green for ready.
@@ -42,13 +42,13 @@ on the exercise screen, using the same red and orange as the video highlights.
 
 ## Model pictures
 
-The model picker and avatars use the same rendered athletes as the exercise library. The studio shows one moment of the barbell back squat from three cameras. Generate the six transparent stills with `scripts/make_squat_stills.py` and the studio backgrounds with `scripts/make_brand_assets.swift`.
+The model picker and avatars use the same rendered athletes as the exercise library. The welcome screen plays the actual bundled squat loop. Generate the six transparent stills with `scripts/make_squat_stills.py` and the studio backgrounds with `scripts/make_brand_assets.swift`.
 
 ## Screens
 
-**Onboarding.** The welcome screen lets people enlarge any of three camera views before tapping Get started. The remaining steps cover model, weight units, appearance and a summary of the selections.
+**Onboarding.** The welcome screen lets people change the camera on a playing squat before tapping Get started. The remaining steps cover model, weight units, appearance and a summary of the selections.
 
-**Home.** Form studio opens with the selected model on the squat stage. Tapping the exercise guide opens the lesson at the selected angle. The muscle readiness row prompts new users to log a lift and shows recovery after training. Two stat tiles: day streak (with the best streak below) and "This
+**Home.** Today's lift shows the selected model and rotates by the local calendar day. Ready exercises from routines take priority, followed by ready favourites and other ready exercises. Tapping the exercise guide opens the lesson at the selected angle. Routines and activity stats precede Muscle readiness, which groups the recovery estimate and body map. Two stat tiles: day streak (with the best streak below) and "This
 week": training days against the weekly goal ("2 of 3 days", a trophy once met) with a Mon–Sun
 bar strip. "Routines": a row per routine (exercises, done today) opening its screen, or a
 "Build a routine" card. "Ready to train": up to three exercises whose primary muscles are fully
@@ -70,6 +70,8 @@ Search matches at word starts and understands everyday words (legs, arms, back, 
 quads, delts, db/bb/kb, rdl, ohp), plurals and missing spaces ("push ups"). Exercises with no
 equipment count as Bodyweight, in the chip and on the card.
 Ad banner (free tier) docked at the bottom above the tab bar, never covering content.
+
+**Free form coaching.** Compare angles starts both cameras together and resynchronizes them at the loop boundary. The cameras stack on narrow screens. Half speed, pause and app focus apply to both. Cues follow the primary video clock, with fractions of a rep taken from each lift’s motion tempo. Captions occupy a dedicated band at the bottom of the player so the full athlete stays visible. Screen readers start with captions hidden and can enable them explicitly.
 
 **Exercise detail.** Video full width at the top (4:5, rounded 16), camera angle picker under
 it: one card per angle with that angle's own poster thumbnail and a plain name (Angled,

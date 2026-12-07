@@ -3,7 +3,8 @@ import { Alert, BackHandler, Pressable, ScrollView, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import { Image } from "expo-image";
 import { Icon } from "../src/components/Icon";
-import { SquatStudy } from "../src/components/SquatStudy";
+import { LiftPreview } from "../src/components/LiftPreview";
+import { exercises } from "../src/content";
 import Animated, {
   FadeInDown,
   FadeInLeft,
@@ -21,6 +22,7 @@ import type { Model } from "../src/content/types";
 import type { Appearance, Units } from "../src/storage/preferences";
 import { colors, useScheme } from "../src/theme";
 export { ScreenError as ErrorBoundary } from "../src/components/ErrorScreen";
+const welcomeLift = exercises.find(e => e.id === "barbell_back_squat") ?? exercises[0]!;
 const steps = ["welcome", "model", "units", "appearance", "ready"] as const;
 type Step = (typeof steps)[number];
 const appearanceChoices: { value: Appearance; title: string; detail: string; icon: IconName }[] = [
@@ -92,9 +94,9 @@ export default function Onboarding() {
           </View>
           <View style={{ gap: 14 }}>
             <Text accessibilityRole="header" style={[s.large, { fontSize: 36, lineHeight: 42 }]}>See the lift from every side.</Text>
-            <SquatStudy model={model} />
-            <Text style={s.headline}>Barbell Back Squat</Text>
-            <Text style={s.subhead}>Tap a camera view to study the same moment of the squat from another angle.</Text>
+            <LiftPreview exercise={welcomeLift} model={model} live />
+            <Text style={s.headline}>{welcomeLift.name}</Text>
+            <Text style={s.subhead}>Tap to turn the camera.</Text>
           </View>
           <View style={{ gap: 16, paddingBottom: 8 }}>
             <Dots step={step} />

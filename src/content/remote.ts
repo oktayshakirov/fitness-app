@@ -224,6 +224,11 @@ export function parseRelease(text: string): ContentRelease {
     if (!media.male && !media.female) fail(`${e.id} has no media`);
     const primary = known(strings(e.primary, `${e.id} primary`));
     if (!primary.length) fail(`${e.id} has no known primary muscle`);
+    const cues = strings(e.cues ?? [], `${e.id} cues`);
+    const times = e.cueTimes;
+    if (times !== undefined && (!Array.isArray(times) || times.length !== cues.length ||
+      !times.every((n, i) => typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= 1 &&
+        (i === 0 || n > times[i - 1])))) fail(`${e.id} has invalid cue times`);
     return {
       id: e.id,
       name: e.name,
@@ -231,7 +236,8 @@ export function parseRelease(text: string): ContentRelease {
       secondary: known(strings(e.secondary ?? [], `${e.id} secondary`)),
       equipment: strings(e.equipment ?? [], `${e.id} equipment`),
       steps: strings(e.steps, `${e.id} steps`),
-      cues: strings(e.cues ?? [], `${e.id} cues`),
+      cues,
+      ...(Array.isArray(times) ? { cueTimes: times as number[] } : {}),
       mistakes: strings(e.mistakes ?? [], `${e.id} mistakes`),
       breathing: typeof e.breathing === "string" ? e.breathing : "",
       source: typeof e.source === "string" ? e.source : "",

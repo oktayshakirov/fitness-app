@@ -28,6 +28,29 @@ def walk(node):
     elif isinstance(node, list):
         for value in node: yield from walk(value)
 
+def add_cue_times(exercise, specs):
+    """Use approved motion phases when the published guide has no explicit timing."""
+    cues = exercise.get('cues', [])
+    spec = specs / (exercise['id'] + '.json')
+    if 'cueTimes' in exercise or len(cues) != 2 or not spec.is_file():
+        return
+    tempo = json.loads(spec.read_text())['tempo']
+    start = tempo.get('start', tempo.get('hold_start', tempo.get('hold_top', 0)))
+    outward = tempo.get('out', tempo.get('down', tempo.get('work', 0)))
+    # These guides put preparation or setup first, then coach the outward motion.
+    on_departure = {'barbell_back_squat', 'barbell_bench_press', 'barbell_deadlift',
+                    'crunch', 'leg_curl', 'seated_cable_row', 'lunge', 'cable_crossover'}
+    setup_first = {'barbell_deadlift': 'Take tension through the arms before lifting.',
+                   'barbell_bench_press': 'Use rack safeties or an attentive spotter.',
+                   'glute_bridge': 'Keep both sides of the pelvis level.'}
+    if setup_first.get(exercise['id']) == cues[1]:
+        cues.reverse()
+    boundary = start if exercise['id'] in on_departure else start + outward
+    exercise['cueTimes'] = [0, round(boundary / sum(tempo.values()), 4)]
+
+for exercise in release['exercises']:
+    add_cue_times(exercise, releases.parent / 'motion' / 'specs')
+
 target = ROOT/'assets'/'content'
 shutil.rmtree(target, ignore_errors=True)
 shutil.rmtree(ROOT/'assets'/'development', ignore_errors=True)

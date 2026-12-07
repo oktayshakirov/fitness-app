@@ -14,13 +14,13 @@ name: M2 gestures and lifecycle
     id: exercise-barbell_back_squat
 - assertVisible: 1 of 5
 - swipe:
-    start: 35%, 45%
-    end: 35%, 22%
+    start: 35%, 54%
+    end: 35%, 32%
     duration: 270
 - assertVisible: 2 of 5
 - swipe:
-    start: 35%, 22%
-    end: 35%, 45%
+    start: 35%, 32%
+    end: 35%, 54%
     duration: 270
 - assertVisible: 1 of 5
 - pressKey: Home

@@ -29,6 +29,7 @@
         "Brace before each rep.",
         "Keep knees tracking with toes and heels grounded."
       ],
+      "cueTimes": [0, 0.0833],
       "mistakes": [
         "Resting the bar on the neck.",
         "Losing trunk position at the bottom."
@@ -160,9 +161,10 @@
         "Press up and slightly back to the starting position; rack securely after the set."
       ],
       "cues": [
-        "Keep wrists stacked over forearms.",
-        "Use rack safeties or an attentive spotter."
+        "Use rack safeties or an attentive spotter.",
+        "Keep wrists stacked over forearms."
       ],
+      "cueTimes": [0, 0.1111],
       "mistakes": [
         "Bouncing the bar off the chest.",
         "Lifting the pelvis off the pad."
@@ -296,6 +298,7 @@
         "Drive elbows back.",
         "Keep the neck aligned with the back."
       ],
+      "cueTimes": [0, 0.3611],
       "mistakes": [
         "Standing up to lift each rep.",
         "Rounding the lower back under load."
@@ -431,9 +434,10 @@
         "Stand tall, then hinge and bend the knees to lower the bar to the floor."
       ],
       "cues": [
-        "Keep the bar close to the legs.",
-        "Take tension through the arms before lifting."
+        "Take tension through the arms before lifting.",
+        "Keep the bar close to the legs."
       ],
+      "cueTimes": [0, 0.1111],
       "mistakes": [
         "Jerking the bar from the floor.",
         "Leaning backward at lockout."
@@ -566,6 +570,7 @@
         "Keep the bar close to the face as it passes.",
         "Finish with ribs over pelvis."
       ],
+      "cueTimes": [0, 0.4167],
       "mistakes": [
         "Excessively arching the lower back.",
         "Using knee drive in a strict press."
@@ -696,6 +701,7 @@
         "Keep knees tracking in the direction of the toes.",
         "Keep pressure through heel, big toe and little toe."
       ],
+      "cueTimes": [0, 0.5139],
       "mistakes": [
         "Letting knees collapse inward.",
         "Lifting the heels or dropping into the bottom."
@@ -828,6 +834,7 @@
         "Maintain the elbow bend.",
         "Keep the torso still as the arms sweep."
       ],
+      "cueTimes": [0, 0.0833],
       "mistakes": [
         "Turning the fly into a press.",
         "Reaching too far backward under tension."
@@ -957,6 +964,7 @@
         "Keep a small space between chin and chest.",
         "Use a short, controlled curl."
       ],
+      "cueTimes": [0, 0.0833],
       "mistakes": [
         "Pulling the head forward with the hands.",
         "Using momentum to sit all the way up."
@@ -1057,6 +1065,7 @@
         "Keep the shoulders controlled.",
         "Keep elbows tracking back."
       ],
+      "cueTimes": [0, 0.4444],
       "mistakes": [
         "Dropping abruptly into the bottom.",
         "Shrugging or forcing excessive shoulder depth."
@@ -1188,6 +1197,7 @@
         "Keep wrists in line with forearms.",
         "Keep the torso still."
       ],
+      "cueTimes": [0, 0.4167],
       "mistakes": [
         "Swinging the weights with the hips.",
         "Bending wrists back at the top."
@@ -1289,6 +1299,7 @@
         "Keep the knee bend small and fairly constant.",
         "Keep neck and back aligned."
       ],
+      "cueTimes": [0, 0.5],
       "mistakes": [
         "Turning the hinge into a squat.",
         "Lowering farther by rounding the lower back."
@@ -1420,6 +1431,7 @@
         "Keep wrists above elbows.",
         "Let the shoulder blades rotate upward."
       ],
+      "cueTimes": [0, 0.3889],
       "mistakes": [
         "Leaning back to turn the movement into an incline press.",
         "Banging the dumbbells together."
@@ -1552,6 +1564,7 @@
         "Keep ribs down and neck relaxed.",
         "Let the shoulder blades move."
       ],
+      "cueTimes": [0, 0.3889],
       "mistakes": [
         "Leaning back to finish the pull.",
         "Pulling down toward the chest."
@@ -1680,9 +1693,10 @@
         "Pause, then lower the pelvis with control."
       ],
       "cues": [
-        "Squeeze the glutes at the top.",
-        "Keep both sides of the pelvis level."
+        "Keep both sides of the pelvis level.",
+        "Squeeze the glutes at the top."
       ],
+      "cueTimes": [0, 0.3889],
       "mistakes": [
         "Arching the lower back to gain height.",
         "Pushing mainly through the toes."
@@ -1785,6 +1799,7 @@
         "Keep knees tracking over toes.",
         "Keep the dumbbell close to the chest."
       ],
+      "cueTimes": [0, 0.5139],
       "mistakes": [
         "Holding the weight away from the body.",
         "Letting heels lift at the bottom."
@@ -1914,6 +1929,7 @@
         "Keep thumbs pointing up.",
         "Keep shoulders quiet."
       ],
+      "cueTimes": [0, 0.4167],
       "mistakes": [
         "Twisting the palms upward mid-rep.",
         "Rocking backward to lift the weights."
@@ -2016,6 +2032,7 @@
         "Use a hip hinge with soft knees.",
         "Finish tall without leaning backward."
       ],
+      "cueTimes": [0, 0.475],
       "mistakes": [
         "Lifting the bell with the shoulders.",
         "Squatting deeply or hinging too early on the return."
@@ -2150,6 +2167,7 @@
         "Pull in front of the head.",
         "Keep the torso angle steady."
       ],
+      "cueTimes": [0, 0.3889],
       "mistakes": [
         "Pulling behind the neck.",
         "Rocking backward or yanking the stack."
@@ -2279,6 +2297,7 @@
         "Lead with the upper arms.",
         "Keep hands and elbows at a similar height."
       ],
+      "cueTimes": [0, 0.4167],
       "mistakes": [
         "Throwing the weights upward.",
         "Shrugging or turning thumbs sharply downward."
@@ -2408,6 +2427,7 @@
         "Keep the pelvis still.",
         "Curl through the knees with smooth tension."
       ],
+      "cueTimes": [0, 0.0833],
       "mistakes": [
         "Lifting the hips away from the pad.",
         "Using a load that prevents a controlled return."
@@ -2537,6 +2557,7 @@
         "Keep hips against the seat.",
         "Use a controlled range and even effort from both legs."
       ],
+      "cueTimes": [0, 0.3889],
       "mistakes": [
         "Kicking the roller with momentum.",
         "Lifting the hips to move the weight."
@@ -2670,6 +2691,7 @@
         "Keep the whole foot against the plate.",
         "Track knees in line with toes."
       ],
+      "cueTimes": [0, 0.4722],
       "mistakes": [
         "Lowering until the lower back lifts.",
         "Locking the knees forcefully."
@@ -2801,6 +2823,7 @@
         "Keep the front knee tracking over the toes.",
         "Lower with control and keep the pelvis level."
       ],
+      "cueTimes": [0, 0.0833],
       "mistakes": [
         "Stepping onto a tightrope line.",
         "Bouncing the rear knee off the floor."
@@ -2935,6 +2958,7 @@
         "Keep the neck in line with the trunk.",
         "Let the shoulder blade glide as the arm moves."
       ],
+      "cueTimes": [0, 0.3611],
       "mistakes": [
         "Rotating the whole torso to lift the weight.",
         "Shrugging the shoulder toward the ear."
@@ -3064,6 +3088,7 @@
         "Push the forearms into the floor.",
         "Keep the ribs over the pelvis."
       ],
+      "cueTimes": [0, 0.5],
       "mistakes": [
         "Sagging through the lower back.",
         "Holding the breath or lifting the hips too high."
@@ -3164,6 +3189,7 @@
         "Keep the legs quiet.",
         "Let the shoulder blades rotate as the arms move."
       ],
+      "cueTimes": [0, 0.4167],
       "mistakes": [
         "Kicking or swinging to finish the rep.",
         "Reaching with the chin while the body stays low."
@@ -3296,6 +3322,7 @@
         "Keep elbows angled back from the torso.",
         "Move chest and hips together."
       ],
+      "cueTimes": [0, 0.4444],
       "mistakes": [
         "Letting the hips sag.",
         "Reaching the chin forward instead of lowering the chest."
@@ -3394,6 +3421,7 @@
         "Keep shoulders quiet.",
         "Keep the wrists aligned with the forearms."
       ],
+      "cueTimes": [0, 0.4167],
       "mistakes": [
         "Using a torso dip to finish.",
         "Pulling elbows backward instead of extending them."
@@ -3528,6 +3556,7 @@
         "Keep the torso nearly still.",
         "Pull elbows close past the ribs."
       ],
+      "cueTimes": [0, 0.0833],
       "mistakes": [
         "Rocking backward to move the stack.",
         "Shrugging the shoulders."
@@ -3626,6 +3655,7 @@
         "Keep wrists neutral.",
         "Move mainly at the elbows."
       ],
+      "cueTimes": [0, 0.4167],
       "mistakes": [
         "Leaning body weight onto the bar.",
         "Letting elbows flare or drift with every rep."

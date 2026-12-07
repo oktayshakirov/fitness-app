@@ -35,8 +35,12 @@ name: M1 and M2 native smoke
 - waitForAnimationToEnd:
     timeout: 2000
 - inputText: "barbell bench press"
-- pressKey: Enter
 - assertVisible: "1 exercise"
+# Dragging the results tucks away the search field while retaining the filter.
+- swipe:
+    start: 25%, 58%
+    end: 25%, 40%
+    duration: 300
 - tapOn:
     id: exercise-barbell_bench_press
 - assertVisible: "1 of 1"

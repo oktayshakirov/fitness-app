@@ -7,8 +7,10 @@ name: First launch and Form Studio camera handoff
       visible: Get started
     commands:
       - takeScreenshot: welcome
-      - tapOn: Enlarge side view
-      - assertVisible: Side view
+      - tapOn: Side
+      - assertVisible:
+          text: Side
+          selected: true
       - tapOn: Get started
       - tapOn: Female model
       - tapOn: Continue
@@ -17,15 +19,33 @@ name: First launch and Form Studio camera handoff
       - takeScreenshot: appearance
       - tapOn: Continue
       - tapOn: Start training
-- assertVisible: Form studio
+- assertVisible: Today's lift
 - takeScreenshot: home
-- tapOn: Enlarge side view
-- assertVisible: Side view
-- tapOn: Study Barbell Back Squat
+- tapOn: Side
 - assertVisible:
     text: Side
     selected: true
+- tapOn: "Study .*"
+- assertVisible:
+    text: Side
+    selected: true
+- scrollUntilVisible:
+    element: Compare angles
+    direction: DOWN
+- tapOn: Compare angles
+- assertVisible:
+    text: Compare angles
+    checked: true
+- scrollUntilVisible:
+    element: Slow motion
+    direction: UP
+- tapOn: Slow motion
 - takeScreenshot: lesson
+- tapOn: Pause video
+- tapOn: Log this exercise
+- assertVisible: Log exercise
+- takeScreenshot: log
+- tapOn: Done
 - tapOn: Close exercise
 - tapOn: "Profile.*"
 - scrollUntilVisible:
@@ -34,9 +54,9 @@ name: First launch and Form Studio camera handoff
     centerElement: true
 - tapOn: Light
 - tapOn: "Home.*"
-- assertVisible: Form studio
+- assertVisible: Today's lift
 - takeScreenshot: light-home
 - stopApp
 - launchApp
-- assertVisible: Form studio
+- assertVisible: Today's lift
 - takeScreenshot: restored-light

@@ -480,3 +480,17 @@ test("a rejected release returns to the bundle and only a newer one is fetched",
   assert.equal(loadContent(io, bundled, uri).release.contentVersion, "v0.3.2");
   assert.equal(readState(io).rejected, "v0.3.1");
 });
+
+test("timed cues survive parsing and older content can omit timings", () => {
+  const { release } = makeBundled();
+  const lift = release.exercises[0]!;
+  lift.cues = ["Set up", "Return"];
+  const parse = () => parseRelease(JSON.stringify(release)).exercises[0]!;
+  assert.equal(parse().cueTimes, undefined);
+  lift.cueTimes = [0, 0.62];
+  assert.deepEqual(parse().cueTimes, lift.cueTimes);
+  for (const invalid of [[0], [0, 0], [0, 1.1], [0.6, 0.2]]) {
+    lift.cueTimes = invalid;
+    assert.throws(parse, /invalid cue times/);
+  }
+});

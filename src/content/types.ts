@@ -58,6 +58,8 @@ export interface Exercise {
   equipment: string[];
   steps: string[];
   cues: string[];
+  /** Start of each cue as a fraction of a rendered repetition. */
+  cueTimes?: number[];
   mistakes: string[];
   breathing: string;
   source: string;
