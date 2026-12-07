@@ -17,7 +17,8 @@ import {
 } from "../../src/components/ui";
 import Animated, { FadeIn, FadeOut, useAnimatedStyle, withTiming } from "react-native-reanimated";
 import { BodyFigure } from "../../src/components/BodyFigure";
-import { PressableScale, ProgressBar, motion } from "../../src/components/motion";
+import { PressableScale, motion } from "../../src/components/motion";
+import { SquatStudy, type StudyAngle } from "../../src/components/SquatStudy";
 import { Avatar } from "../../src/components/Avatar";
 import { bodyFor, content, coverFor, exercises, label, mediaBackground } from "../../src/content";
 import { muscleIds, type Muscle } from "../../src/content/types";
@@ -60,12 +61,11 @@ function WeekStrip({ days, today }: { days: { key: string; active: boolean }[]; 
     </View>
   );
 }
-function greeting(hour: number) {
-  return hour < 5 ? "Good night" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-}
 export default function Home() {
   useScheme();
   const { model, recoverySpeed, weeklyGoal, favorites } = useSettings();
+  const [studyAngle, setStudyAngle] = useState<StudyAngle>("threeq");
+  const squat = exercises.find((exercise) => exercise.id === "barbell_back_squat");
   const routines = useRoutines();
   const isPro = useIsPro();
   const entries = useEntries();
@@ -161,8 +161,8 @@ export default function Home() {
     <Screen>
       <ScrollView contentContainerStyle={[{ paddingBottom: tabBarSpace, gap: 14 }, s.column]}>
         <Heading
-          eyebrow={greeting(new Date(now).getHours())}
-          title="Ready to train?"
+          eyebrow="Muscle Pal"
+          title="Form studio"
           action={
             <View style={[s.row, { gap: 8 }]}>
               <IconButton
@@ -186,46 +186,38 @@ export default function Home() {
           }
         />
         <View style={{ paddingHorizontal: 20, gap: 14 }}>
+          {squat && (
+            <View style={{ gap: 10 }}>
+              <SquatStudy model={model} onAngleChange={setStudyAngle} />
+              <PressableScale
+                accessibilityRole="button"
+                accessibilityLabel={`Study ${squat.name}`}
+                onPress={() => router.push({ pathname: "/exercise/[id]", params: { id: squat.id, view: studyAngle } })}
+                style={[s.row, { gap: 12, minHeight: 52 }]}
+              >
+                <View style={{ flex: 1 }}>
+                  <Text style={s.title}>{squat.name}</Text>
+                  <Text style={s.footnote}>Exercise guide</Text>
+                </View>
+                <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: colors.accent }}>
+                  <Icon name="arrow-forward" size={20} color={colors.onAccent} />
+                </View>
+              </PressableScale>
+            </View>
+          )}
           <PressableScale
             accessibilityRole="button"
-            accessibilityLabel={`${readyShare}% of muscles ready. Open exercises.`}
+            accessibilityLabel={entries.length ? `${readyShare}% of muscles ready. Open exercises.` : "Muscle readiness. Log a lift to start tracking. Open exercises."}
             onPress={() => open()}
-            scaleTo={0.98}
-            style={{ backgroundColor: colors.accent, borderRadius: 24, padding: 18, gap: 14 }}
+            style={[s.row, { backgroundColor: colors.surface, borderRadius: 16, padding: 14, gap: 12 }]}
           >
-            <View style={[s.row, { gap: 10 }]}>
-              <View
-                style={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: 17,
-                  borderWidth: 1.5,
-                  borderColor: colors.onAccent,
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <Icon name="pulse" size={17} color={colors.onAccent} />
-              </View>
-              <Text style={[s.subhead, { color: colors.onAccent, fontWeight: "500", flex: 1 }]}>
-                Muscle recovery
-              </Text>
-              <Icon name="arrow-forward" size={20} color={colors.onAccent} />
+            <Icon name="pulse" size={22} color={colors.ready} />
+            <View style={{ flex: 1 }}>
+              <Text style={s.headline}>Muscle readiness</Text>
+              <Text style={s.footnote}>{!entries.length ? "Log a lift to start tracking" : resting.length ? `Resting: ${resting.slice(0, 3).map(label).join(", ")}${resting.length > 3 ? ` +${resting.length - 3}` : ""}` : "All muscle groups ready"}</Text>
             </View>
-            <View style={[s.row, { alignItems: "flex-end", justifyContent: "space-between" }]}>
-              <Text style={{ color: colors.onAccent, fontSize: 18, fontWeight: "600", lineHeight: 24, flex: 1 }}>
-                {!entries.length
-                  ? "Log an exercise to start tracking"
-                  : resting.length
-                    ? `Resting: ${resting.slice(0, 3).map(label).join(", ")}${resting.length > 3 ? ` +${resting.length - 3}` : ""}`
-                    : "Everything is ready to train"}
-              </Text>
-              <Text style={{ color: colors.onAccent, fontSize: 40, fontWeight: "700", lineHeight: 46 }}>
-                {readyShare}
-                <Text style={{ color: colors.onAccent, fontSize: 16, fontWeight: "600" }}>% ready</Text>
-              </Text>
-            </View>
-            <ProgressBar value={readyShare / 100} fill={colors.onAccent} track="rgba(255,255,255,0.24)" />
+            {entries.length > 0 && <Text style={[s.headline, { color: colors.ready }]}>{readyShare}%</Text>}
+            <Icon name="chevron-forward" size={16} color={colors.secondary} />
           </PressableScale>
           <View style={[s.row, { gap: 12, alignItems: "stretch" }]}>
             <Stat

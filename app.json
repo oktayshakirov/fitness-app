@@ -52,8 +52,8 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/brand/splash-light.png",
-          "backgroundColor": "#F5F5F2",
+          "image": "./assets/brand/splash.png",
+          "backgroundColor": "#16181D",
           "imageWidth": 240,
           "resizeMode": "contain",
           "dark": {
@@ -61,8 +61,8 @@
             "backgroundColor": "#16181D"
           },
           "android": {
-            "image": "./assets/brand/splash-android-light.png",
-            "backgroundColor": "#F5F5F2",
+            "image": "./assets/brand/splash-android.png",
+            "backgroundColor": "#16181D",
             "imageWidth": 288,
             "dark": {
               "image": "./assets/brand/splash-android.png",
@@ -195,7 +195,7 @@
     "web": {
       "favicon": "./assets/brand/favicon.png",
       "name": "Muscle Pal",
-      "backgroundColor": "#F5F5F2"
+      "backgroundColor": "#16181D"
     }
   }
 }

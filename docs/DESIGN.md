@@ -1,6 +1,6 @@
 # Design — studio palette
 
-Light is the default. Off-white screens and white cards sit alongside exercise renders shot on white.
+Dark is the default. Graphite surfaces and warm white text frame an interactive three-camera squat study.
 Cobalt marks actions, selected controls and the active floating tab. Every cobalt fill carries white
 text or a white glyph. In dark mode the screen is graphite and standalone links use a lighter blue.
 Recovery uses red, orange, ochre or yellow, and green for ready.
@@ -19,8 +19,8 @@ captures, which would stop `colors` from switching.
 | Token | Light | Dark |
 |---|---|---|
 | Screen | `#F5F5F2` | `#16181D` |
-| Card | `#FFFFFF` | `#202228` |
-| Text | `#111318` | `#FFFFFF` |
+| Card | `#FFFFFF` | `#232426` |
+| Text | `#111318` | `#F5F1EA` |
 | Accent fill | `#2747F5` | `#2747F5` |
 | Accent text | `#2747F5` | `#AAB8FF` |
 | Ready | `#176442` | `#66D69D` |
@@ -42,21 +42,13 @@ on the exercise screen, using the same red and orange as the video highlights.
 
 ## Model pictures
 
-Onboarding, the model choice and avatars use `src/components/modelImages.ts` (generated people in
-charcoal kit with blue accents). Exercise videos and the body map keep the 3D models.
+The model picker and avatars use the same rendered athletes as the exercise library. The studio shows one moment of the barbell back squat from three cameras. Generate the six transparent stills with `scripts/make_squat_stills.py` and the studio backgrounds with `scripts/make_brand_assets.swift`.
 
 ## Screens
 
-**Onboarding (5 steps, one decision per screen).** Welcome: both hero renders on a soft cobalt
-glow, "Train with correct form", page dots, cobalt "Get started" pill with an arrow. "Choose
-your model": two tall hero cards, cobalt outline when selected. "Weight units": two large
-radio cards (Kilograms, Pounds). Appearance offers Light, Dark and Automatic. "You're all set": cobalt check, chips summarising the choices,
-a card of what the app does, "Start training" and the privacy link. No account, no quiz, no
-paywall.
+**Onboarding.** The welcome screen lets people enlarge any of three camera views before tapping Get started. The remaining steps cover model, weight units, appearance and a summary of the selections.
 
-**Home.** Greeting eyebrow, "Ready to train?", info button and a round avatar of the chosen
-model (opens Profile). A cobalt recovery card (share of muscles ready, which muscles are
-resting, progress bar). Two stat tiles: day streak (with the best streak below) and "This
+**Home.** Form studio opens with the selected model on the squat stage. Tapping the exercise guide opens the lesson at the selected angle. The muscle readiness row prompts new users to log a lift and shows recovery after training. Two stat tiles: day streak (with the best streak below) and "This
 week": training days against the weekly goal ("2 of 3 days", a trophy once met) with a Mon–Sun
 bar strip. "Routines": a row per routine (exercises, done today) opening its screen, or a
 "Build a routine" card. "Ready to train": up to three exercises whose primary muscles are fully
@@ -181,5 +173,4 @@ cross-fade and the toast countdown are off then too.
 - From fitness-automation (our renders): exercise videos/posters (dark bg), body views and
   muscle masks per model, onboarding hero renders, equipment icons.
 - Icons: SF Symbols on iOS via `expo-symbols`, matching Material/lucide on Android.
-- ChatGPT images only for: app icon, store screenshot backgrounds, abstract empty-state
-  illustrations. Keep them in the same dark/accent style.
+- The phone and Watch icons use the three-quarter squat render from the same pipeline.

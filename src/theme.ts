@@ -5,7 +5,7 @@ import { colors, palettes, type Palette, type Scheme } from "./palettes";
 
 export { colors, palettes, type Palette, type Scheme };
 
-let current: Scheme = "light";
+let current: Scheme = "dark";
 const listeners = new Set<() => void>();
 
 /** Switches the palette. Call `notifyScheme()` after render so mounted screens repaint. */

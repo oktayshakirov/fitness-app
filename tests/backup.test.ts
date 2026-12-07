@@ -6,7 +6,7 @@ import {
   parseBackup,
   serializeBackup,
 } from "../src/storage/backup";
-import { defaults } from "../src/storage/preferences";
+import { defaults, parsePreferences } from "../src/storage/preferences";
 import { migrate } from "../src/storage/migrations";
 import type { LogEntry } from "../src/storage/types";
 const log: LogEntry = {
@@ -85,4 +85,12 @@ test("failure after inserting logs rolls back logs and preferences together", ()
   assert.equal(db.prepare("SELECT count(*) AS n FROM entries").get()?.n, 0);
   assert.equal(db.prepare("SELECT count(*) AS n FROM settings").get()?.n, 0);
   db.close();
+});
+
+test("appearance defaults to dark and retains explicit choices", () => {
+  assert.equal(defaults.appearance, "dark");
+  for (const appearance of ["light", "system", "dark"]) {
+    assert.equal(parsePreferences({ ...defaults, appearance }).appearance, appearance);
+  }
+  assert.equal(parsePreferences({ ...defaults, appearance: undefined }).appearance, "dark");
 });

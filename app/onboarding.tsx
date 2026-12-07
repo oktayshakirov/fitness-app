@@ -3,9 +3,8 @@ import { Alert, BackHandler, Pressable, ScrollView, View } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import { Image } from "expo-image";
 import { Icon } from "../src/components/Icon";
-import { modelImages } from "../src/components/modelImages";
+import { SquatStudy } from "../src/components/SquatStudy";
 import Animated, {
-  FadeIn,
   FadeInDown,
   FadeInLeft,
   FadeInRight,
@@ -86,50 +85,22 @@ export default function Onboarding() {
   if (step === "welcome")
     return (
       <Screen>
-        <View style={[s.column, { flex: 1, padding: 20, paddingBottom: 28 }]}>
-          <View style={[s.row, { justifyContent: "center", gap: 8, marginTop: 8 }]}>
-            <Image
-              source={require("../assets/brand/logo.png")}
-              contentFit="contain"
-              accessible={false}
-              style={{ width: 34, height: 34 }}
-            />
-            <Text style={{ color: colors.text, fontSize: 20, fontWeight: "700" }}>Muscle Pal</Text>
+        <ScrollView contentContainerStyle={[s.column, { flexGrow: 1, padding: 20, gap: 22, justifyContent: "space-between" }]}>
+          <View style={[s.row, { gap: 10 }]}>
+            <Image source={require("../assets/brand/icon.png")} accessible={false} style={{ width: 40, height: 40, borderRadius: 10 }} />
+            <Text style={s.title}>Muscle Pal</Text>
           </View>
-          <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-            <Image
-              source={require("../assets/ui/glow.png")}
-              style={{ position: "absolute", width: "130%", aspectRatio: 1, opacity: 0.45 }}
-            />
-            <Animated.View
-              entering={FadeIn.duration(500)}
-              style={{ flexDirection: "row", width: "100%", height: "92%" }}
-            >
-              {(["male", "female"] as const).map((m) => (
-                <Image
-                  key={m}
-                  source={modelImages[m].body}
-                  contentFit="contain"
-                  accessible={false}
-                  style={{ flex: 1, marginHorizontal: -28 }}
-                />
-              ))}
-            </Animated.View>
+          <View style={{ gap: 14 }}>
+            <Text accessibilityRole="header" style={[s.large, { fontSize: 36, lineHeight: 42 }]}>See the lift from every side.</Text>
+            <SquatStudy model={model} />
+            <Text style={s.headline}>Barbell Back Squat</Text>
+            <Text style={s.subhead}>Tap a camera view to study the same moment of the squat from another angle.</Text>
           </View>
-          <Animated.View entering={FadeInDown.delay(120).duration(400)} style={{ gap: 10, alignItems: "center" }}>
-            <Text style={s.subhead}>Welcome</Text>
-            <Text accessibilityRole="header" style={[s.large, { textAlign: "center" }]}>
-              Train with correct form
-            </Text>
-            <Text style={[s.subhead, { textAlign: "center", fontSize: 15, lineHeight: 22 }]}>
-              3D exercise loops, muscle recovery and one-tap logging. No account needed.
-            </Text>
-          </Animated.View>
-          <Animated.View entering={FadeInDown.delay(220).duration(400)} style={{ marginTop: 24, gap: 20 }}>
+          <View style={{ gap: 16, paddingBottom: 8 }}>
             <Dots step={step} />
             <Button title="Get started" arrow onPress={() => go("model")} />
-          </Animated.View>
-        </View>
+          </View>
+        </ScrollView>
       </Screen>
     );
   return (

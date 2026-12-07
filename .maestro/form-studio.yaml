@@ -1,0 +1,42 @@
+appId: com.shadev.musclepal
+name: First launch and Form Studio camera handoff
+---
+- launchApp
+- runFlow:
+    when:
+      visible: Get started
+    commands:
+      - takeScreenshot: welcome
+      - tapOn: Enlarge side view
+      - assertVisible: Side view
+      - tapOn: Get started
+      - tapOn: Female model
+      - tapOn: Continue
+      - tapOn: Continue
+      - assertVisible: Dark
+      - takeScreenshot: appearance
+      - tapOn: Continue
+      - tapOn: Start training
+- assertVisible: Form studio
+- takeScreenshot: home
+- tapOn: Enlarge side view
+- assertVisible: Side view
+- tapOn: Study Barbell Back Squat
+- assertVisible:
+    text: Side
+    selected: true
+- takeScreenshot: lesson
+- tapOn: Close exercise
+- tapOn: "Profile.*"
+- scrollUntilVisible:
+    element: Light
+    direction: DOWN
+    centerElement: true
+- tapOn: Light
+- tapOn: "Home.*"
+- assertVisible: Form studio
+- takeScreenshot: light-home
+- stopApp
+- launchApp
+- assertVisible: Form studio
+- takeScreenshot: restored-light

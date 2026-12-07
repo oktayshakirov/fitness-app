@@ -3,6 +3,8 @@
 Drafts for App Store Connect and Google Play. Nothing here has been submitted; no store
 accounts or listings exist yet (MVP rule: no accounts or submissions without Oktay's go-ahead).
 
+The first-launch preview shows the same squat from three camera angles. Home uses the selected athlete and carries the chosen camera into the offline exercise guide. [Review the dark Home screen](reviews/form-studio/home.png).
+
 ## Decisions Oktay still has to make
 
 - **Store name: Muscle Pal** (chosen 2026-11-09). On 2026-11-07 no app with this name was on the

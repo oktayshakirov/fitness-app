@@ -3,6 +3,8 @@
 Offline-first Expo / TypeScript app for iOS and Android. Product scope: [MVP](docs/MVP.md),
 visual system: [Design](docs/DESIGN.md), progress: [Plan](docs/PLAN.md).
 
+Fresh installs open in Dark. Form studio lets you compare three views of the squat and open its offline exercise guide at the selected angle.
+
 ## Local development
 
 Node 22.13+; Xcode with the iOS and watchOS platforms (Xcode > Settings > Components; the iOS app embeds

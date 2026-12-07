@@ -3,11 +3,11 @@ export type Scheme = "dark" | "light";
 
 const dark = {
   bg: "#16181D",
-  surface: "#202228",
+  surface: "#232426",
   surface2: "#292C32",
   surface3: "#34373E",
   separator: "rgba(255,255,255,0.08)",
-  text: "#FFFFFF",
+  text: "#F5F1EA",
   secondary: "rgba(235,235,245,0.62)",
   tertiary: "#B1B4BC",
   /** Cobalt fills: buttons, selection, the recovery card. Text on them is `onAccent`. */
@@ -54,4 +54,4 @@ export const palettes: Record<Scheme, Palette> = { dark, light };
  * The colours of the active scheme. Changed in place by `setScheme` in theme.ts, so `colors.text`
  * keeps working everywhere; screens call `useScheme()` so they re-render when it changes.
  */
-export const colors: Palette = { ...light };
+export const colors: Palette = { ...dark };

@@ -143,6 +143,7 @@ export default function ExerciseDetail() {
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{
     id: string;
+    view?: CameraView;
     muscle?: string;
     equipment?: string;
     query?: string;
@@ -178,7 +179,7 @@ export default function ExerciseDetail() {
   useEffect(() => {
     setIndex(Math.max(0, initial));
   }, [initial, params.id]);
-  const [view, setView] = useState<CameraView>(preferredView);
+  const [view, setView] = useState<CameraView>(params.view && viewOrder.includes(params.view) ? params.view : preferredView);
   const chooseView = (next: CameraView) => {
     preferredView = next;
     setView(next);

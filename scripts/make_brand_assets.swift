@@ -216,6 +216,34 @@ func studioHighlights(_ image: CGImage) -> CGImage {
   return c.makeImage()!
 }
 
+// Two lights for the Form Studio contact sheet, with registration marks and a floor ellipse.
+for (name, inner, outer) in [("warm", [0.94, 0.88, 0.76], [0.32, 0.30, 0.28]),
+                             ("cool", [0.78, 0.84, 0.88], [0.23, 0.27, 0.31])] {
+  let c = canvas(600, 480, opaque: true)
+  let stops = (inner + [1.0] + outer + [1.0]).map { CGFloat($0) }
+  let light = CGGradient(colorSpace: sRGB, colorComponents: stops, locations: [0, 1], count: 2)!
+  c.drawRadialGradient(light, startCenter: CGPoint(x: 300, y: 240), startRadius: 60,
+                       endCenter: CGPoint(x: 300, y: 240), endRadius: 402,
+                       options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+  c.setStrokeColor(CGColor(gray: 1, alpha: 0.32))
+  c.setLineDash(phase: 0, lengths: [5, 9])
+  c.strokeLineSegments(between: [CGPoint(x: 300, y: 0), CGPoint(x: 300, y: 480),
+                                 CGPoint(x: 0, y: 96), CGPoint(x: 600, y: 96)])
+  c.setLineDash(phase: 0, lengths: [])
+  c.setLineWidth(2)
+  c.setStrokeColor(CGColor(gray: 1, alpha: 0.72))
+  c.strokeEllipse(in: CGRect(x: 48, y: 34, width: 504, height: 110))
+  for x in [24, 576] {
+    for y in [22, 458] {
+      c.move(to: CGPoint(x: x == 24 ? 56 : 544, y: y))
+      c.addLine(to: CGPoint(x: x, y: y))
+      c.addLine(to: CGPoint(x: x, y: y == 22 ? 54 : 426))
+    }
+  }
+  c.strokePath()
+  write(c.makeImage()!, "\(brand)/studio/\(name)-stage.png")
+}
+
 // Muscle icons: the artwork is 1254 px with wide margins; the UI shows it at 28-64 pt.
 let muscles = [
   "chest", "shoulders", "biceps", "triceps", "forearms", "abs", "quadriceps", "hamstrings", "glutes",
@@ -232,7 +260,7 @@ for muscle in muscles {
 let models = "assets/ui/models"
 try FileManager.default.createDirectory(atPath: models, withIntermediateDirectories: true)
 for model in ["male", "female"] {
-  let body = studioHighlights(load("assets/ui/model-placeholders/\(model)-full-body.png"))
+  let body = load("assets/content/heroes/\(model)/hero.webp")
   let (w, h) = (600, 900)
   let area = artBounds(body)
   let scale = CGFloat(h) * 0.96 / area.height
@@ -243,7 +271,7 @@ for model in ["male", "female"] {
       x: (CGFloat(w) - area.width * scale) / 2, y: CGFloat(h) * 0.02,
       width: area.width * scale, height: area.height * scale))
   write(c.makeImage()!, "\(models)/\(model)-body.png")
-  write(
-    resized(studioHighlights(load("assets/ui/model-placeholders/\(model)-profile.png")), to: 256, opaque: false),
-    "\(models)/\(model)-profile.png")
+  let faceSize = area.height * 0.29
+  let portrait = CGRect(x: area.midX - faceSize / 2, y: area.minY, width: faceSize, height: faceSize).integral
+  write(resized(body.cropping(to: portrait)!, to: 256, opaque: false), "\(models)/\(model)-profile.png")
 }
