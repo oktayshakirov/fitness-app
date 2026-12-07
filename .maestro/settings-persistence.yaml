@@ -8,8 +8,11 @@ name: M5 saved preferences after process restart
 - assertNotVisible: Get started
 - tapOn: "Profile.*"
 - scrollUntilVisible:
-    element: Female model
+    element: Your training
     direction: UP
+- scrollUntilVisible:
+    element: Female model
+    direction: DOWN
 - runFlow:
     when:
       platform: Android
@@ -17,9 +20,17 @@ name: M5 saved preferences after process restart
       - assertVisible:
           text: Female model
           checked: true
+- scrollUntilVisible:
+    element: lb
+    direction: DOWN
+    centerElement: true
 - assertVisible:
     text: lb
     selected: true
+- scrollUntilVisible:
+    element: Slow
+    direction: DOWN
+    centerElement: true
 - assertVisible:
     text: Slow
     selected: true

@@ -4,8 +4,7 @@ name: M6 remote content (after a staged v0.3.1 fixture and a JS restart)
 # Setup: python3 scripts/make_test_release.py, serve work/remote-fixture on :8790,
 # start Metro with EXPO_PUBLIC_CONTENT_URL=http://127.0.0.1:8790/, open the app once
 # (it stages v0.3.1), then restart it. See README "Remote content".
-- launchApp:
-    stopApp: false
+- launchApp
 - runFlow:
     when:
       visible: "Toggle performance monitor"
@@ -28,7 +27,7 @@ name: M6 remote content (after a staged v0.3.1 fixture and a JS restart)
       - tapOn: Continue
       - tapOn: Continue
       - tapOn: Start training
-- openLink: "fitness://exercises"
+- tapOn: "Exercises.*"
 - extendedWaitUntil:
     visible: "Search exercises"
     timeout: 30000
@@ -48,7 +47,8 @@ name: M6 remote content (after a staged v0.3.1 fixture and a JS restart)
 - assertVisible: "Push-up (mirrored test)"
 - assertVisible: "Pause video"
 - takeScreenshot: remote-exercise
-- openLink: "fitness://profile"
+- tapOn: Close exercise
+- tapOn: "Profile.*"
 - scrollUntilVisible:
     element: "v0.3.1 · 31 exercises"
     direction: DOWN
