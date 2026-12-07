@@ -32,7 +32,10 @@ name: M3 tracking and persistence
     text: Log Barbell Back Squat
     waitToSettleTimeoutMs: 500
 - assertVisible: "Logged.*"
-- tapOn: Undo
+- tapOn:
+    text: Undo
+    waitToSettleTimeoutMs: 200
+    retryTapIfNoChange: false
 - tapOn:
     id: exercise-barbell_back_squat
 # Pause first: on Android a playing video keeps UiAutomator from going idle, so
@@ -83,7 +86,7 @@ name: M3 tracking and persistence
 - stopApp
 - launchApp
 - extendedWaitUntil:
-    visible: Profile
+    visible: About recovery
     timeout: 30000
 - openLink: fitness://history
 - runFlow:
@@ -96,6 +99,10 @@ name: M3 tracking and persistence
     index: 0
 - assertVisible: "12"
 - assertVisible: "40"
+- scrollUntilVisible:
+    element:
+      id: log-note
+    direction: DOWN
 - assertVisible: ".*Native persistence check.*"
 - scrollUntilVisible:
     element: Delete entry
@@ -104,7 +111,10 @@ name: M3 tracking and persistence
     text: Delete entry
     waitToSettleTimeoutMs: 500
 - assertVisible: Deleted
-- tapOn: Undo
+- tapOn:
+    text: Undo
+    waitToSettleTimeoutMs: 200
+    retryTapIfNoChange: false
 - tapOn:
     text: Edit Barbell Back Squat
     index: 0
