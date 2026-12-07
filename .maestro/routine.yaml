@@ -13,18 +13,21 @@ name: Routines (create, start, walk through, delete)
 - tapOn:
     id: routine-name
 - inputText: Maestro routine
-- hideKeyboard
-# Exercises no other flow logs, so the routine starts at 1 of 2 whatever ran before.
-- tapOn: Search exercises to add
-- inputText: glute
-- hideKeyboard
+- pressKey: Enter
+# Both exercises are in the unfiltered catalog, in alphabetical order.
+- scrollUntilVisible:
+    element: Add Glute Bridge
+    direction: DOWN
+    centerElement: true
 - tapOn: Add Glute Bridge
-- tapOn: Search exercises to add
-- eraseText
-- inputText: hammer
-- hideKeyboard
+- scrollUntilVisible:
+    element: Add Hammer Curl
+    direction: DOWN
+    centerElement: true
 - tapOn: Add Hammer Curl
-- assertVisible: In this routine (2)
+- scrollUntilVisible:
+    element: "In this routine [(]2[)]"
+    direction: UP
 - tapOn: Save routine
 - assertVisible: Maestro routine
 - tapOn: Start workout
