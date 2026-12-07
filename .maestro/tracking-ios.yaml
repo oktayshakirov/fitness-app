@@ -3,22 +3,8 @@ name: M3 iOS tracking with steppers
 ---
 # Taps that raise a toast skip the settle wait: its 10 s countdown line keeps
 # the screen moving, and Maestro would otherwise wait until the toast has gone.
-- runFlow:
-    when:
-      visible: OK
-    commands:
-      - tapOn: OK
-- runFlow:
-    when:
-      visible: Close log
-    commands:
-      - tapOn: Close log
-- openLink: fitness://exercises
-- runFlow:
-    when:
-      visible: Open
-    commands:
-      - tapOn: Open
+- launchApp
+- tapOn: "Exercises.*"
 - runFlow:
     when:
       visible: Clear filters
@@ -32,7 +18,10 @@ name: M3 iOS tracking with steppers
     text: Log Barbell Back Squat
     waitToSettleTimeoutMs: 500
 - assertVisible: "Logged.*"
-- tapOn: Undo
+- tapOn:
+    text: Undo
+    waitToSettleTimeoutMs: 200
+    retryTapIfNoChange: false
 - tapOn:
     id: exercise-barbell_back_squat
 # Pause first: on Android a playing video keeps UiAutomator from going idle, so
@@ -45,12 +34,7 @@ name: M3 iOS tracking with steppers
     waitToSettleTimeoutMs: 500
 - assertVisible: "Logged.*"
 - tapOn: Close exercise
-- openLink: fitness://history
-- runFlow:
-    when:
-      visible: Open
-    commands:
-      - tapOn: Open
+- tapOn: "History.*"
 - scrollUntilVisible:
     element: Edit Barbell Back Squat
     direction: DOWN
@@ -83,14 +67,9 @@ name: M3 iOS tracking with steppers
 - stopApp
 - launchApp
 - extendedWaitUntil:
-    visible: Profile
+    visible: About recovery
     timeout: 30000
-- openLink: fitness://history
-- runFlow:
-    when:
-      visible: Open
-    commands:
-      - tapOn: Open
+- tapOn: "History.*"
 - scrollUntilVisible:
     element: Edit Barbell Back Squat
     direction: DOWN
@@ -98,8 +77,29 @@ name: M3 iOS tracking with steppers
 - tapOn:
     text: Edit Barbell Back Squat
     index: 0
-- assertVisible: "12"
-- assertVisible: "5"
+- assertVisible:
+    id: log-reps-0
+    text: "12"
+# Each tap adds 2.5 kg or 5 lb in the user's saved unit.
+- runFlow:
+    when:
+      visible: kg
+    commands:
+      - assertVisible:
+          id: log-weight-0
+          text: "5"
+- runFlow:
+    when:
+      notVisible: kg
+    commands:
+      - assertVisible: lb
+      - assertVisible:
+          id: log-weight-0
+          text: "10"
+- scrollUntilVisible:
+    element:
+      id: log-note
+    direction: DOWN
 - assertVisible: ".*Native persistence check.*"
 - scrollUntilVisible:
     element: Delete entry
@@ -108,7 +108,10 @@ name: M3 iOS tracking with steppers
     text: Delete entry
     waitToSettleTimeoutMs: 500
 - assertVisible: Deleted
-- tapOn: Undo
+- tapOn:
+    text: Undo
+    waitToSettleTimeoutMs: 200
+    retryTapIfNoChange: false
 - scrollUntilVisible:
     element: Edit Barbell Back Squat
     direction: DOWN

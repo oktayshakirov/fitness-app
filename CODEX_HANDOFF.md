@@ -26,7 +26,7 @@ The phone captures are from an iPhone 17 Pro. The iPhone 17e widget gallery show
 
 - All 84 Node tests passed, including WCAG AA text contrast for both schemes. TypeScript passed.
 - The iOS release simulator build, standalone Watch simulator build, Android arm64 release build and Wear OS debug build succeeded.
-- The initial iOS regression run passed library, recovery, log day, model playback, rest timer and favorites. Gestures, tracking, Profile settings and routines required follow-up. The full Maestro suite is still under review.
+- All ten iOS app regression flows passed across the original run and targeted reruns, including workout-log persistence after relaunch. The isolated v0.3.1 fixture also passed on iOS. Android passed onboarding/settings, saved preferences, backup import/export and unit conversion. The final Android tracking run is pending.
 - Source scan found no previous accent literals or names in the app, widget, Watch, Wear, notification or splash code.
 
 ## Review status
