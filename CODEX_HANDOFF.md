@@ -1,5 +1,15 @@
 # Muscle Pal review handoff
 
+## Phase 3 — Ready for exercise review
+
+All 45 exercise guides now have validated male and female media. The pipeline audit checked 90 model deliveries, 250 camera loops and matching posters, plus 90 thumbnails. All 27 delivery, publication and workflow tests passed. The existing 30 exercises have 60 current approval records. The 15 additions await review of both models. The app still bundles the approved 30.
+
+The 15 additions are Barbell Curl, Barbell Good Morning, Bodyweight Sumo Squat, Chin-up, Close-grip Bench Press, Dumbbell Bench Press, Dumbbell Fly, Dumbbell Front Raise, Hanging Knee Raise, Paused Barbell Back Squat, Reverse Barbell Curl, Reverse Lunge, Split Squat, Underhand Barbell Row and Wide Push-up.
+
+The overhead dumbbell extension was deferred after its sports top failed the clothing check. The lying triceps extension was deferred after its bar intersected the female model. Their replacements passed the same production checks. The final fitness-automation source commit is `7f24673`.
+
+Open the local review page, select **Needs review**, and inspect the camera loops, equipment contact and instructions for each model before approving. After both models of all 15 lifts have current approvals, Phase 3 can proceed to local release assembly and app bundling. [Local review page](http://127.0.0.1:8765/review/index.html) · [Render preview](docs/reviews/phase-3/exercise-preview.jpg)
+
 ## Phase 2 — Offline form coach
 
 Fresh installs open in Dark. Onboarding plays the app’s squat loop with a working camera picker. Today’s lift uses the chosen model and opens the guide at the selected angle. The daily selection prioritizes ready lifts in routines, then ready favourites and other ready exercises. Routines and training stats sit above muscle readiness.
