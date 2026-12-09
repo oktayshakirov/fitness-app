@@ -1,5 +1,11 @@
 # Muscle Pal review handoff
 
+## Latest exercise revisions
+
+Both curls now match the squat’s side and three-quarter camera angles. The chin-up wrists stay within 18° of forearm alignment. The bench press uses larger dumbbells and the female bench gap measures about 2.6 cm, compared with about 2.9 cm on the male model. The male upper arms are fuller in the bench press and fly, and the male split squat has a flatter chest profile. The reverse lunge runs at 4.27 seconds per rep with a shorter backward step on the male model to maintain balance.
+
+All 12 revised model deliveries passed production QA. The catalog audit verified 90 model deliveries and 254 camera loops. There are 77 current approvals and 13 models awaiting human review. Pipeline commits are `a84eeb4` and `565bfe9`. [Local review page](http://127.0.0.1:8765/review/index.html)
+
 ## Phase 3 — Ready for exercise review
 
 All 45 exercise guides now have validated male and female media. The pipeline audit checked 90 model deliveries, 250 camera loops and matching posters, plus 90 thumbnails. All 27 delivery, publication and workflow tests passed. The existing 30 exercises have 60 current approval records. The 15 additions await review of both models. The app still bundles the approved 30.
