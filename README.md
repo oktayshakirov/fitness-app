@@ -127,7 +127,7 @@ YouTube and App Store links are constants in `src/contact/contact.ts`.
 
 ## Approved offline content
 
-The current published release from `fitness-automation/releases` is bundled (v0.3.0: 30
+The approved content release from `fitness-automation/releases` is bundled (v0.4.0: 45
 exercises, male and female, white-background H.264 loops and posters, body views, heroes and
 equipment icons). Screens use the typed repository interface in `src/content/types.ts`. Do not
 edit the generated `bundled.json`, `bundled-assets.ts` or `hit-regions.json`.
@@ -160,7 +160,7 @@ tests: `src/content/remote.ts`, `tests/remote.test.ts`; device IO: `src/content/
 Local end-to-end check (no hosting):
 
 ```sh
-python3 scripts/make_test_release.py   # v0.3.1 = v0.3.0 + a mirrored push-up, in work/remote-fixture
+python3 scripts/make_test_release.py   # v0.4.1 = v0.4.0 + a mirrored push-up, in work/remote-fixture
 python3 -m http.server 8790 --bind 127.0.0.1 -d work/remote-fixture
 EXPO_PUBLIC_CONTENT_URL=http://127.0.0.1:8790/ npx expo start --dev-client --localhost --clear
 ```

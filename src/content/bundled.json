@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "minAppSchema": 1,
-  "contentVersion": "v0.3.0",
+  "contentVersion": "v0.4.0",
   "exercises": [
     {
       "id": "barbell_back_squat",
@@ -29,7 +29,6 @@
         "Brace before each rep.",
         "Keep knees tracking with toes and heels grounded."
       ],
-      "cueTimes": [0, 0.0833],
       "mistakes": [
         "Resting the bar on the neck.",
         "Losing trunk position at the bottom."
@@ -137,7 +136,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.0833
+      ]
     },
     {
       "id": "barbell_bench_press",
@@ -164,7 +167,6 @@
         "Use rack safeties or an attentive spotter.",
         "Keep wrists stacked over forearms."
       ],
-      "cueTimes": [0, 0.1111],
       "mistakes": [
         "Bouncing the bar off the chest.",
         "Lifting the pelvis off the pad."
@@ -272,7 +274,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.1111
+      ]
     },
     {
       "id": "barbell_bent_over_row",
@@ -298,7 +304,6 @@
         "Drive elbows back.",
         "Keep the neck aligned with the back."
       ],
-      "cueTimes": [0, 0.3611],
       "mistakes": [
         "Standing up to lift each rep.",
         "Rounding the lower back under load."
@@ -406,6 +411,111 @@
             }
           }
         }
+      },
+      "cueTimes": [
+        0,
+        0.3611
+      ]
+    },
+    {
+      "id": "barbell_curl",
+      "name": "Barbell Curl",
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "steps": [
+        "Stand with the bar in front of your thighs and palms facing forward.",
+        "Bend your elbows to bring the bar toward your shoulders, then lower it along the same path."
+      ],
+      "cues": [
+        "Start with your ribs over your hips.",
+        "Keep the wrists straight as the bar comes down."
+      ],
+      "mistakes": [
+        "Rocking the hips to start the lift.",
+        "Rolling the wrists back at the top."
+      ],
+      "cueTimes": [
+        0,
+        0.4167
+      ],
+      "breathing": "Exhale as you curl and inhale as you lower.",
+      "source": "original:barbell_curl",
+      "media": {
+        "male": {
+          "threeq": {
+            "video": {
+              "path": "barbell_curl/male/male_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 68408,
+              "sha256": "a412337d5e195119f77a0db00935b41ea38cf1d871fb61409061ef3e10016f3d"
+            },
+            "poster": {
+              "path": "barbell_curl/male/male_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 10804,
+              "sha256": "545bc786c7a49e188962323941a4a92081bc52f3f059dfdf6f2da36296a09a1e"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "barbell_curl/male/male_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 51326,
+              "sha256": "179b844011f87567670a5f0945b7794ec8db6f857868f93064379906b7b982f5"
+            },
+            "poster": {
+              "path": "barbell_curl/male/male_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 8820,
+              "sha256": "4a44459828df9beb442b64a8a0eb43f3589a670c8149967af48e5554b21904cd"
+            }
+          }
+        },
+        "female": {
+          "threeq": {
+            "video": {
+              "path": "barbell_curl/female/female_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 62098,
+              "sha256": "d09da41826316f0e696b69bd056c54e58dfb3ec2b5467ecd3ba82511e1a7f173"
+            },
+            "poster": {
+              "path": "barbell_curl/female/female_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 10234,
+              "sha256": "dee8a4d1614d016dd3d4a654fddf87f0b36dd2525b7a2567fb960972f002d51d"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "barbell_curl/female/female_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 46938,
+              "sha256": "45b9e890968a60cef2dccc5ea98f3d191e8b423f3760f3f9df68d61e85560f6c"
+            },
+            "poster": {
+              "path": "barbell_curl/female/female_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 8542,
+              "sha256": "c635edae75fbe707e2093b81a315f81da4a4862e9ad8d08fc2b5e08f76b7ae9e"
+            }
+          }
+        }
       }
     },
     {
@@ -437,7 +547,6 @@
         "Take tension through the arms before lifting.",
         "Keep the bar close to the legs."
       ],
-      "cueTimes": [0, 0.1111],
       "mistakes": [
         "Jerking the bar from the floor.",
         "Leaning backward at lockout."
@@ -545,6 +654,146 @@
             }
           }
         }
+      },
+      "cueTimes": [
+        0,
+        0.1111
+      ]
+    },
+    {
+      "id": "barbell_good_morning",
+      "name": "Barbell Good Morning",
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes",
+        "lower_back",
+        "abs"
+      ],
+      "equipment": [
+        "barbell",
+        "power_rack"
+      ],
+      "steps": [
+        "Set the bar across your upper back and step clear of the rack.",
+        "Unlock your knees and move your hips back. Stand again by bringing your hips forward."
+      ],
+      "cues": [
+        "Keep the bar settled against your upper back.",
+        "Press the floor away to stand tall."
+      ],
+      "mistakes": [
+        "Dropping the chest without moving the hips.",
+        "Bending the knees farther as the bar descends."
+      ],
+      "cueTimes": [
+        0,
+        0.5
+      ],
+      "breathing": "Take a breath and brace before hinging. Exhale as you stand.",
+      "source": "original:barbell_good_morning",
+      "media": {
+        "male": {
+          "side": {
+            "video": {
+              "path": "barbell_good_morning/male/male_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 66030,
+              "sha256": "ab89cc18dab3f96e31627f50c2b8cac9e35fc7c952e345d1847499de387a612e"
+            },
+            "poster": {
+              "path": "barbell_good_morning/male/male_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 9870,
+              "sha256": "dad14acc73f338179876cfd8edeec12d0ec44ce25c32ac79138c24825a72d44c"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "barbell_good_morning/male/male_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 69335,
+              "sha256": "da90b606d47f9066dac1537d38afe09c694741f042b5f8486a76790bdcbf342b"
+            },
+            "poster": {
+              "path": "barbell_good_morning/male/male_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 11382,
+              "sha256": "e57b072accb3e6391ed81ffe2c1ce014afcf1bbdbce29a7d07d40fb59ab7f607"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "barbell_good_morning/male/male_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 49328,
+              "sha256": "a9f6c663930cfc49f528fec6ea8dbd67890e9f5f334353be61880a84b52cecfb"
+            },
+            "poster": {
+              "path": "barbell_good_morning/male/male_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 8680,
+              "sha256": "136ec3dbe8405fdf90125d6c6209b3398b854b43815e78b380f78094ba77af2c"
+            }
+          }
+        },
+        "female": {
+          "side": {
+            "video": {
+              "path": "barbell_good_morning/female/female_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 72841,
+              "sha256": "044a4a43063a4285e5e556700108ed38c1f5b08d5575e57d3576d455cac84c78"
+            },
+            "poster": {
+              "path": "barbell_good_morning/female/female_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 10124,
+              "sha256": "b626e9d6dcbf0b395af7ae5c1275c49229ddee0428377c7601587ddb67f69873"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "barbell_good_morning/female/female_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 70246,
+              "sha256": "c98bfa12272b4e5e2f91ed86200472ec80b95f91b772cf46ff03cb470e50e792"
+            },
+            "poster": {
+              "path": "barbell_good_morning/female/female_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 10948,
+              "sha256": "ece627bc2311dd80d71cd8f650cac99bfe10916eb08b3050489f07f703ac4ff3"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "barbell_good_morning/female/female_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 48566,
+              "sha256": "29d45717dad43e3952f8ce002edd4e7052006d32a1e36638c1d6dd38a225a3ab"
+            },
+            "poster": {
+              "path": "barbell_good_morning/female/female_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 8416,
+              "sha256": "25e63c14a6a498a475c0eea28175757eefca891d0449283975678ed6d9170e65"
+            }
+          }
+        }
       }
     },
     {
@@ -570,7 +819,6 @@
         "Keep the bar close to the face as it passes.",
         "Finish with ribs over pelvis."
       ],
-      "cueTimes": [0, 0.4167],
       "mistakes": [
         "Excessively arching the lower back.",
         "Using knee drive in a strict press."
@@ -678,7 +926,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.4167
+      ]
     },
     {
       "id": "bodyweight_squat",
@@ -701,7 +953,6 @@
         "Keep knees tracking in the direction of the toes.",
         "Keep pressure through heel, big toe and little toe."
       ],
-      "cueTimes": [0, 0.5139],
       "mistakes": [
         "Letting knees collapse inward.",
         "Lifting the heels or dropping into the bottom."
@@ -809,7 +1060,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.5139
+      ]
     },
     {
       "id": "cable_crossover",
@@ -834,7 +1089,6 @@
         "Maintain the elbow bend.",
         "Keep the torso still as the arms sweep."
       ],
-      "cueTimes": [0, 0.0833],
       "mistakes": [
         "Turning the fly into a press.",
         "Reaching too far backward under tension."
@@ -942,6 +1196,281 @@
             }
           }
         }
+      },
+      "cueTimes": [
+        0,
+        0.0833
+      ]
+    },
+    {
+      "id": "chin_up",
+      "name": "Chin-up",
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "middle_back",
+        "forearms"
+      ],
+      "equipment": [
+        "pullup_bar"
+      ],
+      "steps": [
+        "Hang from the bar with palms facing you and hands about shoulder width apart.",
+        "Draw the elbows toward your sides to lift yourself. Lower until the arms straighten under control."
+      ],
+      "cues": [
+        "Keep the legs quiet as you pull.",
+        "Lower without dropping into the hang."
+      ],
+      "mistakes": [
+        "Kicking to start each rep.",
+        "Lifting the chin by tipping the head back."
+      ],
+      "cueTimes": [
+        0,
+        0.4167
+      ],
+      "breathing": "Exhale on the pull and inhale on the descent.",
+      "source": "original:chin_up",
+      "media": {
+        "male": {
+          "side": {
+            "video": {
+              "path": "chin_up/male/male_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 43866,
+              "sha256": "0693325d195a770203de2946b12569f8368bc092890ff1914a5bcf2b3356fcd2"
+            },
+            "poster": {
+              "path": "chin_up/male/male_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 6118,
+              "sha256": "7c589b19e866b06dd2298d19cf35638296fe50b3c8474c3fe23a147817ce835f"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "chin_up/male/male_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 63320,
+              "sha256": "49a0316a716d6d433cd75ed593c212a73e721e0f02a037748c82a77c3b9d5b67"
+            },
+            "poster": {
+              "path": "chin_up/male/male_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 9514,
+              "sha256": "a259acb6c3f3af85f2e34a3752e31044b16585531b9c8179568cdf27a3e8a185"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "chin_up/male/male_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 52297,
+              "sha256": "f2be45d575bf9c23f1aa3ea31e7acdb5774872a37061a01461e7ddab6cad7ba3"
+            },
+            "poster": {
+              "path": "chin_up/male/male_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 9474,
+              "sha256": "6cbd99a3637f91b0d1703326e9188faf1b80f686087147b154ea9a4297f0de0c"
+            }
+          }
+        },
+        "female": {
+          "side": {
+            "video": {
+              "path": "chin_up/female/female_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 49355,
+              "sha256": "7814f1ee4c6859b557fcba35f597609d7e91dd36ea989a03b905cc111a003579"
+            },
+            "poster": {
+              "path": "chin_up/female/female_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 7062,
+              "sha256": "11e2a34d6eb908fc03a99997e47785f8ecc773a61c69c79da35740167efbfe3f"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "chin_up/female/female_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 60733,
+              "sha256": "e31da73c5c066d049157d6c56111860073c50a7e4d2321b92ace3123c4350485"
+            },
+            "poster": {
+              "path": "chin_up/female/female_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 9738,
+              "sha256": "16dcd7b642d01bfe052210936e383560a916268d07cbb5a8865484696c26233e"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "chin_up/female/female_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 54940,
+              "sha256": "f9a0c23c9791f2ac93e09c3a7e9de4bf102e785fd698d671686e62afdca644eb"
+            },
+            "poster": {
+              "path": "chin_up/female/female_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 10136,
+              "sha256": "5ef39717138ebc9a1ab2e20d250c56262c56c5201a55ad9a7e18a764b3ebe3f7"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "close_grip_bench_press",
+      "name": "Close-grip Bench Press",
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [
+        "chest",
+        "shoulders"
+      ],
+      "equipment": [
+        "barbell",
+        "bench",
+        "power_rack"
+      ],
+      "steps": [
+        "Set the rack safeties, plant your feet and hold the bar about shoulder width apart.",
+        "Lower the bar toward the chest with elbows near your sides. Press it back above the shoulders."
+      ],
+      "cues": [
+        "Keep the wrists above the elbows.",
+        "Drive the bar up without lifting the hips."
+      ],
+      "mistakes": [
+        "Taking a grip so narrow the wrists bend sideways.",
+        "Bouncing the bar off the chest."
+      ],
+      "cueTimes": [
+        0,
+        0.4722
+      ],
+      "breathing": "Brace before lowering and exhale through the press.",
+      "source": "original:close_grip_bench_press",
+      "media": {
+        "male": {
+          "side": {
+            "video": {
+              "path": "close_grip_bench_press/male/male_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 48656,
+              "sha256": "c9341f73bc61b010f3b91eb765a10b46796f7edaa327bf70f696cc4aef6163e8"
+            },
+            "poster": {
+              "path": "close_grip_bench_press/male/male_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 9940,
+              "sha256": "dedcc9eb4116fabc67a20e559db0984dbd029c73947cbce1155707cb92052cd7"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "close_grip_bench_press/male/male_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 54606,
+              "sha256": "99a919a3ce6a59ff9e24d792ab708ed2629eed5bbc7a829423a1f456b4616575"
+            },
+            "poster": {
+              "path": "close_grip_bench_press/male/male_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 11636,
+              "sha256": "d56a44304cbf1fa2fca97b5c0cdd4c9215732c688c338451e0ecf17c70c44f76"
+            }
+          },
+          "foot": {
+            "video": {
+              "path": "close_grip_bench_press/male/male_loop_foot.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 34377,
+              "sha256": "98ff61485dc8ea2678f9cc4dd9deec9d644f955e1e88f9e9184ac94d80524b9f"
+            },
+            "poster": {
+              "path": "close_grip_bench_press/male/male_poster_foot.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 7364,
+              "sha256": "1a8e28f8a04b83666f141a30ab438ab6da3311e561c42d42cce504f627070ada"
+            }
+          }
+        },
+        "female": {
+          "side": {
+            "video": {
+              "path": "close_grip_bench_press/female/female_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 46111,
+              "sha256": "35cb2063164576ca4475193b6907b04d7b59fd705514a8b9527bc2689c265f1f"
+            },
+            "poster": {
+              "path": "close_grip_bench_press/female/female_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 10036,
+              "sha256": "2910344b447f75981b36570751f788b98c2f9303c4d8d7a76e4b509ebaabd11a"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "close_grip_bench_press/female/female_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 52260,
+              "sha256": "c09b8dcdfa4b0c0b191abb898cd41fff10a977501df2ebac696fe2140d13b7db"
+            },
+            "poster": {
+              "path": "close_grip_bench_press/female/female_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 11472,
+              "sha256": "599621d050ff18a1d96ced5c71d7d68aa42a157d5677f5e30353a7dccaeeebca"
+            }
+          },
+          "foot": {
+            "video": {
+              "path": "close_grip_bench_press/female/female_loop_foot.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 28517,
+              "sha256": "d7b1d4219ebd550264bbca0cdd4169f58f488501d65075189663a180e9f5844a"
+            },
+            "poster": {
+              "path": "close_grip_bench_press/female/female_poster_foot.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 6946,
+              "sha256": "558f4c56f81117d4f7e750fc0c9c62cbb34f7ab155062d5f531f7043f2d04e60"
+            }
+          }
+        }
       }
     },
     {
@@ -964,7 +1493,6 @@
         "Keep a small space between chin and chest.",
         "Use a short, controlled curl."
       ],
-      "cueTimes": [0, 0.0833],
       "mistakes": [
         "Pulling the head forward with the hands.",
         "Using momentum to sit all the way up."
@@ -1040,7 +1568,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.0833
+      ]
     },
     {
       "id": "dips",
@@ -1065,7 +1597,6 @@
         "Keep the shoulders controlled.",
         "Keep elbows tracking back."
       ],
-      "cueTimes": [0, 0.4444],
       "mistakes": [
         "Dropping abruptly into the bottom.",
         "Shrugging or forcing excessive shoulder depth."
@@ -1173,6 +1704,145 @@
             }
           }
         }
+      },
+      "cueTimes": [
+        0,
+        0.4444
+      ]
+    },
+    {
+      "id": "dumbbell_bench_press",
+      "name": "Dumbbell Bench Press",
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "shoulders"
+      ],
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "steps": [
+        "Lie on a flat bench with feet planted and a dumbbell over each shoulder.",
+        "Lower the weights beside the chest, then press them back up."
+      ],
+      "cues": [
+        "Keep each wrist above its elbow.",
+        "Press both weights up together."
+      ],
+      "mistakes": [
+        "Bringing the weights down toward the neck.",
+        "Clashing the dumbbells at the top."
+      ],
+      "cueTimes": [
+        0,
+        0.4722
+      ],
+      "breathing": "Inhale as the weights descend. Exhale as you press.",
+      "source": "original:dumbbell_bench_press",
+      "media": {
+        "male": {
+          "side": {
+            "video": {
+              "path": "dumbbell_bench_press/male/male_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 40354,
+              "sha256": "0d8e12158406487d390a7f7ef8daefab2544d981d8786915bab75342c9d7ffff"
+            },
+            "poster": {
+              "path": "dumbbell_bench_press/male/male_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 8664,
+              "sha256": "a0cda22ba00c76715f880f605b4355b7eab59025776e673ee248e466a4624fdb"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "dumbbell_bench_press/male/male_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 61857,
+              "sha256": "783b293791bf58735790ffbcdd08b2faf6d4bbeb42b6769ad0547cc563909f25"
+            },
+            "poster": {
+              "path": "dumbbell_bench_press/male/male_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 12854,
+              "sha256": "a0c666c17fa1c967060053346bb943056fd82f979c041d020efead4364cdbd26"
+            }
+          },
+          "foot": {
+            "video": {
+              "path": "dumbbell_bench_press/male/male_loop_foot.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 78995,
+              "sha256": "05798fe935e9dd05b8476bb16250a598de4f34235bb13b9445ba63719dcfd94b"
+            },
+            "poster": {
+              "path": "dumbbell_bench_press/male/male_poster_foot.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 15530,
+              "sha256": "72eabf97ec40fb1a81fc57b5ead07edb4ee0f5ff59dda8bf333a192a2e387900"
+            }
+          }
+        },
+        "female": {
+          "side": {
+            "video": {
+              "path": "dumbbell_bench_press/female/female_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 38389,
+              "sha256": "f8df8c515eb3f0776d3446cf52559eeccd2806a43b9d762507e5686dd1ab8a53"
+            },
+            "poster": {
+              "path": "dumbbell_bench_press/female/female_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 8776,
+              "sha256": "a04f130be009ea0d2d152c2872a2297a9623dec43bada830a93c315e564eb63b"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "dumbbell_bench_press/female/female_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 56878,
+              "sha256": "e462730518eb353d22a4ee86228aa6ded8c657e4ac54c82f8369efa2e3657343"
+            },
+            "poster": {
+              "path": "dumbbell_bench_press/female/female_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 12780,
+              "sha256": "392b2f8ca2339ecf4a503cfa84cc51341282db7f480c4888576a39bbcfb65803"
+            }
+          },
+          "foot": {
+            "video": {
+              "path": "dumbbell_bench_press/female/female_loop_foot.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 69795,
+              "sha256": "41c0af49cfd33689e8dee2611391e12f3743766bd40733069dd1672e92fde03a"
+            },
+            "poster": {
+              "path": "dumbbell_bench_press/female/female_poster_foot.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 14198,
+              "sha256": "9da0a94b048443f610ac87fa9f419728c3770a10bc279f8445871cb26d3d8fcc"
+            }
+          }
+        }
       }
     },
     {
@@ -1197,7 +1867,6 @@
         "Keep wrists in line with forearms.",
         "Keep the torso still."
       ],
-      "cueTimes": [0, 0.4167],
       "mistakes": [
         "Swinging the weights with the hips.",
         "Bending wrists back at the top."
@@ -1273,6 +1942,144 @@
             }
           }
         }
+      },
+      "cueTimes": [
+        0,
+        0.4167
+      ]
+    },
+    {
+      "id": "dumbbell_fly",
+      "name": "Dumbbell Fly",
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "shoulders"
+      ],
+      "equipment": [
+        "dumbbell",
+        "bench"
+      ],
+      "steps": [
+        "Lie on a flat bench with the weights above your chest and palms facing each other.",
+        "Keep a slight elbow bend as you open your arms, then bring the weights back over the chest."
+      ],
+      "cues": [
+        "Keep the elbow bend steady.",
+        "Sweep the arms together along the same arc."
+      ],
+      "mistakes": [
+        "Straightening the elbows as the weights lower.",
+        "Turning the return into a bench press."
+      ],
+      "cueTimes": [
+        0,
+        0.4722
+      ],
+      "breathing": "Inhale as the arms open and exhale as they close.",
+      "source": "original:dumbbell_fly",
+      "media": {
+        "male": {
+          "side": {
+            "video": {
+              "path": "dumbbell_fly/male/male_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 48684,
+              "sha256": "04d2459e04bf5e304635e7988073604e747a7666abcf3c7954b29e5b7d1c9beb"
+            },
+            "poster": {
+              "path": "dumbbell_fly/male/male_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 8854,
+              "sha256": "c2e83b1fd1407aa76e08fec7767ff6d940891dfd207343ab8af48238cf5d5aca"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "dumbbell_fly/male/male_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 66687,
+              "sha256": "bc1731a289aad007d16023fd620557e4a3703fdf3f2eef01d953df239e2d319f"
+            },
+            "poster": {
+              "path": "dumbbell_fly/male/male_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 11308,
+              "sha256": "ff71f529576c598c266c7d8c066c40294fa6b09ffc6c96d618b1c5ef29f9c312"
+            }
+          },
+          "foot": {
+            "video": {
+              "path": "dumbbell_fly/male/male_loop_foot.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 52472,
+              "sha256": "829ccb1db003010ba2486607893770a5cd7649feff69c0ed49e369c0270805db"
+            },
+            "poster": {
+              "path": "dumbbell_fly/male/male_poster_foot.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 8068,
+              "sha256": "8f282399b51f5b6db797f62928bf08592b91d8b83ea9dedcc147d3e68ffed39b"
+            }
+          }
+        },
+        "female": {
+          "side": {
+            "video": {
+              "path": "dumbbell_fly/female/female_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 46324,
+              "sha256": "700a2f2f5d70ec10933d136447ffd251cd37230071ea319b09e5e87c7b7c52df"
+            },
+            "poster": {
+              "path": "dumbbell_fly/female/female_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 8892,
+              "sha256": "6e546e0cf128948b21548a7c8a15e5d9cd46d00a46d0988cd90fadb7d8f5e850"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "dumbbell_fly/female/female_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 65219,
+              "sha256": "a8daabbd12fd38c431c03b0c482402e9120b6f53ea72f253118ea1f23cea2d1f"
+            },
+            "poster": {
+              "path": "dumbbell_fly/female/female_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 11280,
+              "sha256": "4c4ace15c3762b70d06b193ac037167064d9caebe5ea4ce61b0f8f9a8f4cec78"
+            }
+          },
+          "foot": {
+            "video": {
+              "path": "dumbbell_fly/female/female_loop_foot.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 55478,
+              "sha256": "851e5a93fce1035e6baaa463013f9c8214d18ccb2f0e97358ce4c51f0696ceae"
+            },
+            "poster": {
+              "path": "dumbbell_fly/female/female_poster_foot.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 8606,
+              "sha256": "c8637b21ba5f01ecfd87dd1361e3cd800e0c6d39d215a53b29bc7eefce6112f7"
+            }
+          }
+        }
       }
     },
     {
@@ -1299,7 +2106,6 @@
         "Keep the knee bend small and fairly constant.",
         "Keep neck and back aligned."
       ],
-      "cueTimes": [0, 0.5],
       "mistakes": [
         "Turning the hinge into a squat.",
         "Lowering farther by rounding the lower back."
@@ -1407,7 +2213,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.5
+      ]
     },
     {
       "id": "dumbbell_shoulder_press",
@@ -1431,7 +2241,6 @@
         "Keep wrists above elbows.",
         "Let the shoulder blades rotate upward."
       ],
-      "cueTimes": [0, 0.3889],
       "mistakes": [
         "Leaning back to turn the movement into an incline press.",
         "Banging the dumbbells together."
@@ -1539,7 +2348,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.3889
+      ]
     },
     {
       "id": "face_pull",
@@ -1564,7 +2377,6 @@
         "Keep ribs down and neck relaxed.",
         "Let the shoulder blades move."
       ],
-      "cueTimes": [0, 0.3889],
       "mistakes": [
         "Leaning back to finish the pull.",
         "Pulling down toward the chest."
@@ -1672,6 +2484,144 @@
             }
           }
         }
+      },
+      "cueTimes": [
+        0,
+        0.3889
+      ]
+    },
+    {
+      "id": "front_raise",
+      "name": "Dumbbell Front Raise",
+      "primary": [
+        "shoulders"
+      ],
+      "secondary": [
+        "chest",
+        "traps"
+      ],
+      "equipment": [
+        "dumbbell"
+      ],
+      "steps": [
+        "Stand with a dumbbell in each hand in front of your thighs.",
+        "Raise both arms forward to about shoulder height. Lower the weights slowly."
+      ],
+      "cues": [
+        "Lift without swinging your torso.",
+        "Let the weights descend under control."
+      ],
+      "mistakes": [
+        "Leaning backward to lift higher.",
+        "Shrugging the shoulders toward the ears."
+      ],
+      "cueTimes": [
+        0,
+        0.4167
+      ],
+      "breathing": "Exhale while raising the weights and inhale while lowering them.",
+      "source": "original:front_raise",
+      "media": {
+        "male": {
+          "side": {
+            "video": {
+              "path": "front_raise/male/male_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 49647,
+              "sha256": "881435bbd6c9f32f20dc47539751b0d0d6a39fc12b0ea16ad615e770cde837b9"
+            },
+            "poster": {
+              "path": "front_raise/male/male_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 7886,
+              "sha256": "7a2ccfda248c0a69137102c99d1f4f925675941443558582f5a065c744f3390c"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "front_raise/male/male_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 80839,
+              "sha256": "ffc3292efbc0b9b89d89ed8c67b1c55dc2d1090e24cea98a49878f5f9633d175"
+            },
+            "poster": {
+              "path": "front_raise/male/male_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 12492,
+              "sha256": "08c885d613d3b18c8168fca861cfb11b048b50f60c44fb0774e4024c89d2b70b"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "front_raise/male/male_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 81025,
+              "sha256": "2394f028eb7ef17db0372490f134aa3c87bf06b472f749509dd57c1ad169639b"
+            },
+            "poster": {
+              "path": "front_raise/male/male_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 12116,
+              "sha256": "1f164c99772dce64aa3b19a358ed247b3dac13a7f19ed734ae6aa6b55b261e08"
+            }
+          }
+        },
+        "female": {
+          "side": {
+            "video": {
+              "path": "front_raise/female/female_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 55985,
+              "sha256": "a6280549de575123ab10242d3580bc87fe3fada467addc4fbe5605514d7612a7"
+            },
+            "poster": {
+              "path": "front_raise/female/female_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 9088,
+              "sha256": "4c0276f585080bd27feaa167f4cc6f88fcad7c1cc5d2d8dedf1e739ce5ba948f"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "front_raise/female/female_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 80859,
+              "sha256": "e46840a6579eb50b00d561bcb72645d8de69e103eda32d50f4786fde97d62972"
+            },
+            "poster": {
+              "path": "front_raise/female/female_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 12782,
+              "sha256": "b01ebbdc310e4314a70c350310c30fe5529c82f50a0b7910b959e79bd27e3e6c"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "front_raise/female/female_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 80622,
+              "sha256": "d9eeae092afbd53eead538ac8240738a32b2576e02a125269bcbbd3123cd6c00"
+            },
+            "poster": {
+              "path": "front_raise/female/female_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 12684,
+              "sha256": "d03f1f5ff44ba4b7cdda983a46d293cf89fa01f5c48303fcf35b6c10f1c161a8"
+            }
+          }
+        }
       }
     },
     {
@@ -1696,7 +2646,6 @@
         "Keep both sides of the pelvis level.",
         "Squeeze the glutes at the top."
       ],
-      "cueTimes": [0, 0.3889],
       "mistakes": [
         "Arching the lower back to gain height.",
         "Pushing mainly through the toes."
@@ -1772,7 +2721,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.3889
+      ]
     },
     {
       "id": "goblet_squat",
@@ -1799,7 +2752,6 @@
         "Keep knees tracking over toes.",
         "Keep the dumbbell close to the chest."
       ],
-      "cueTimes": [0, 0.5139],
       "mistakes": [
         "Holding the weight away from the body.",
         "Letting heels lift at the bottom."
@@ -1907,7 +2859,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.5139
+      ]
     },
     {
       "id": "hammer_curl",
@@ -1929,7 +2885,6 @@
         "Keep thumbs pointing up.",
         "Keep shoulders quiet."
       ],
-      "cueTimes": [0, 0.4167],
       "mistakes": [
         "Twisting the palms upward mid-rep.",
         "Rocking backward to lift the weights."
@@ -2005,6 +2960,141 @@
             }
           }
         }
+      },
+      "cueTimes": [
+        0,
+        0.4167
+      ]
+    },
+    {
+      "id": "hanging_knee_raise",
+      "name": "Hanging Knee Raise",
+      "primary": [
+        "abs"
+      ],
+      "secondary": [],
+      "equipment": [
+        "pullup_bar"
+      ],
+      "steps": [
+        "Hang from a secure bar with your legs still.",
+        "Bend the knees and draw them toward your torso. Lower until you are still again."
+      ],
+      "cues": [
+        "Start from a quiet hang.",
+        "Uncurl the hips without swinging the legs behind you."
+      ],
+      "mistakes": [
+        "Kicking the feet forward for momentum.",
+        "Rushing straight into the next rep while swinging."
+      ],
+      "cueTimes": [
+        0,
+        0.4167
+      ],
+      "breathing": "Exhale as the knees rise and inhale as they lower.",
+      "source": "original:hanging_knee_raise",
+      "media": {
+        "male": {
+          "side": {
+            "video": {
+              "path": "hanging_knee_raise/male/male_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 38231,
+              "sha256": "f081a124a5fb0e4bea8ebe4b137ee887a7a784d95a8e9e1e3890712a1975b6dd"
+            },
+            "poster": {
+              "path": "hanging_knee_raise/male/male_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 6016,
+              "sha256": "e3e7e8af710bdde1822b94f3feda3857324571b99c8167733deb74f2ba9fb941"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "hanging_knee_raise/male/male_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 55374,
+              "sha256": "91d3d904412facecfd5d02304ead392a2e2ffbfa047eb23a227659948db1aaed"
+            },
+            "poster": {
+              "path": "hanging_knee_raise/male/male_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 10794,
+              "sha256": "a76325f3821c0f40af9d4fc8a4636586a92515ec4a2c8269761360d072e1c576"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "hanging_knee_raise/male/male_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 46132,
+              "sha256": "767080eb6e304671c7a57fe8c2dc1de8ca509ba1616641e40732d74836d6101b"
+            },
+            "poster": {
+              "path": "hanging_knee_raise/male/male_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 11284,
+              "sha256": "879c62c1259036eb2e2539b2e6808ba5f825292fabe183b7b54c19348aec5baa"
+            }
+          }
+        },
+        "female": {
+          "side": {
+            "video": {
+              "path": "hanging_knee_raise/female/female_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 45260,
+              "sha256": "c38a22ef9fa01948447575e3e1544ea7b230c659d80559b2b2d972810beaed7a"
+            },
+            "poster": {
+              "path": "hanging_knee_raise/female/female_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 7142,
+              "sha256": "c59813389ac32471d47d0aa777cffdfb392791ac96e0e68501361b0d31c269c6"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "hanging_knee_raise/female/female_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 58818,
+              "sha256": "cd0502042e22f8e58886eef67e658044ac7e7a469d6213198aff7ef293353125"
+            },
+            "poster": {
+              "path": "hanging_knee_raise/female/female_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 11176,
+              "sha256": "3d511f42e721cc6abb4c91635ecc9042b5143d586738bbf72ae4cba1bfbf870d"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "hanging_knee_raise/female/female_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 48395,
+              "sha256": "3015adb675cd96392a478f38f7ce4b715fca1d7abe9978dd94af3702f731147e"
+            },
+            "poster": {
+              "path": "hanging_knee_raise/female/female_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 11244,
+              "sha256": "0d6b83bd9f33a6f9da16b8052521554c51f6c6bba0382e812c0ff2157e6592c2"
+            }
+          }
+        }
       }
     },
     {
@@ -2032,7 +3122,6 @@
         "Use a hip hinge with soft knees.",
         "Finish tall without leaning backward."
       ],
-      "cueTimes": [0, 0.475],
       "mistakes": [
         "Lifting the bell with the shoulders.",
         "Squatting deeply or hinging too early on the return."
@@ -2140,7 +3229,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.475
+      ]
     },
     {
       "id": "lat_pulldown",
@@ -2167,7 +3260,6 @@
         "Pull in front of the head.",
         "Keep the torso angle steady."
       ],
-      "cueTimes": [0, 0.3889],
       "mistakes": [
         "Pulling behind the neck.",
         "Rocking backward or yanking the stack."
@@ -2275,7 +3367,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.3889
+      ]
     },
     {
       "id": "lateral_raise",
@@ -2297,7 +3393,6 @@
         "Lead with the upper arms.",
         "Keep hands and elbows at a similar height."
       ],
-      "cueTimes": [0, 0.4167],
       "mistakes": [
         "Throwing the weights upward.",
         "Shrugging or turning thumbs sharply downward."
@@ -2405,7 +3500,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.4167
+      ]
     },
     {
       "id": "leg_curl",
@@ -2427,7 +3526,6 @@
         "Keep the pelvis still.",
         "Curl through the knees with smooth tension."
       ],
-      "cueTimes": [0, 0.0833],
       "mistakes": [
         "Lifting the hips away from the pad.",
         "Using a load that prevents a controlled return."
@@ -2535,7 +3633,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.0833
+      ]
     },
     {
       "id": "leg_extension",
@@ -2557,7 +3659,6 @@
         "Keep hips against the seat.",
         "Use a controlled range and even effort from both legs."
       ],
-      "cueTimes": [0, 0.3889],
       "mistakes": [
         "Kicking the roller with momentum.",
         "Lifting the hips to move the weight."
@@ -2665,7 +3766,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.3889
+      ]
     },
     {
       "id": "leg_press",
@@ -2691,7 +3796,6 @@
         "Keep the whole foot against the plate.",
         "Track knees in line with toes."
       ],
-      "cueTimes": [0, 0.4722],
       "mistakes": [
         "Lowering until the lower back lifts.",
         "Locking the knees forcefully."
@@ -2799,7 +3903,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.4722
+      ]
     },
     {
       "id": "lunge",
@@ -2823,7 +3931,6 @@
         "Keep the front knee tracking over the toes.",
         "Lower with control and keep the pelvis level."
       ],
-      "cueTimes": [0, 0.0833],
       "mistakes": [
         "Stepping onto a tightrope line.",
         "Bouncing the rear knee off the floor."
@@ -2931,7 +4038,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.0833
+      ]
     },
     {
       "id": "one_arm_dumbbell_row",
@@ -2958,7 +4069,6 @@
         "Keep the neck in line with the trunk.",
         "Let the shoulder blade glide as the arm moves."
       ],
-      "cueTimes": [0, 0.3611],
       "mistakes": [
         "Rotating the whole torso to lift the weight.",
         "Shrugging the shoulder toward the ear."
@@ -3066,6 +4176,148 @@
             }
           }
         }
+      },
+      "cueTimes": [
+        0,
+        0.3611
+      ]
+    },
+    {
+      "id": "paused_back_squat",
+      "name": "Paused Barbell Back Squat",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [
+        "adductors",
+        "hamstrings",
+        "lower_back",
+        "calves"
+      ],
+      "equipment": [
+        "barbell",
+        "power_rack"
+      ],
+      "steps": [
+        "Set the bar across your upper back and step clear of the safeties.",
+        "Squat to a depth you can hold. Stay still at the bottom, then stand without bouncing."
+      ],
+      "cues": [
+        "Keep foot pressure steady during the descent.",
+        "Stay braced through the pause and the start of the ascent."
+      ],
+      "mistakes": [
+        "Relaxing the torso at the bottom.",
+        "Dipping lower to bounce out of the pause."
+      ],
+      "cueTimes": [
+        0,
+        0.3663
+      ],
+      "breathing": "Inhale and brace at the top. Keep the trunk firm through the pause and exhale as you rise.",
+      "source": "original:paused_back_squat",
+      "media": {
+        "male": {
+          "side": {
+            "video": {
+              "path": "paused_back_squat/male/male_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 103796,
+              "sha256": "12a3956d3f00693291a62cc695c0c2de34951e01ef70d17ef1bddd5a36fb7a69"
+            },
+            "poster": {
+              "path": "paused_back_squat/male/male_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 11606,
+              "sha256": "c16c7cf9e0bd6db11e45eb1a345570fd570c2f4d83fe4ee641b52c9c1aa4e253"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "paused_back_squat/male/male_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 95854,
+              "sha256": "623a4ab227f87067828ca16abf9e89ec75ba20cdad6b0deb98898570cb550554"
+            },
+            "poster": {
+              "path": "paused_back_squat/male/male_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 12012,
+              "sha256": "ef238029efb19c844177545924485fd32658644de9f9182941d3624b096b189f"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "paused_back_squat/male/male_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 72831,
+              "sha256": "a7a1d6d1f4a1372c74eb476a9298ce361cd2871aa996dfacc86db682730b541a"
+            },
+            "poster": {
+              "path": "paused_back_squat/male/male_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 9210,
+              "sha256": "a84090b0bb75582a38cb9dd3f4fbf3885670a67789b101a815a877f210d304e7"
+            }
+          }
+        },
+        "female": {
+          "side": {
+            "video": {
+              "path": "paused_back_squat/female/female_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 102970,
+              "sha256": "5edcb1a6976708d3cf168dc801f64c6a737a52d5feac3d30e5cf2eb617ccc0e7"
+            },
+            "poster": {
+              "path": "paused_back_squat/female/female_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 11860,
+              "sha256": "d7e7a33c947a9ed7a2a15b7323b13ff6e7949a479d86806d061403353c42468f"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "paused_back_squat/female/female_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 89671,
+              "sha256": "cba2d9ea2fb1241a7c04dfe97de96cc7b4fdf8cfbbf06e11a67fd041034273f0"
+            },
+            "poster": {
+              "path": "paused_back_squat/female/female_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 11668,
+              "sha256": "a9ab7f87ff9a7f6fc309d4471253754e071b818019eb2237c5a1717ccac85aa1"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "paused_back_squat/female/female_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 63841,
+              "sha256": "de68abbb7226763c8564c923286278fa3ff5ca26e72545cabe4d55235751e387"
+            },
+            "poster": {
+              "path": "paused_back_squat/female/female_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 8954,
+              "sha256": "a31a92b57960395cc8ff9c294573316caee7df9cc0f2b49cd7fc7cf8dea613f7"
+            }
+          }
+        }
       }
     },
     {
@@ -3088,7 +4340,6 @@
         "Push the forearms into the floor.",
         "Keep the ribs over the pelvis."
       ],
-      "cueTimes": [0, 0.5],
       "mistakes": [
         "Sagging through the lower back.",
         "Holding the breath or lifting the hips too high."
@@ -3164,7 +4415,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.5
+      ]
     },
     {
       "id": "pull_up",
@@ -3189,7 +4444,6 @@
         "Keep the legs quiet.",
         "Let the shoulder blades rotate as the arms move."
       ],
-      "cueTimes": [0, 0.4167],
       "mistakes": [
         "Kicking or swinging to finish the rep.",
         "Reaching with the chin while the body stays low."
@@ -3297,7 +4551,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.4167
+      ]
     },
     {
       "id": "push_up",
@@ -3322,7 +4580,6 @@
         "Keep elbows angled back from the torso.",
         "Move chest and hips together."
       ],
-      "cueTimes": [0, 0.4444],
       "mistakes": [
         "Letting the hips sag.",
         "Reaching the chin forward instead of lowering the chest."
@@ -3398,6 +4655,248 @@
             }
           }
         }
+      },
+      "cueTimes": [
+        0,
+        0.4444
+      ]
+    },
+    {
+      "id": "reverse_barbell_curl",
+      "name": "Reverse Barbell Curl",
+      "primary": [
+        "forearms"
+      ],
+      "secondary": [
+        "biceps"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "steps": [
+        "Stand tall with a bar in front of your thighs. Use a shoulder-width grip with palms facing back.",
+        "Bend the elbows to lift the bar, keeping the backs of your hands in line with your forearms.",
+        "Lower the bar to the starting position without letting your shoulders roll forward."
+      ],
+      "cues": [
+        "Keep the knuckles pointing away from you as the bar rises.",
+        "Lower the bar without letting the wrists fold."
+      ],
+      "mistakes": [
+        "Swinging the hips forward to start the curl.",
+        "Letting the wrists droop as the bar climbs."
+      ],
+      "cueTimes": [
+        0,
+        0.4167
+      ],
+      "breathing": "Exhale as you curl. Inhale as you lower the bar.",
+      "source": "original:reverse_barbell_curl",
+      "media": {
+        "male": {
+          "threeq": {
+            "video": {
+              "path": "reverse_barbell_curl/male/male_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 66927,
+              "sha256": "70b2cf618245fd38420f1be552b52a0fe4e76856a37c03c8a98db279a5f4e593"
+            },
+            "poster": {
+              "path": "reverse_barbell_curl/male/male_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 11096,
+              "sha256": "3ee8d24b92118735ab5b5c69954fc2dd3dea2d2032687d27cdf783a104141fdb"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "reverse_barbell_curl/male/male_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 49306,
+              "sha256": "edba1b639d856d76432ec398ca8cc7a492aa69897fb611b657fb883101aaa099"
+            },
+            "poster": {
+              "path": "reverse_barbell_curl/male/male_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 8610,
+              "sha256": "4cf0f6fa5ed0e90197ecf5a9df4975e2473fdd0afb8879c62713a2cc69aecbc8"
+            }
+          }
+        },
+        "female": {
+          "threeq": {
+            "video": {
+              "path": "reverse_barbell_curl/female/female_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 59136,
+              "sha256": "d9168e6e88c327c56c11da5330bdf00cedc02981db207d46ec44fe3b2bebf492"
+            },
+            "poster": {
+              "path": "reverse_barbell_curl/female/female_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 10652,
+              "sha256": "396e49d52199af2265cc3bbfce9793063befc154339f147fced903d9bd245fc6"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "reverse_barbell_curl/female/female_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 45176,
+              "sha256": "62f85d6e624adc67b0b9a92f963f0771e5f9ef07ecd7a967da36ed2b199daf60"
+            },
+            "poster": {
+              "path": "reverse_barbell_curl/female/female_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 8636,
+              "sha256": "3c262303059e6e6fa1173d4827cae828aca4745f771c84e11ef254eebf52e7c8"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "reverse_lunge",
+      "name": "Reverse Lunge",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "adductors",
+        "calves"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "steps": [
+        "Stand tall, then step one foot back onto its toes.",
+        "Bend both knees and lower the rear knee toward the floor. Push through the front foot and step back in."
+      ],
+      "cues": [
+        "Keep the front heel down.",
+        "Bring the rear foot in without springing off the toes."
+      ],
+      "mistakes": [
+        "Stepping back onto a tightrope stance.",
+        "Letting the front knee fall inward."
+      ],
+      "cueTimes": [
+        0,
+        0.5
+      ],
+      "breathing": "Inhale as you step back and lower. Exhale as you return.",
+      "source": "original:reverse_lunge",
+      "media": {
+        "male": {
+          "side": {
+            "video": {
+              "path": "reverse_lunge/male/male_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 112521,
+              "sha256": "0ca931f9ba6776acedb468549d2f7dc52c50630c2e027f2a8630e11086b27bac"
+            },
+            "poster": {
+              "path": "reverse_lunge/male/male_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 7896,
+              "sha256": "61097495de978d69892b340337b1c683619b85f10e3bd2d68eadccffebc958b9"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "reverse_lunge/male/male_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 123138,
+              "sha256": "a4f3363f73d3361baa6aa73d41df7ee84d1f81d89250ebf69a546d93d3115248"
+            },
+            "poster": {
+              "path": "reverse_lunge/male/male_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 11776,
+              "sha256": "a43a3aa257674467b1cff5dbfb3c7f119a1726f0037dcf342d05b2a99efa9f3a"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "reverse_lunge/male/male_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 105017,
+              "sha256": "fea1e51268525b94bd77c9d0202a17cf3e90dcb61f1d3831edee8cf1431cb5de"
+            },
+            "poster": {
+              "path": "reverse_lunge/male/male_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 12574,
+              "sha256": "abd6e38cd6640ea0d52b07e1999af34bc3e96825db55adb2adb19b6aaa264244"
+            }
+          }
+        },
+        "female": {
+          "side": {
+            "video": {
+              "path": "reverse_lunge/female/female_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 120249,
+              "sha256": "47702185e394b6bb7f97daa2373db84c1e047271ecbb6a0a3d0e7034b1aa3ab2"
+            },
+            "poster": {
+              "path": "reverse_lunge/female/female_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 9218,
+              "sha256": "8e7b527044876008a934821f453185616cd1c96f7753283ff69d2f61f5fd5e20"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "reverse_lunge/female/female_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 116378,
+              "sha256": "0471ad9a421e8324646ac4c8e26b87bb2f7ec12963f1647a073ce86f35d68f45"
+            },
+            "poster": {
+              "path": "reverse_lunge/female/female_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 11846,
+              "sha256": "fa456280e5e40024258639281e4d093f36a7ae1acc784f4f3f2e2e6bce2e99f4"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "reverse_lunge/female/female_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 103419,
+              "sha256": "5716ecf2203710dd63497f9ac45d045c8b2fdaa07945e00eb16e2718dd21c441"
+            },
+            "poster": {
+              "path": "reverse_lunge/female/female_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 12404,
+              "sha256": "51175446a62b2c2df2304413081b4244859503554158213ddc0564111bb7f2be"
+            }
+          }
+        }
       }
     },
     {
@@ -3421,7 +4920,6 @@
         "Keep shoulders quiet.",
         "Keep the wrists aligned with the forearms."
       ],
-      "cueTimes": [0, 0.4167],
       "mistakes": [
         "Using a torso dip to finish.",
         "Pulling elbows backward instead of extending them."
@@ -3529,7 +5027,11 @@
             }
           }
         }
-      }
+      },
+      "cueTimes": [
+        0,
+        0.4167
+      ]
     },
     {
       "id": "seated_cable_row",
@@ -3556,7 +5058,6 @@
         "Keep the torso nearly still.",
         "Pull elbows close past the ribs."
       ],
-      "cueTimes": [0, 0.0833],
       "mistakes": [
         "Rocking backward to move the stack.",
         "Shrugging the shoulders."
@@ -3632,6 +5133,282 @@
             }
           }
         }
+      },
+      "cueTimes": [
+        0,
+        0.0833
+      ]
+    },
+    {
+      "id": "split_squat",
+      "name": "Split Squat",
+      "primary": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "adductors",
+        "calves"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "steps": [
+        "Stand in a staggered stance with the rear heel lifted.",
+        "Bend both knees to lower your hips, then push through the front foot. Keep the feet in place for the set."
+      ],
+      "cues": [
+        "Leave space between your feet side to side.",
+        "Rise with the front knee tracking over the foot."
+      ],
+      "mistakes": [
+        "Shifting onto the toes of the front foot.",
+        "Moving the rear foot between reps."
+      ],
+      "cueTimes": [
+        0,
+        0.5
+      ],
+      "breathing": "Inhale on the descent and exhale as you stand.",
+      "source": "original:split_squat",
+      "media": {
+        "male": {
+          "side": {
+            "video": {
+              "path": "split_squat/male/male_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 81397,
+              "sha256": "7465f410f96c63e312e93076f5786567b9f53a3e7d50c920ea8ec34a85e86402"
+            },
+            "poster": {
+              "path": "split_squat/male/male_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 11448,
+              "sha256": "acd5638fc4004627e34f91a5b7e8e96d5a734fd85f67c286c87405c2dfd65943"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "split_squat/male/male_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 82531,
+              "sha256": "b3eddb42c878f6e8cf49d37126b0fadff52f65c1f1ac342c63e04885c263d0e4"
+            },
+            "poster": {
+              "path": "split_squat/male/male_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 12746,
+              "sha256": "779e65becf878dbde24a1bb385e77bad8e4002d612acb1e34d80b6cf3226d95a"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "split_squat/male/male_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 72223,
+              "sha256": "5248d87bcff81fa9adc415d4fcf13833f2359d283059b097e56e4178d5139acb"
+            },
+            "poster": {
+              "path": "split_squat/male/male_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 12476,
+              "sha256": "282de26a7862f2b8b7322f6b62f05cb709185347e29dd61901d0f794b281441f"
+            }
+          }
+        },
+        "female": {
+          "side": {
+            "video": {
+              "path": "split_squat/female/female_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 85018,
+              "sha256": "e9db93746887eb9c7c424338ef854f3cbe20f22d26f2cf3e998bbb4c593a32da"
+            },
+            "poster": {
+              "path": "split_squat/female/female_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 12848,
+              "sha256": "876be6fe655801c2dff1174994ae109823521be181a2a41787d3761f02e0d5ac"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "split_squat/female/female_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 74945,
+              "sha256": "6590fa2fe2695c94a2c42b4e28bc5b1b4c95b31b9f8a8e9a1a212bfcbd602868"
+            },
+            "poster": {
+              "path": "split_squat/female/female_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 12534,
+              "sha256": "cc01bb57e8e14b6e840407ec5d2a7a32c18f7a88ec095d821d35f59fe4f187ec"
+            }
+          },
+          "front": {
+            "video": {
+              "path": "split_squat/female/female_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 68506,
+              "sha256": "8ce90fc5385383ae9f34ad1f784e8f28638869a69787cbbcf99c640767c419e4"
+            },
+            "poster": {
+              "path": "split_squat/female/female_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 13620,
+              "sha256": "5ad45d69192b71ca54abf7cc89db36abb2cc0fb0013391d834a5e1f74b9eee65"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sumo_squat",
+      "name": "Bodyweight Sumo Squat",
+      "primary": [
+        "quadriceps",
+        "glutes",
+        "adductors"
+      ],
+      "secondary": [
+        "hamstrings",
+        "calves"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "steps": [
+        "Stand wider than shoulder width with your toes turned out comfortably.",
+        "Bend at the knees and hips to lower between your feet. Stand by pushing the floor away."
+      ],
+      "cues": [
+        "Let your knees follow your toes.",
+        "Keep pressure under both heels as you rise."
+      ],
+      "mistakes": [
+        "Opening the feet farther than the knees can follow.",
+        "Rolling onto the inner edges of the feet."
+      ],
+      "cueTimes": [
+        0,
+        0.5139
+      ],
+      "breathing": "Inhale as you lower and exhale as you stand.",
+      "source": "original:sumo_squat",
+      "media": {
+        "male": {
+          "front": {
+            "video": {
+              "path": "sumo_squat/male/male_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 97217,
+              "sha256": "30fcba15cb80e061d16ea89a1b7a1237c550ba6c757d2af41d43de570ed33eff"
+            },
+            "poster": {
+              "path": "sumo_squat/male/male_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 13474,
+              "sha256": "eb3ef5905b38fd18ce3e80c483a8613dd202f5987163312fe6553f5c3a2a8e05"
+            }
+          },
+          "side": {
+            "video": {
+              "path": "sumo_squat/male/male_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 68829,
+              "sha256": "7cdab2200b5520a3a1533c87715c0bbdaa2876fb4102894fff2b40686882e48c"
+            },
+            "poster": {
+              "path": "sumo_squat/male/male_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 7632,
+              "sha256": "855cce93f33577faafc57f473618385f2ebe590de28b7e4b6abf7eda0aa8ba02"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "sumo_squat/male/male_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 106938,
+              "sha256": "5a09bd86e49d83295dd5fcd10b200650d692736aec62962bf6d4387b47cd8214"
+            },
+            "poster": {
+              "path": "sumo_squat/male/male_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 13180,
+              "sha256": "e47adcc09195098f1d5e27c0748d3a7cec457a445d62822012cd028542d0dcc0"
+            }
+          }
+        },
+        "female": {
+          "front": {
+            "video": {
+              "path": "sumo_squat/female/female_loop_front.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 95197,
+              "sha256": "0fcbb1270129321c11b98c4d52735fa18e9c60a0c880964c4b1b4a6eec4f4610"
+            },
+            "poster": {
+              "path": "sumo_squat/female/female_poster_front.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 13848,
+              "sha256": "7190ca8bc863d01502436b5acd0e59c437e06b2d2ba346bb39e63a912218906b"
+            }
+          },
+          "side": {
+            "video": {
+              "path": "sumo_squat/female/female_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 78575,
+              "sha256": "41ddb64d86383f805bda2b75e22a832942edcc40262c6dee441ab764ccf6bef1"
+            },
+            "poster": {
+              "path": "sumo_squat/female/female_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 8972,
+              "sha256": "aedd4ce3136cf8caba5b0f8918cd998f4687d1752cfc6a0e2f5a98c9d89ede6b"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "sumo_squat/female/female_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 107976,
+              "sha256": "54b92266d40b9d8da3fd79f2893e5061f67c3efda8dd0bf479e58fe938623139"
+            },
+            "poster": {
+              "path": "sumo_squat/female/female_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 13498,
+              "sha256": "678b2a39a80d680e13594351ae8bbd23cdc404bacfeb58d831b4a0bd195949ce"
+            }
+          }
+        }
       }
     },
     {
@@ -3655,7 +5432,6 @@
         "Keep wrists neutral.",
         "Move mainly at the elbows."
       ],
-      "cueTimes": [0, 0.4167],
       "mistakes": [
         "Leaning body weight onto the bar.",
         "Letting elbows flare or drift with every rep."
@@ -3760,6 +5536,249 @@
               "height": 900,
               "bytes": 14628,
               "sha256": "d6191ee7eaba21b7a8ce6bda69fcbb94269ae1ee9584eb724e48889f05b70eb4"
+            }
+          }
+        }
+      },
+      "cueTimes": [
+        0,
+        0.4167
+      ]
+    },
+    {
+      "id": "underhand_barbell_row",
+      "name": "Underhand Barbell Row",
+      "primary": [
+        "middle_back"
+      ],
+      "secondary": [
+        "biceps",
+        "lats",
+        "shoulders"
+      ],
+      "equipment": [
+        "barbell"
+      ],
+      "steps": [
+        "Stand with the bar in front of your thighs, palms forward and hands just outside your legs.",
+        "Soften your knees and hinge forward. Let the bar hang beneath your shoulders.",
+        "Draw the bar toward your lower ribs, then extend your elbows to lower it along the same path."
+      ],
+      "cues": [
+        "Pull the elbows back close to your sides.",
+        "Hold your torso angle as you lower the bar."
+      ],
+      "mistakes": [
+        "Straightening the hips to swing the bar up.",
+        "Bending the wrists to finish the pull."
+      ],
+      "cueTimes": [
+        0,
+        0.4722
+      ],
+      "breathing": "Exhale as the bar rises. Inhale as you lower it and reset your brace.",
+      "source": "original:underhand_barbell_row",
+      "media": {
+        "male": {
+          "side": {
+            "video": {
+              "path": "underhand_barbell_row/male/male_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 81704,
+              "sha256": "fc11ac9368ff9c63871f828437863ae5fefe945626ce58f3b5b0f4da4f9b7045"
+            },
+            "poster": {
+              "path": "underhand_barbell_row/male/male_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 14028,
+              "sha256": "86005568c2c7d721bc8d474d8dea3b9ecfc94c5dc70ceae718873c71f6f7e7b2"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "underhand_barbell_row/male/male_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 61816,
+              "sha256": "046fc3faf7237fb3b5029c1c46a338a9d7b121101c89866842b9f89e02e5f4df"
+            },
+            "poster": {
+              "path": "underhand_barbell_row/male/male_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 10890,
+              "sha256": "aacbc40fd144db5066abffb327ac474af980fcebe24b3490de11ebad76bd666b"
+            }
+          },
+          "back": {
+            "video": {
+              "path": "underhand_barbell_row/male/male_loop_back.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 51275,
+              "sha256": "2609f705a31f61812f6a292be736312b4bf9e5e3078f4f2b3b0a3339127433c6"
+            },
+            "poster": {
+              "path": "underhand_barbell_row/male/male_poster_back.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 9742,
+              "sha256": "70f708c5a01adecf7cc0ac34247546ddbda12fb5d485fc5efb87778900c7ea20"
+            }
+          }
+        },
+        "female": {
+          "side": {
+            "video": {
+              "path": "underhand_barbell_row/female/female_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 87797,
+              "sha256": "f4ac5b0d6301e5894ec655000c7a81c4fe0bbf0c3f02822004ea6216d918c0ee"
+            },
+            "poster": {
+              "path": "underhand_barbell_row/female/female_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 14540,
+              "sha256": "eb7e489933b296d4397bc26cda0cdf1dbc6c1ca16ad8f254776f8d76ad95278a"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "underhand_barbell_row/female/female_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 57092,
+              "sha256": "2026f61f07471bcc5c92065373a0a1ff8ac58277691b5c2bcdef9a4a7f7069c6"
+            },
+            "poster": {
+              "path": "underhand_barbell_row/female/female_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 10370,
+              "sha256": "aa19155c223d65c6e0097407453767b21f7f2064d1788651e5fffb4c2ebbfa59"
+            }
+          },
+          "back": {
+            "video": {
+              "path": "underhand_barbell_row/female/female_loop_back.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 48022,
+              "sha256": "bef54641dc73ad423e7fd1e6ebef9d1a50ebe84fb5f08ecef1f9d54200606233"
+            },
+            "poster": {
+              "path": "underhand_barbell_row/female/female_poster_back.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 9108,
+              "sha256": "a54b84260fda7b4793392f043b47fbf1045530fb9db142bb12949f827c6c38c0"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "wide_push_up",
+      "name": "Wide Push-up",
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "shoulders",
+        "abs"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "steps": [
+        "Set the palms wider than shoulder width and step back into a plank.",
+        "Bend the arms to lower the chest between the hands, then press back up."
+      ],
+      "cues": [
+        "Lower the chest and hips together.",
+        "Push through the full palm."
+      ],
+      "mistakes": [
+        "Letting the belly drop first.",
+        "Placing the hands so wide that the lowering motion becomes shallow."
+      ],
+      "cueTimes": [
+        0,
+        0.4444
+      ],
+      "breathing": "Inhale on the way down and exhale while pressing.",
+      "source": "original:wide_push_up",
+      "media": {
+        "male": {
+          "side": {
+            "video": {
+              "path": "wide_push_up/male/male_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 40355,
+              "sha256": "ba38f499379f3e4d4e19e5313e8bcd5038bfe9eeb3810a43a7650a7375024fa6"
+            },
+            "poster": {
+              "path": "wide_push_up/male/male_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 6402,
+              "sha256": "c91643fe5388cdd23704b420681006973bed97fe4d0517f00746718dd0802418"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "wide_push_up/male/male_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 62380,
+              "sha256": "9628e71ab74e8b21907fa69aa582a36f7c0683b6c90715783b7318ffbf090895"
+            },
+            "poster": {
+              "path": "wide_push_up/male/male_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 9266,
+              "sha256": "3c25da70344328dab558900bda816d4dd8123ecdac03894cdc38b32064275dc8"
+            }
+          }
+        },
+        "female": {
+          "side": {
+            "video": {
+              "path": "wide_push_up/female/female_loop_side.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 42060,
+              "sha256": "2c2d48aee173dd8d5cf19c8d3a432676eb94480eeb34ac82051d4798702830cb"
+            },
+            "poster": {
+              "path": "wide_push_up/female/female_poster_side.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 7016,
+              "sha256": "abdf9c7dda638e1c6a50c13bf8ba3715fa72c344b20c9e2b5a52047271f26b3b"
+            }
+          },
+          "threeq": {
+            "video": {
+              "path": "wide_push_up/female/female_loop_threeq.mp4",
+              "width": 720,
+              "height": 900,
+              "bytes": 63906,
+              "sha256": "7447d4484347ac2046463f788c7a3a5e80f66c4300825f37dfcc9f9bce8780a3"
+            },
+            "poster": {
+              "path": "wide_push_up/female/female_poster_threeq.webp",
+              "width": 720,
+              "height": 900,
+              "bytes": 10906,
+              "sha256": "903d236c8d8dad728a78144cde7931628f59776df960db3539846fe24c893d87"
             }
           }
         }

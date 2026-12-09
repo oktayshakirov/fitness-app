@@ -1,9 +1,9 @@
 appId: com.shadev.musclepal
-name: M6 remote content (after a staged v0.3.1 fixture and a JS restart)
+name: M6 remote content (after a staged v0.4.1 fixture and a JS restart)
 ---
 # Setup: python3 scripts/make_test_release.py, serve work/remote-fixture on :8790,
 # start Metro with EXPO_PUBLIC_CONTENT_URL=http://127.0.0.1:8790/, open the app once
-# (it stages v0.3.1), then restart it. See README "Remote content".
+# (it stages v0.4.1), then restart it. See README "Remote content".
 - launchApp
 - runFlow:
     when:
@@ -36,7 +36,7 @@ name: M6 remote content (after a staged v0.3.1 fixture and a JS restart)
       visible: "Clear filters"
     commands:
       - tapOn: "Clear filters"
-- assertVisible: "31 exercises"
+- assertVisible: "46 exercises"
 - tapOn: "Search exercises"
 - inputText: "mirrored"
 - pressKey: Enter
@@ -50,6 +50,6 @@ name: M6 remote content (after a staged v0.3.1 fixture and a JS restart)
 - tapOn: Close exercise
 - tapOn: "Profile.*"
 - scrollUntilVisible:
-    element: "v0.3.1 · 31 exercises"
+    element: "v0.4.1 · 46 exercises"
     direction: DOWN
 - takeScreenshot: remote-profile

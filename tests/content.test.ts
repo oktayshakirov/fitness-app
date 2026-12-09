@@ -8,9 +8,9 @@ import { muscleAt } from "../src/content/hits";
 import type { ContentRelease } from "../src/content/types";
 const release = raw as ContentRelease;
 import { muscleIds } from "../src/content/types";
-test("the offline release contains 30 unique exercises and valid muscle references", () => {
-  assert.equal(release.exercises.length, 30);
-  assert.equal(new Set(release.exercises.map((e) => e.id)).size, 30);
+test("the offline release contains 45 unique exercises and valid muscle references", () => {
+  assert.equal(release.exercises.length, 45);
+  assert.equal(new Set(release.exercises.map((e) => e.id)).size, 45);
   for (const e of release.exercises) {
     assert.ok(e.steps.length > 0);
     for (const m of [...e.primary, ...e.secondary])

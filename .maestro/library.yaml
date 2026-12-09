@@ -28,14 +28,14 @@ name: M1 and M2 native smoke
       visible: "Clear filters"
     commands:
       - tapOn: "Clear filters"
-- assertVisible: "30 exercises"
+- assertVisible: "45 exercises"
 - takeScreenshot: library
 - tapOn: "Search exercises"
 # iOS can drop keystrokes typed before the field has focus.
 - waitForAnimationToEnd:
     timeout: 2000
 - inputText: "barbell bench press"
-- assertVisible: "1 exercise"
+- assertVisible: "2 exercises"
 # Dragging the results tucks away the search field while retaining the filter.
 - swipe:
     start: 25%, 58%
@@ -43,7 +43,7 @@ name: M1 and M2 native smoke
     duration: 300
 - tapOn:
     id: exercise-barbell_bench_press
-- assertVisible: "1 of 1"
+- assertVisible: "1 of 2"
 - assertVisible: "Pause video"
 - tapOn: "Pause video"
 - assertVisible: "Play video"
@@ -55,15 +55,15 @@ name: M1 and M2 native smoke
 - takeScreenshot: detail-side
 - tapOn: "Close exercise"
 - tapOn: "Clear filters"
-- assertVisible: "30 exercises"
+- assertVisible: "45 exercises"
 - tapOn: "Barbell"
-- assertVisible: "5 exercises"
+- assertVisible: "11 exercises"
 - tapOn:
     id: exercise-barbell_back_squat
 - tapOn: "Next exercise"
-- assertVisible: "2 of 5"
+- assertVisible: "2 of 11"
 - tapOn: "Previous exercise"
-- assertVisible: "1 of 5"
+- assertVisible: "1 of 11"
 - tapOn: "Close exercise"
 - openLink: "fitness://history"
 - runFlow:

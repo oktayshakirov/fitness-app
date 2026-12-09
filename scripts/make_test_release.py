@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 releases = Path(sys.argv[1] if len(sys.argv) > 1 else '/Users/oktayshakirov/Coding/fitness-automation/releases')
 out = Path(sys.argv[2] if len(sys.argv) > 2 else ROOT/'work'/'remote-fixture')
-SOURCE, NEW_ID, NEXT_VERSION = 'push_up', 'push_up_mirrored', 'v0.3.1'
+SOURCE, NEW_ID, NEXT_VERSION = 'push_up', 'push_up_mirrored', 'v0.4.1'
 sha = lambda data: hashlib.sha256(data).hexdigest()
 
 pointer = json.loads((releases/'current.json').read_text())

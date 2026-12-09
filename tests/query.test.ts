@@ -12,7 +12,7 @@ test("muscle, equipment and multiword search combine, including secondary muscle
   });
   assert.deepEqual(
     result.map((e) => e.id),
-    ["barbell_bench_press"],
+    ["barbell_bench_press", "close_grip_bench_press"],
   );
 });
 test("clear filters restores order and unsupported filters are empty", () => {
@@ -48,8 +48,8 @@ test("everyday words find the right muscles", () => {
 });
 test("plurals, missing spaces and short equipment names match", () => {
   assert.deepEqual(ids("dumbbells"), ids("dumbbell"));
-  assert.deepEqual(ids("pushups"), ["push_up"]);
-  assert.deepEqual(ids("push ups"), ["push_up"]);
+  assert.deepEqual(ids("pushups"), ["push_up", "wide_push_up"]);
+  assert.deepEqual(ids("push ups"), ["push_up", "wide_push_up"]);
   // Hammer curls use dumbbells too.
   assert.deepEqual(ids("db curls").sort(), ["dumbbell_curl", "hammer_curl"]);
   assert.deepEqual(ids("rdl"), ["dumbbell_romanian_deadlift"]);
@@ -71,5 +71,5 @@ test("terms match at word starts, so short words do not hit the middle of others
   for (const e of filterExercises(exercises, { query: "tri" }))
     assert.ok([...e.primary, ...e.secondary].includes("triceps"), e.id);
   assert.ok(!ids("tri").includes("leg_curl"));
-  assert.deepEqual(ids("core").sort(), ["crunch", "plank"]);
+  assert.deepEqual(ids("core").sort(), ["barbell_good_morning", "crunch", "hanging_knee_raise", "plank", "wide_push_up"]);
 });

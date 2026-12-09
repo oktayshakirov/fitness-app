@@ -13,7 +13,7 @@ name: M4 recovery list with bundled content
     direction: DOWN
     centerElement: true
 - tapOn: "Chest, .*"
-- assertVisible: 4 exercises
+- assertVisible: 9 exercises
 - tapOn:
     text: Log Barbell Bench Press
     waitToSettleTimeoutMs: 500

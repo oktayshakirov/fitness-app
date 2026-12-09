@@ -1,12 +1,20 @@
 # Muscle Pal review handoff
 
-## Latest exercise revisions
+## Phase 3 — Bundled and verified
+
+Muscle Pal bundles content release `v0.4.0` with 45 exercises and 90 approved model deliveries. The final male split squat uses the standard torso with relaxed arms. The pipeline audit verified 250 camera loops and matching posters. The approval records are committed in fitness-automation at `b6d2d2a`. The app import verified the release and media hashes.
+
+TypeScript and all 86 app tests passed. The iPhone 17 Pro simulator verified the expanded library count, search, filters, navigation and playback with remote content disabled. A second flow opened the approved split squat, switched to Front and paused playback. The local update fixture now adds a 46th exercise on top of `v0.4.0`.
+
+Oktay plans to request UI revisions before Phase 4. The content release was assembled locally.
+
+## Earlier exercise revisions (historical)
 
 Both curls now match the squat’s side and three-quarter camera angles. The chin-up wrists stay within 18° of forearm alignment. The bench press uses larger dumbbells and the female bench gap measures about 2.6 cm, compared with about 2.9 cm on the male model. The male upper arms are fuller in the bench press and fly, and the male split squat has a flatter chest profile. The reverse lunge runs at 4.27 seconds per rep with a shorter backward step on the male model to maintain balance.
 
 All 12 revised model deliveries passed production QA. The catalog audit verified 90 model deliveries and 254 camera loops. There are 77 current approvals and 13 models awaiting human review. Pipeline commits are `a84eeb4` and `565bfe9`. [Local review page](http://127.0.0.1:8765/review/index.html)
 
-## Phase 3 — Ready for exercise review
+## Earlier Phase 3 review (historical)
 
 All 45 exercise guides now have validated male and female media. The pipeline audit checked 90 model deliveries, 250 camera loops and matching posters, plus 90 thumbnails. All 27 delivery, publication and workflow tests passed. The existing 30 exercises have 60 current approval records. The 15 additions await review of both models. The app still bundles the approved 30.
 

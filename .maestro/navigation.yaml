@@ -9,24 +9,24 @@ name: M2 gestures and lifecycle
     commands:
       - tapOn: Clear filters
 - tapOn: Barbell
-- assertVisible: 5 exercises
+- assertVisible: 11 exercises
 - tapOn:
     id: exercise-barbell_back_squat
-- assertVisible: 1 of 5
+- assertVisible: 1 of 11
 - swipe:
     start: 35%, 54%
     end: 35%, 32%
     duration: 270
-- assertVisible: 2 of 5
+- assertVisible: 2 of 11
 - swipe:
     start: 35%, 32%
     end: 35%, 54%
     duration: 270
-- assertVisible: 1 of 5
+- assertVisible: 1 of 11
 - pressKey: Home
 - launchApp:
     stopApp: false
-- assertVisible: 1 of 5
+- assertVisible: 1 of 11
 - assertVisible: Pause video
 - swipe:
     start: 25%, 35%
