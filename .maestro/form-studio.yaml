@@ -1,5 +1,5 @@
 appId: com.shadev.musclepal
-name: First launch and Form Studio camera handoff
+name: First launch and all-angle coaching
 ---
 - launchApp
 - runFlow:
@@ -21,20 +21,13 @@ name: First launch and Form Studio camera handoff
       - tapOn: Start training
 - assertVisible: Body map
 - takeScreenshot: home
-- scrollUntilVisible:
-    element: "Today's lift"
-    direction: DOWN
-- scrollUntilVisible:
-    element: Side
-    direction: DOWN
-- tapOn: Side
-- assertVisible:
-    text: Side
-    selected: true
-- tapOn: "Study .*"
-- assertVisible:
-    text: Side
-    selected: true
+- assertNotVisible: "Today's lift"
+- openLink: "fitness://exercise/barbell_back_squat"
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
 - tapOn: Compare angles
 - assertVisible: Show single angle
 - assertNotVisible: Camera angle

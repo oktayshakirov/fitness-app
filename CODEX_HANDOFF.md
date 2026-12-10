@@ -1,5 +1,11 @@
 # Muscle Pal review handoff
 
+## Glass and portrait revisions
+
+The onboarding and Profile portraits use generated adaptations of the two Blender athletes. The supplied banner provided the charcoal outfits, with mint turquoise replacing its lime details. The exercise library continues to use the original Blender loops.
+
+Primary buttons, the active tab and the segmented control have a turquoise gradient and a fine reflected rim. The floating tab bar has a translucent teal tint. The muscle icons use turquoise to mark the worked areas. Home keeps the body map and training stats at the top, then routines and recovery.
+
 ## UI revisions before Phase 4
 
 The accent is turquoise, with dark ink on the bright dark-mode fill and white on the deep teal light-mode fill. Home starts with the body map and training stats. The welcome player shows the exercise name in its toolbar. The model picker uses new sportswear portraits rendered from the exercise rigs.

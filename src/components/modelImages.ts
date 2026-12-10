@@ -1,6 +1,6 @@
 import type { Model } from "../content/types";
 
-/** Portraits rendered from the exercise rigs by scripts/render_model_portraits.py. */
+/** Generated sportswear portraits based on the Blender athletes and the original banner. */
 export const modelImages: Record<Model, { body: number; profile: number }> = {
   male: {
     body: require("../../assets/ui/models/male-body.png"),

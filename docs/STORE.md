@@ -3,7 +3,7 @@
 Drafts for App Store Connect and Google Play. Nothing here has been submitted; no store
 accounts or listings exist yet (MVP rule: no accounts or submissions without Oktay's go-ahead).
 
-The offline library includes 45 exercises with male and female models. The welcome screen plays a 3D loop with a live camera picker. Today's lift opens at the chosen angle. The free guide includes synchronized camera comparison and half-speed playback.
+The offline library includes 45 exercises with male and female models. The welcome screen plays a 3D loop with a live camera picker. The free guide includes synchronized camera comparison and half-speed playback.
 
 ## Decisions Oktay still has to make
 

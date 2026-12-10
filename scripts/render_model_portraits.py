@@ -1,7 +1,7 @@
 """Render picker portraits with the same model, rig and equipment as exercise videos.
 
 Run from the app root with the fitness-automation Blender profile active:
-  Blender -b --python scripts/render_model_portraits.py -- male
+  Blender -b --python scripts/render_model_portraits.py -- male /tmp/model-references
 Repeat for female. Output contains the full portrait and the avatar crop.
 """
 from pathlib import Path
@@ -26,7 +26,8 @@ from motion.patterns.arm_isolation import Pattern
 model = sys.argv[sys.argv.index("--") + 1]
 assert model in ("male", "female")
 male = model == "male"
-out = APP / "assets/ui/models"
+out = Path(sys.argv[sys.argv.index("--") + 2]).resolve()
+out.mkdir(parents=True, exist_ok=True)
 scene = new_scene()
 body, rig = make_human(gender=float(male))
 body.data.materials.clear()

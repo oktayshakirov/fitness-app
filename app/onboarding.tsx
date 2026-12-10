@@ -94,7 +94,7 @@ export default function Onboarding() {
           </View>
           <View style={{ gap: 14 }}>
             <Text accessibilityRole="header" style={[s.large, { fontSize: 36, lineHeight: 42 }]}>See the lift from every side.</Text>
-            <LiftPreview exercise={welcomeLift} model={model} live />
+            <LiftPreview exercise={welcomeLift} model={model} />
           </View>
           <View style={{ gap: 16, paddingBottom: 8 }}>
             <Dots step={step} />

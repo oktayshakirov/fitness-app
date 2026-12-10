@@ -18,10 +18,9 @@ import {
 import Animated, { FadeIn, FadeOut, useAnimatedStyle, withTiming } from "react-native-reanimated";
 import { BodyFigure } from "../../src/components/BodyFigure";
 import { PressableScale, motion } from "../../src/components/motion";
-import { LiftPreview } from "../../src/components/LiftPreview";
 import { Avatar } from "../../src/components/Avatar";
-import { bodyFor, content, coverFor, exercises, label, mediaBackground, mediaFor, viewOrder } from "../../src/content";
-import { muscleIds, type CameraView, type Muscle } from "../../src/content/types";
+import { bodyFor, content, coverFor, exercises, label, mediaBackground } from "../../src/content";
+import { muscleIds, type Muscle } from "../../src/content/types";
 import { MuscleIcon } from "../../src/components/MuscleIcon";
 import { maybeShowPaywall, showPaywall, useIsPro } from "../../src/pro/pro";
 import { canAddRoutine, routineLimits } from "../../src/storage/routines";
@@ -64,7 +63,6 @@ function WeekStrip({ days, today }: { days: { key: string; active: boolean }[]; 
 export default function Home() {
   useScheme();
   const { model, recoverySpeed, weeklyGoal, favorites } = useSettings();
-  const [studyAngle, setStudyAngle] = useState<CameraView>("threeq");
   const routines = useRoutines();
   const isPro = useIsPro();
   const entries = useEntries();
@@ -124,14 +122,6 @@ export default function Home() {
     () => suggestExercises(exercises, status, entries, favorites),
     [status, entries, favorites],
   );
-  const ready = exercises.filter(e => e.primary.every(m => status[m].state === "ready"));
-  const routineIds = new Set(routines.flatMap(r => r.exercises));
-  const candidates = [ready.filter(e => routineIds.has(e.id)), ready.filter(e => favorites.includes(e.id)), ready, exercises]
-    .find(pool => pool.length)!;
-  const dayNumber = Math.floor(Date.parse(today + "T00:00:00Z") / 86_400_000);
-  const lift = candidates[dayNumber % candidates.length]!;
-  const views = mediaFor(lift, model).views;
-  const selectedAngle = views[studyAngle] ? studyAngle : viewOrder.find(v => views[v])!;
   const body = bodyFor(model);
   const figure = body?.[side];
   const tints = Object.fromEntries(
@@ -302,26 +292,6 @@ export default function Home() {
               footer={<WeekStrip days={week} today={today} />}
             />
           </View>
-          {lift && (
-            <View style={{ gap: 10 }}>
-              <SectionTitle title="Today's lift" />
-              <LiftPreview exercise={lift} model={model} angle={selectedAngle} onAngle={setStudyAngle} />
-              <PressableScale
-                accessibilityRole="button"
-                accessibilityLabel={`Study ${lift.name}`}
-                onPress={() => router.push({ pathname: "/exercise/[id]", params: { id: lift.id, view: selectedAngle } })}
-                style={[s.row, { gap: 12, minHeight: 52 }]}
-              >
-                <View style={{ flex: 1 }}>
-                  <Text style={s.title}>{lift.name}</Text>
-                  <Text style={s.footnote}>Exercise guide</Text>
-                </View>
-                <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: colors.accent }}>
-                  <Icon name="arrow-forward" size={20} color={colors.onAccent} />
-                </View>
-              </PressableScale>
-            </View>
-          )}
           <SectionTitle
             title="Routines"
             action={routines.length ? "New" : undefined}

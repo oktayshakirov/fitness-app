@@ -4,6 +4,7 @@ import { Tabs } from "expo-router/js-tabs";
 import { Platform, StyleSheet, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BlurView } from "expo-blur";
+import { AccentGlass } from "../../src/components/AccentGlass";
 import { Icon } from "../../src/components/Icon";
 import { SymbolView } from "expo-symbols";
 import Animated, { useAnimatedStyle, useReducedMotion, withSpring } from "react-native-reanimated";
@@ -18,7 +19,7 @@ const tabs = [
 /**
  * The tab bar renders a focused and an unfocused copy of every icon and swaps
  * them instantly, so `focused` never changes for one copy. `active` is the real
- * selection: when it turns on, the focused copy's cobalt pill springs from 60 %.
+ * selection: when it turns on, the focused copy's turquoise pill springs from 60 %.
  * Opacity stays 1 so the active glyph is never left on the dark bar.
  */
 function TabIcon({ tab, focused, active }: { tab: (typeof tabs)[number]; focused: boolean; active: boolean }) {
@@ -30,7 +31,7 @@ function TabIcon({ tab, focused, active }: { tab: (typeof tabs)[number]; focused
         <Animated.View
           pointerEvents="none"
           style={[StyleSheet.absoluteFill, { borderRadius: 16, backgroundColor: colors.accent }, pill]}
-        />
+        ><AccentGlass /></Animated.View>
       )}
       {Platform.OS === "ios" ? (
         <SymbolView
@@ -90,9 +91,9 @@ export default function TabsLayout() {
               style={[
                 StyleSheet.absoluteFill,
                 {
-                  backgroundColor: scheme === "dark" ? "rgba(32,34,40,0.8)" : "rgba(255,255,255,0.72)",
-                  borderWidth: scheme === "dark" ? 0 : 1,
-                  borderColor: colors.separator,
+                  backgroundColor: scheme === "dark" ? "rgba(22,42,45,0.48)" : "rgba(255,255,255,0.72)",
+                  borderWidth: 1,
+                  borderColor: scheme === "dark" ? "rgba(160,245,239,0.24)" : "rgba(0,109,105,0.18)",
                   borderRadius: 35,
                 },
               ]}

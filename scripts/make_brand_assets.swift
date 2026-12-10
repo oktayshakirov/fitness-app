@@ -208,9 +208,9 @@ func studioHighlights(_ image: CGImage) -> CGImage {
   for i in stride(from: 0, to: image.width * image.height * 4, by: 4) {
     let r = Double(bytes[i]), g = Double(bytes[i + 1]), b = Double(bytes[i + 2])
     if g >= r * 0.96, g > b * 1.25, r > b * 1.15 {
-      bytes[i] = UInt8(b)
-      bytes[i + 1] = UInt8(b + (g - b) * 0.30)
-      bytes[i + 2] = UInt8(g)
+      bytes[i] = UInt8(b + (g - b) * 0.38)
+      bytes[i + 1] = UInt8(g)
+      bytes[i + 2] = UInt8(b + (g - b) * 0.95)
     }
   }
   return c.makeImage()!
@@ -254,6 +254,3 @@ try FileManager.default.createDirectory(atPath: output, withIntermediateDirector
 for muscle in muscles {
   write(fitted(studioHighlights(load("assets/ui/muscle-groups/\(muscle).png")), size: 256, padding: 0.03), "\(output)/\(muscle).png")
 }
-
-// Model pictures: 2:3 full body with the figure filling the height, so male and female line up,
-// and the head-and-shoulders portraits, whose own framing is made for a circular crop.

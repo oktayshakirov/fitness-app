@@ -9,6 +9,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { Icon } from "./Icon";
+import { AccentGlass } from "./AccentGlass";
 import { Image } from "expo-image";
 import * as Haptics from "expo-haptics";
 import Animated, {
@@ -261,6 +262,7 @@ export function Button({
         },
       ]}
     >
+      {!secondary && !destructive && <AccentGlass />}
       {icon && <Icon name={icon} size={20} color={color} />}
       <Text style={[s.buttonText, { color }]}>{title}</Text>
       {arrow && (
@@ -436,7 +438,7 @@ export function Segmented<T extends string>({
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
       style={s.segmented}
     >
-      {segment > 0 && <Animated.View pointerEvents="none" style={[s.pill, { width: segment }, pill]} />}
+      {segment > 0 && <Animated.View pointerEvents="none" style={[s.pill, { width: segment }, pill]}><AccentGlass /></Animated.View>}
       {options.map((option, i) => {
         const selected = option.value === value;
         return (

@@ -1,7 +1,7 @@
 # Design — studio palette
 
 Dark is the default. Graphite surfaces and warm white text frame the camera picker and the rendered athlete.
-Turquoise marks actions, selected controls and the active floating tab. Dark mode uses a bright mint fill with deep ink. Light mode uses a deep teal fill with white text. In dark mode the screen is graphite and standalone links use a lighter blue.
+Turquoise marks actions, selected controls and the active floating tab. Dark mode uses a bright mint fill with deep ink. Primary buttons, selected tabs and segmented controls use a beveled turquoise gradient. Light mode uses a deep teal fill with white text. In dark mode the screen is graphite and standalone links use a lighter blue.
 Recovery uses red, orange, ochre or yellow, and green for ready.
 
 Onboarding and Profile offer Light, Dark and Automatic. Automatic follows the device. Existing saved
@@ -41,13 +41,13 @@ on the exercise screen, using the same red and orange as the video highlights.
 
 ## Model pictures
 
-The model picker and avatars use the same rendered athletes as the exercise library. The welcome screen plays the actual bundled squat loop. Render the onboarding portraits with `scripts/render_model_portraits.py`. The portraits use the existing athlete rigs with natural skin and training clothes.
+The model picker and profile portraits are generated from references of the existing exercise athletes and original banner. The images use charcoal training wear with turquoise piping. The welcome screen plays the bundled squat loop.
 
 ## Screens
 
 **Onboarding.** The welcome screen lets people change the camera on a playing squat before tapping Get started. The remaining steps cover model, weight units, appearance and a summary of the selections.
 
-**Home.** Today's lift shows the selected model and rotates by the local calendar day. Ready exercises from routines take priority, followed by ready favourites and other ready exercises. Tapping the exercise guide opens the lesson at the selected angle. The body map comes first, followed by the two activity stats and Today’s lift. Two stat tiles: day streak (with the best streak below) and "This
+**Home.** The body map comes first, followed by training stats and routines. Two stat tiles: day streak (with the best streak below) and "This
 week": training days against the weekly goal ("2 of 3 days", a trophy once met) with a Mon–Sun
 bar strip. "Routines": a row per routine (exercises, done today) opening its screen, or a
 "Build a routine" card. "Ready to train": up to three exercises whose primary muscles are fully
