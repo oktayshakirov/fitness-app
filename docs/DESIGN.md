@@ -49,9 +49,10 @@ The model picker and profile portraits are generated from references of the exis
 
 **Home.** The body map comes first, followed by day streak, weekly progress and routines.
 The map uses softly lit figures with natural skin tones, charcoal athletic wear and turquoise seams.
-Tapping a muscle highlights it and reveals a link to its exercises. A fatigued muscle keeps its
-recovery color. A ready muscle uses turquoise. Tapping the selection again or tapping outside
-the figure clears it, as does switching between Front and Back.
+Tapping a muscle traces its selection with a thin outline and translucent fill. The outline follows
+the touch region across exposed skin and clothing. A fatigued muscle keeps its recovery color.
+A ready muscle uses turquoise. The selection reveals a link to the matching exercises.
+Tapping it again or tapping outside the figure clears it, as does switching between Front and Back.
 The Ready to train section suggests up to three exercises for fully recovered muscles.
 The muscle list shows recovery state and exercise counts, with resting muscles first.
 

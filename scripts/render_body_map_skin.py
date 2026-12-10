@@ -37,7 +37,7 @@ body, rig = make_human(gender=float(model == "male"))
 body["fitness_body"] = True
 scene["fitness_model"] = model
 body.data.materials.clear()
-tone = (.57, .327, .22) if model == "male" else (.62, .377, .273)
+tone = (.76, .52, .39) if model == "male" else (.83, .58, .45)
 skin = muscle_material(base=tone)
 shader = skin.node_tree.nodes["Principled BSDF"]
 shader.inputs["Roughness"].default_value = .54
@@ -57,10 +57,10 @@ studio(scene, floor=False, transparent=True)
 scene.eevee.taa_render_samples = 64
 key = scene.objects["key"]
 key.data.angle = math.radians(26)
-key.data.energy = 1.35
+key.data.energy = 1.55
 fill = scene.objects["fill"]
 fill.data.angle = math.radians(32)
-fill.data.energy = .75
+fill.data.energy = 1.1
 
 render = scene.render
 render.resolution_x = metadata["width"]
@@ -76,6 +76,6 @@ for side, view in metadata["views"].items():
     scene.camera = camera(scene, side, framing["target"], yaw, ortho=framing["ortho_scale"])
     # Both sides get the same soft key and camera-side fill.
     key.rotation_euler = (math.radians(40), 0, math.radians(yaw - 32))
-    fill.rotation_euler = (math.radians(50), 0, math.radians(yaw + 42))
+    fill.rotation_euler = (math.radians(24), 0, math.radians(yaw + 28))
     render.filepath = str(output / f"{model}-{side}.webp")
     bpy.ops.render.render(write_still=True)

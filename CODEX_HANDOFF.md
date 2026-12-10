@@ -2,7 +2,7 @@
 
 ## Body map materials
 
-Home and the exercise guide use four new front and back body-map renders. Natural skin, softer studio lighting and turquoise details bring the figures closer to the banner athletes. The versions are keyed to the approved base and hit-map hashes. Other content releases fall back to their own base images if either hash differs. Selecting a ready muscle uses turquoise, and selecting a fatigued muscle strengthens its existing recovery color.
+Home and the exercise guide use four new front and back body-map renders. Lighter skin tones, soft studio lighting and turquoise details bring the figures closer to the banner athletes. The versions are keyed to the approved base and hit-map hashes. Other content releases fall back to their own base images if either hash differs. Selection uses a thin contour and translucent fill drawn from the actual tap regions so clothing remains visible. Ready muscles use turquoise and fatigued muscles retain their recovery color. iPhone 17e verification covered abs and glutes selection, switching views, and tapping outside to clear.
 
 ## Banner and icon refresh
 
