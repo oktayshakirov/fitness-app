@@ -1,5 +1,5 @@
 // Builds every shipped brand and muscle image from the source artwork:
-//   assets/brand/studio/  -> app icon, Android adaptive layers, splash, favicon, logo
+//   assets/brand/chest-identity/ and banner-athletes.png -> app icon, Android adaptive layers, splash, favicon, logo
 //   assets/ui/muscle-groups/      -> assets/ui/muscles/<muscle>.png, trimmed and small for the UI
 // Run from the repo root: swift scripts/make_brand_assets.swift
 import CoreGraphics
@@ -79,19 +79,28 @@ func fitted(_ img: CGImage, size: Int, padding: CGFloat) -> CGImage {
 let brand = "assets/brand"
 let turquoise = CGColor(srgbRed: 0/255, green: 109/255, blue: 105/255, alpha: 1)
 let paleMint = CGColor(srgbRed: 144/255, green: 240/255, blue: 231/255, alpha: 1)
-// Three-quarter barbell back squat, 1.15 s into the pipeline's male loop.
-let squat = load("\(brand)/studio/barbell-squat.png")
-let art = canvas(1024, 1024)
-art.setStrokeColor(paleMint)
-art.setLineWidth(14)
-art.saveGState()
-art.translateBy(x: 512, y: 512)
-art.rotate(by: .pi / 9)
-art.strokeEllipse(in: CGRect(x: -440, y: -305, width: 880, height: 610))
-art.restoreGState()
-let bounds = artBounds(squat)
-centred(squat, box: bounds, scale: 810 / max(bounds.width, bounds.height), in: art, size: 1024)
-let mark = art.makeImage()!
+// Keep the original drawn chest outline and change only the lime highlights.
+func turquoiseHighlights(_ image: CGImage) -> CGImage {
+  let context = canvas(image.width, image.height)
+  context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+  let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+  for offset in stride(from: 0, to: image.width * image.height * 4, by: 4) {
+    let (r, g, b) = (Double(bytes[offset]), Double(bytes[offset + 1]), Double(bytes[offset + 2]))
+    if g > 16, r > g * 0.53, r < g * 1.08, b < g * 0.56 {
+      bytes[offset] = UInt8(g * 107 / 229)
+      bytes[offset + 1] = UInt8(g)
+      bytes[offset + 2] = UInt8(g * 219 / 229)
+    }
+  }
+  return context.makeImage()!
+}
+let identity = "\(brand)/chest-identity"
+let mark = fitted(turquoiseHighlights(load("\(identity)/logo-mark.png")), size: 1024, padding: 0.12)
+for name in ["logo-mark", "logo-gradient", "logo-wordmark"] {
+  let path = "\(identity)/\(name).png"
+  write(turquoiseHighlights(load(path)), path)
+}
+let graphite = CGColor(srgbRed: 22/255, green: 24/255, blue: 29/255, alpha: 1)
 func icon(background: CGColor) -> CGImage {
   let c = canvas(1024, 1024, opaque: true)
   let rect = CGRect(x: 0, y: 0, width: 1024, height: 1024)
@@ -100,8 +109,8 @@ func icon(background: CGColor) -> CGImage {
   c.draw(mark, in: rect)
   return c.makeImage()!
 }
-let appIcon = icon(background: turquoise)
-let watchIcon = icon(background: CGColor(srgbRed: 107/255, green: 229/255, blue: 219/255, alpha: 1))
+let appIcon = icon(background: graphite)
+let watchIcon = icon(background: CGColor(srgbRed: 61/255, green: 92/255, blue: 94/255, alpha: 1))
 write(watchIcon, "\(brand)/watch-icon.png")
 write(watchIcon, "targets/watch/Assets.xcassets/AppIcon.appiconset/App-Icon-1024x1024@1x.png")
 let widgetIcons = "targets/widget/Assets.xcassets/AppIcon.appiconset"
@@ -134,6 +143,47 @@ func splashImage(nameColor: CGColor) -> CGImage {
   return c.makeImage()!
 }
 
+/// The banner pairs the approved athlete identities in the original angled composition.
+func makeBanner() -> CGImage {
+  let c = canvas(1774, 887, opaque: true)
+  let background = CGGradient(
+    colorsSpace: sRGB,
+    colors: [
+      CGColor(srgbRed: 11/255, green: 13/255, blue: 17/255, alpha: 1),
+      CGColor(srgbRed: 26/255, green: 42/255, blue: 45/255, alpha: 1),
+    ] as CFArray, locations: [0, 1])!
+  c.drawLinearGradient(background, start: CGPoint(x: 180, y: 0),
+                       end: CGPoint(x: 1530, y: 800),
+                       options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+  c.setFillColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 0.024))
+  c.move(to: CGPoint(x: 722, y: 0))
+  c.addLine(to: CGPoint(x: 1110, y: 887))
+  c.addLine(to: CGPoint(x: 1580, y: 887))
+  c.addLine(to: CGPoint(x: 1170, y: 0))
+  c.closePath()
+  c.fillPath()
+
+  c.draw(load("\(brand)/banner-athletes.png"), in: CGRect(x: 793, y: -35, width: 895, height: 895))
+  let area = artBounds(mark)
+  let height: CGFloat = 294
+  let width = area.width * height / area.height
+  let centre: CGFloat = 442
+  c.draw(mark.cropping(to: area)!, in: CGRect(x: centre - width / 2, y: 448, width: width, height: height))
+
+  let attributes: [CFString: Any] = [
+    kCTFontAttributeName: CTFontCreateWithName("Poppins-Bold" as CFString, 102, nil),
+    kCTForegroundColorAttributeName: CGColor(gray: 1, alpha: 1),
+  ]
+  let title = CFAttributedStringCreate(nil, "Muscle Pal" as CFString, attributes as CFDictionary)!
+  let line = CTLineCreateWithAttributedString(title)
+  let textWidth = CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil))
+  c.textPosition = CGPoint(x: centre - textWidth / 2, y: 323)
+  CTLineDraw(line, c)
+  c.setFillColor(CGColor(srgbRed: 107/255, green: 229/255, blue: 219/255, alpha: 1))
+  c.fill(CGRect(x: centre - 175, y: 265, width: 350, height: 6))
+  return c.makeImage()!
+}
+
 /// Android 12+ shows the splash icon through a circle two thirds of its size: shrink the whole
 /// logo-and-name block until its farthest pixel sits inside that circle.
 func fitInCircle(_ img: CGImage) -> CGImage {
@@ -156,6 +206,7 @@ write(resized(appIcon, to: 1024), "\(brand)/icon.png")
 write(resized(appIcon, to: 196), "\(brand)/favicon.png")
 let darkSplash = splashImage(nameColor: paleMint)
 let lightSplash = splashImage(nameColor: turquoise)
+write(makeBanner(), "\(brand)/banner.png")
 write(darkSplash, "\(brand)/splash.png")
 write(lightSplash, "\(brand)/splash-light.png")
 write(fitInCircle(darkSplash), "\(brand)/splash-android.png")
@@ -182,7 +233,7 @@ write(foregroundImage, "\(brand)/adaptive-foreground.png")
 
 // Legacy and round Android icons (older launchers): flat background, no glow ring at the edge.
 let flat = canvas(adaptiveSize, adaptiveSize, opaque: true)
-flat.setFillColor(turquoise)
+flat.setFillColor(graphite)
 flat.fill(CGRect(x: 0, y: 0, width: adaptiveSize, height: adaptiveSize))
 centred(mark, box: box, scale: CGFloat(adaptiveSize) * 0.36 / reach, in: flat, size: adaptiveSize)
 write(flat.makeImage()!, "\(brand)/icon-android.png")

@@ -29,7 +29,7 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/brand/adaptive-foreground.png",
         "monochromeImage": "./assets/brand/adaptive-monochrome.png",
-        "backgroundColor": "#006D69"
+        "backgroundColor": "#16181D"
       },
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",

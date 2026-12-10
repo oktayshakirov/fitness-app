@@ -36,8 +36,8 @@ EAS project, account, hosting, ad service or purchase service has been created.
 ## Icon, splash and release prep (M8)
 
 `assets/brand/` holds the app icon, Android adaptive and themed-icon layers, the splash mark, the
-in-app logo and the web favicon. `swift scripts/make_brand_assets.swift` builds them from the three-quarter squat frame
-in `assets/brand/studio`, and builds the small muscle icons in `assets/ui/muscles`
+in-app logo and the web favicon. `swift scripts/make_brand_assets.swift` builds them from the turquoise chest mark
+in `assets/brand/chest-identity`, and builds the small muscle icons in `assets/ui/muscles`
 (used through `src/components/MuscleIcon.tsx`) from the artwork in `assets/ui/muscle-groups`.
 Native projects pick up icon changes on the next prebuild. Store copy, privacy answers,
 screenshot plan and the release checklist are in [docs/STORE.md](docs/STORE.md); the public

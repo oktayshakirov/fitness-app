@@ -1,5 +1,9 @@
 # Muscle Pal review handoff
 
+## Banner and icon refresh
+
+The banner uses an angled portrait of the approved athletes, with the male athlete behind the female athlete as in the original composition. The original chest emblem returns in turquoise across the app, launcher, splash, favicon, notifications and companion icon sources.
+
 ## Glass and portrait revisions
 
 The onboarding and Profile portraits use generated adaptations of the two Blender athletes. The supplied banner provided the charcoal outfits, with mint turquoise replacing its lime details. The exercise library continues to use the original Blender loops.

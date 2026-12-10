@@ -5,7 +5,7 @@ Turquoise marks actions, selected controls and the active floating tab. Dark mod
 Recovery uses red, orange, ochre or yellow, and green for ready.
 
 Onboarding and Profile offer Light, Dark and Automatic. Automatic follows the device. Existing saved
-choices persist. The app icon shows the three-quarter barbell back squat inside an orbit ring.
+choices persist. The app icon uses the original chest emblem with mint turquoise highlights.
 The Watch variant uses a lighter blue field for the circular mask.
 
 How it works: `colors` is one object whose values switch with the scheme; every screen calls
@@ -174,4 +174,4 @@ cross-fade and the toast countdown are off then too.
 - From fitness-automation (our renders): exercise videos/posters (dark bg), body views and
   muscle masks per model, onboarding hero renders, equipment icons.
 - Icons: SF Symbols on iOS via `expo-symbols`, matching Material/lucide on Android.
-- The phone and Watch icons use the three-quarter squat render from the same pipeline.
+- The phone, Watch and widget icons use the same turquoise chest emblem.
