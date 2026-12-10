@@ -6,8 +6,8 @@ import WidgetKit
 private let appGroup = "group.com.shadev.musclepal"
 private let cobalt = Color(UIColor { traits in
   traits.userInterfaceStyle == .dark
-    ? UIColor(red: 170/255, green: 184/255, blue: 1, alpha: 1)
-    : UIColor(red: 39/255, green: 71/255, blue: 245/255, alpha: 1)
+    ? UIColor(red: 144/255, green: 240/255, blue: 231/255, alpha: 1)
+    : UIColor(red: 0/255, green: 109/255, blue: 105/255, alpha: 1)
 })
 private let background = Color(UIColor { traits in
   traits.userInterfaceStyle == .dark

@@ -4,7 +4,7 @@ module.exports = {
   icon: "../../assets/brand/icon.png",
   deploymentTarget: "16.4",
   colors: {
-    $accent: "#2747F5",
+    $accent: "#006D69",
     $widgetBackground: "#16181D",
   },
   entitlements: {

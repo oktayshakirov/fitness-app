@@ -19,8 +19,14 @@ name: First launch and Form Studio camera handoff
       - takeScreenshot: appearance
       - tapOn: Continue
       - tapOn: Start training
-- assertVisible: Today's lift
+- assertVisible: Body map
 - takeScreenshot: home
+- scrollUntilVisible:
+    element: "Today's lift"
+    direction: DOWN
+- scrollUntilVisible:
+    element: Side
+    direction: DOWN
 - tapOn: Side
 - assertVisible:
     text: Side
@@ -29,16 +35,9 @@ name: First launch and Form Studio camera handoff
 - assertVisible:
     text: Side
     selected: true
-- scrollUntilVisible:
-    element: Compare angles
-    direction: DOWN
 - tapOn: Compare angles
-- assertVisible:
-    text: Compare angles
-    checked: true
-- scrollUntilVisible:
-    element: Slow motion
-    direction: UP
+- assertVisible: Show single angle
+- assertNotVisible: Camera angle
 - tapOn: Slow motion
 - takeScreenshot: lesson
 - tapOn: Pause video
@@ -54,9 +53,9 @@ name: First launch and Form Studio camera handoff
     centerElement: true
 - tapOn: Light
 - tapOn: "Home.*"
-- assertVisible: Today's lift
+- assertVisible: Body map
 - takeScreenshot: light-home
 - stopApp
 - launchApp
-- assertVisible: Today's lift
+- assertVisible: Body map
 - takeScreenshot: restored-light

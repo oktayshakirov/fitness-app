@@ -1,6 +1,6 @@
 import type { Model } from "../content/types";
 
-/** Generated from the bundled Blender hero renders by scripts/make_brand_assets.swift. */
+/** Portraits rendered from the exercise rigs by scripts/render_model_portraits.py. */
 export const modelImages: Record<Model, { body: number; profile: number }> = {
   male: {
     body: require("../../assets/ui/models/male-body.png"),

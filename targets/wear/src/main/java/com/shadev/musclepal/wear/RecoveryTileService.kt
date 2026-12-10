@@ -13,7 +13,7 @@ import com.google.common.util.concurrent.ListenableFuture
 
 class RecoveryTileService : TileService() {
     private fun line(value: String, size: Float = 14f, accented: Boolean = false) = Text.Builder().setText(value)
-        .setFontStyle(FontStyle.Builder().setSize(sp(size)).setColor(argb(if (accented) 0xFFAAB8FF.toInt() else 0xFFFFFFFF.toInt())).build())
+        .setFontStyle(FontStyle.Builder().setSize(sp(size)).setColor(argb(if (accented) 0xFF90F0E7.toInt() else 0xFFFFFFFF.toInt())).build())
         .setMaxLines(2).setMultilineAlignment(TEXT_ALIGN_CENTER).build()
 
     private fun layout(data: WidgetData?, now: Long, screen: Int): Layout {
@@ -33,7 +33,7 @@ class RecoveryTileService : TileService() {
                 .setOnClick(LaunchAction.Builder().setAndroidActivity(AndroidActivity.Builder()
                     .setPackageName(packageName).setClassName(MainActivity::class.java.name).build()).build()).build()).build())
         if (view != null) box.addContent(Arc.Builder()
-            .addContent(ArcLine.Builder().setLength(degrees(360f * view.percent / 100f)).setThickness(dp(4f)).setColor(argb(0xFFAAB8FF.toInt())).build()).build())
+            .addContent(ArcLine.Builder().setLength(degrees(360f * view.percent / 100f)).setThickness(dp(4f)).setColor(argb(0xFF90F0E7.toInt())).build()).build())
         box.addContent(content.build())
         return Layout.Builder().setRoot(box.build()).build()
     }

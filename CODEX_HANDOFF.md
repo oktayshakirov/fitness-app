@@ -1,5 +1,11 @@
 # Muscle Pal review handoff
 
+## UI revisions before Phase 4
+
+The accent is turquoise, with dark ink on the bright dark-mode fill and white on the deep teal light-mode fill. Home starts with the body map and training stats. The welcome player shows the exercise name in its toolbar. The model picker uses new sportswear portraits rendered from the exercise rigs.
+
+Exercise detail uses icon controls for comparison, half speed and playback. Compare shows all available synchronized cameras and hides the single-camera picker. The exercise guide retains written cues. The header arrows navigate between exercises. The UI was checked on iPhone 17e using a refreshed JavaScript bundle. Native icon and companion artwork need a fresh native build to preview.
+
 ## Phase 3 — Bundled and verified
 
 Muscle Pal bundles content release `v0.4.0` with 45 exercises and 90 approved model deliveries. The final male split squat uses the standard torso with relaxed arms. The pipeline audit verified 250 camera loops and matching posters. The approval records are committed in fitness-automation at `b6d2d2a`. The app import verified the release and media hashes.

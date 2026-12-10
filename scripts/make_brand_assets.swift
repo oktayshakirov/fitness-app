@@ -77,12 +77,12 @@ func fitted(_ img: CGImage, size: Int, padding: CGFloat) -> CGImage {
 }
 
 let brand = "assets/brand"
-let cobalt = CGColor(srgbRed: 39/255, green: 71/255, blue: 245/255, alpha: 1)
-let paleBlue = CGColor(srgbRed: 190/255, green: 203/255, blue: 1, alpha: 1)
+let turquoise = CGColor(srgbRed: 0/255, green: 109/255, blue: 105/255, alpha: 1)
+let paleMint = CGColor(srgbRed: 144/255, green: 240/255, blue: 231/255, alpha: 1)
 // Three-quarter barbell back squat, 1.15 s into the pipeline's male loop.
 let squat = load("\(brand)/studio/barbell-squat.png")
 let art = canvas(1024, 1024)
-art.setStrokeColor(paleBlue)
+art.setStrokeColor(paleMint)
 art.setLineWidth(14)
 art.saveGState()
 art.translateBy(x: 512, y: 512)
@@ -100,8 +100,8 @@ func icon(background: CGColor) -> CGImage {
   c.draw(mark, in: rect)
   return c.makeImage()!
 }
-let appIcon = icon(background: cobalt)
-let watchIcon = icon(background: CGColor(srgbRed: 103/255, green: 132/255, blue: 1, alpha: 1))
+let appIcon = icon(background: turquoise)
+let watchIcon = icon(background: CGColor(srgbRed: 107/255, green: 229/255, blue: 219/255, alpha: 1))
 write(watchIcon, "\(brand)/watch-icon.png")
 write(watchIcon, "targets/watch/Assets.xcassets/AppIcon.appiconset/App-Icon-1024x1024@1x.png")
 let widgetIcons = "targets/widget/Assets.xcassets/AppIcon.appiconset"
@@ -154,8 +154,8 @@ func fitInCircle(_ img: CGImage) -> CGImage {
 
 write(resized(appIcon, to: 1024), "\(brand)/icon.png")
 write(resized(appIcon, to: 196), "\(brand)/favicon.png")
-let darkSplash = splashImage(nameColor: paleBlue)
-let lightSplash = splashImage(nameColor: cobalt)
+let darkSplash = splashImage(nameColor: paleMint)
+let lightSplash = splashImage(nameColor: turquoise)
 write(darkSplash, "\(brand)/splash.png")
 write(lightSplash, "\(brand)/splash-light.png")
 write(fitInCircle(darkSplash), "\(brand)/splash-android.png")
@@ -182,7 +182,7 @@ write(foregroundImage, "\(brand)/adaptive-foreground.png")
 
 // Legacy and round Android icons (older launchers): flat background, no glow ring at the edge.
 let flat = canvas(adaptiveSize, adaptiveSize, opaque: true)
-flat.setFillColor(cobalt)
+flat.setFillColor(turquoise)
 flat.fill(CGRect(x: 0, y: 0, width: adaptiveSize, height: adaptiveSize))
 centred(mark, box: box, scale: CGFloat(adaptiveSize) * 0.36 / reach, in: flat, size: adaptiveSize)
 write(flat.makeImage()!, "\(brand)/icon-android.png")
@@ -257,21 +257,3 @@ for muscle in muscles {
 
 // Model pictures: 2:3 full body with the figure filling the height, so male and female line up,
 // and the head-and-shoulders portraits, whose own framing is made for a circular crop.
-let models = "assets/ui/models"
-try FileManager.default.createDirectory(atPath: models, withIntermediateDirectories: true)
-for model in ["male", "female"] {
-  let body = load("assets/content/heroes/\(model)/hero.webp")
-  let (w, h) = (600, 900)
-  let area = artBounds(body)
-  let scale = CGFloat(h) * 0.96 / area.height
-  let c = canvas(w, h)
-  c.draw(
-    body.cropping(to: area)!,
-    in: CGRect(
-      x: (CGFloat(w) - area.width * scale) / 2, y: CGFloat(h) * 0.02,
-      width: area.width * scale, height: area.height * scale))
-  write(c.makeImage()!, "\(models)/\(model)-body.png")
-  let faceSize = area.height * 0.29
-  let portrait = CGRect(x: area.midX - faceSize / 2, y: area.minY, width: faceSize, height: faceSize).integral
-  write(resized(body.cropping(to: portrait)!, to: 256, opaque: false), "\(models)/\(model)-profile.png")
-}

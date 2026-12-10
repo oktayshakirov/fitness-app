@@ -95,8 +95,6 @@ export default function Onboarding() {
           <View style={{ gap: 14 }}>
             <Text accessibilityRole="header" style={[s.large, { fontSize: 36, lineHeight: 42 }]}>See the lift from every side.</Text>
             <LiftPreview exercise={welcomeLift} model={model} live />
-            <Text style={s.headline}>{welcomeLift.name}</Text>
-            <Text style={s.subhead}>Tap to turn the camera.</Text>
           </View>
           <View style={{ gap: 16, paddingBottom: 8 }}>
             <Dots step={step} />

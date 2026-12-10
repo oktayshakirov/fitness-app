@@ -3,7 +3,7 @@
 Offline-first Expo / TypeScript app for iOS and Android. Product scope: [MVP](docs/MVP.md),
 visual system: [Design](docs/DESIGN.md), progress: [Plan](docs/PLAN.md).
 
-Fresh installs open in Dark. Try a live camera on the welcome screen, then open Today's lift to compare synchronized angles, slow the rep to half speed, or follow timed form cues. These coaching tools work offline on the free plan.
+Fresh installs open in Dark. Try a live camera on the welcome screen, then open an exercise to compare every camera or slow the rep to half speed. These coaching tools work offline on the free plan.
 
 ## Local development
 

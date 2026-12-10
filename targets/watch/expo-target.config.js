@@ -6,7 +6,7 @@ module.exports = {
   icon: "../../assets/brand/watch-icon.png",
   deploymentTarget: "10.0",
   colors: {
-    $accent: "#AAB8FF",
+    $accent: "#90F0E7",
   },
   entitlements: {
     "com.apple.security.application-groups": ["group.com.shadev.musclepal"],

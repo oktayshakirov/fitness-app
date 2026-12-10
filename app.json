@@ -29,7 +29,7 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/brand/adaptive-foreground.png",
         "monochromeImage": "./assets/brand/adaptive-monochrome.png",
-        "backgroundColor": "#2747F5"
+        "backgroundColor": "#006D69"
       },
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
@@ -79,7 +79,7 @@
         "expo-notifications",
         {
           "icon": "./assets/brand/notification-icon.png",
-          "color": "#2747F5",
+          "color": "#006D69",
           "enableRemoteNotifications": false
         }
       ],

@@ -2,7 +2,7 @@ import { FlexWidget, TextWidget } from "react-native-android-widget";
 import type { WidgetView } from "./data";
 
 const BG = "#16181D";
-const ACCENT_INK = "#AAB8FF";
+const ACCENT_INK = "#90F0E7";
 const TEXT = "#FFFFFF";
 const MUTED = "#9B9BA3";
 

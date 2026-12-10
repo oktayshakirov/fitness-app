@@ -24,7 +24,7 @@ import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import kotlinx.coroutines.delay
 
-private val CobaltInk = Color(0xFFAAB8FF)
+private val TurquoiseInk = Color(0xFF90F0E7)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,7 +48,7 @@ class MainActivity : ComponentActivity() {
                 val summary = data?.takeIf { it.isPro }?.let { recovery(it, now) }
                 ScalingLazyColumn(modifier = Modifier.fillMaxSize().background(Color(0xFF16181D)), horizontalAlignment = Alignment.CenterHorizontally,
                     contentPadding = PaddingValues(horizontal = 24.dp, vertical = 32.dp)) {
-                    item { Text("Muscle Pal", fontSize = 16.sp, color = CobaltInk) }
+                    item { Text("Muscle Pal", fontSize = 16.sp, color = TurquoiseInk) }
                     if (summary == null) {
                         item { Text(if (data == null) "Open Muscle Pal on your phone to see your recovery here."
                             else "Muscle recovery on your watch is part of Muscle Pal Pro.", textAlign = TextAlign.Center, fontSize = 14.sp) }
@@ -58,16 +58,16 @@ class MainActivity : ComponentActivity() {
                                 Canvas(Modifier.fillMaxSize().padding(5.dp)) {
                                     val stroke = Stroke(7.dp.toPx(), cap = StrokeCap.Round)
                                     drawArc(Color.DarkGray, -90f, 360f, false, style = stroke)
-                                    drawArc(CobaltInk, -90f, 360f * summary.percent / 100f, false, style = stroke)
+                                    drawArc(TurquoiseInk, -90f, 360f * summary.percent / 100f, false, style = stroke)
                                 }
-                                Text("${summary.percent}%", fontSize = 26.sp, color = CobaltInk)
+                                Text("${summary.percent}%", fontSize = 26.sp, color = TurquoiseInk)
                             }
                         }
                         item { Text("recovered", fontSize = 14.sp) }
-                        if (summary.streak > 0) item { Text("${summary.streak}-day streak", color = CobaltInk, fontSize = 14.sp) }
+                        if (summary.streak > 0) item { Text("${summary.streak}-day streak", color = TurquoiseInk, fontSize = 14.sp) }
                         if (summary.resting.isEmpty()) item { Text("All muscles ready. A good day to train.", textAlign = TextAlign.Center, fontSize = 14.sp) }
                         else {
-                            item { Text("Resting", color = CobaltInk, fontSize = 14.sp) }
+                            item { Text("Resting", color = TurquoiseInk, fontSize = 14.sp) }
                             items(summary.resting.size) { index ->
                                 val muscle = summary.resting[index]
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {

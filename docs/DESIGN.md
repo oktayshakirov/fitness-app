@@ -1,8 +1,7 @@
 # Design — studio palette
 
 Dark is the default. Graphite surfaces and warm white text frame the camera picker and the rendered athlete.
-Cobalt marks actions, selected controls and the active floating tab. Every cobalt fill carries white
-text or a white glyph. In dark mode the screen is graphite and standalone links use a lighter blue.
+Turquoise marks actions, selected controls and the active floating tab. Dark mode uses a bright mint fill with deep ink. Light mode uses a deep teal fill with white text. In dark mode the screen is graphite and standalone links use a lighter blue.
 Recovery uses red, orange, ochre or yellow, and green for ready.
 
 Onboarding and Profile offer Light, Dark and Automatic. Automatic follows the device. Existing saved
@@ -21,8 +20,8 @@ captures, which would stop `colors` from switching.
 | Screen | `#F5F5F2` | `#16181D` |
 | Card | `#FFFFFF` | `#232426` |
 | Text | `#111318` | `#F5F1EA` |
-| Accent fill | `#2747F5` | `#2747F5` |
-| Accent text | `#2747F5` | `#AAB8FF` |
+| Accent fill | `#006D69` | `#6BE5DB` |
+| Accent text | `#006D69` | `#90F0E7` |
 | Ready | `#176442` | `#66D69D` |
 
 Dynamic Type up to XL without layout breakage; contrast AA; hit targets ≥ 44 pt.
@@ -30,25 +29,25 @@ Dynamic Type up to XL without layout breakage; contrast AA; hit targets ≥ 44 p
 ## Navigation
 
 Floating pill tab bar (blur on iOS, solid surface on Android), 4 tabs: **Home** · **Exercises**
-· **History** · **Profile**. The active tab is a cobalt pill behind the icon. Screens reserve
+· **History** · **Profile**. The active tab is a turquoise pill behind the icon. Screens reserve
 `tabBarSpace` at the bottom.
 Exercise detail and Log sheet are presented above tabs.
 
 ## Muscle icons
 
 One icon per muscle (`src/components/MuscleIcon.tsx`): charcoal body, grey outline, the muscle in
-cobalt. Selected chips give the illustration a white circular backing. A corner badge adds meaning: recovery state on Home, primary or secondary
+turquoise. Selected chips give the illustration a white circular backing. A corner badge adds meaning: recovery state on Home, primary or secondary
 on the exercise screen, using the same red and orange as the video highlights.
 
 ## Model pictures
 
-The model picker and avatars use the same rendered athletes as the exercise library. The welcome screen plays the actual bundled squat loop. Generate the six transparent stills with `scripts/make_squat_stills.py` and the studio backgrounds with `scripts/make_brand_assets.swift`.
+The model picker and avatars use the same rendered athletes as the exercise library. The welcome screen plays the actual bundled squat loop. Render the onboarding portraits with `scripts/render_model_portraits.py`. The portraits use the existing athlete rigs with natural skin and training clothes.
 
 ## Screens
 
 **Onboarding.** The welcome screen lets people change the camera on a playing squat before tapping Get started. The remaining steps cover model, weight units, appearance and a summary of the selections.
 
-**Home.** Today's lift shows the selected model and rotates by the local calendar day. Ready exercises from routines take priority, followed by ready favourites and other ready exercises. Tapping the exercise guide opens the lesson at the selected angle. Routines and activity stats precede Muscle readiness, which groups the recovery estimate and body map. Two stat tiles: day streak (with the best streak below) and "This
+**Home.** Today's lift shows the selected model and rotates by the local calendar day. Ready exercises from routines take priority, followed by ready favourites and other ready exercises. Tapping the exercise guide opens the lesson at the selected angle. The body map comes first, followed by the two activity stats and Today’s lift. Two stat tiles: day streak (with the best streak below) and "This
 week": training days against the weekly goal ("2 of 3 days", a trophy once met) with a Mon–Sun
 bar strip. "Routines": a row per routine (exercises, done today) opening its screen, or a
 "Build a routine" card. "Ready to train": up to three exercises whose primary muscles are fully
@@ -63,7 +62,7 @@ filtered library.
 for equipment (icons rendered from our equipment). 2-column grid; card = poster on
 `bg.video` (4:5), name (2 lines max), equipment in `text.2`, small "+" quick-log button in
 the corner (logs "done" with haptic + toast "Logged · Undo"); exercises already logged today
-show a small dark "✓ Today" badge on the poster. Starred exercises show a small cobalt star, and a "Favorites" chip (once anything is starred)
+show a small dark "✓ Today" badge on the poster. Starred exercises show a small turquoise star, and a "Favorites" chip (once anything is starred)
 filters to them. A "Clear" pill in the header resets favourites,
 equipment and search; the empty state offers "Clear filters" too. Grid never autoplays video.
 Search matches at word starts and understands everyday words (legs, arms, back, core, pecs,
@@ -71,31 +70,31 @@ quads, delts, db/bb/kb, rdl, ohp), plurals and missing spaces ("push ups"). Exer
 equipment count as Bodyweight, in the chip and on the card.
 Ad banner (free tier) docked at the bottom above the tab bar, never covering content.
 
-**Free form coaching.** Compare angles starts both cameras together and resynchronizes them at the loop boundary. The cameras stack on narrow screens. Half speed, pause and app focus apply to both. Cues follow the primary video clock, with fractions of a rep taken from each lift’s motion tempo. Captions occupy a dedicated band at the bottom of the player so the full athlete stays visible. Screen readers start with captions hidden and can enable them explicitly.
+**Free form coaching.** The player toolbar uses icons for comparison, half speed and playback. Compare angles displays every available camera in one grid and hides the single-angle picker. Three views sit in one row. Written cues remain in the exercise guide.
 
 **Exercise detail.** Video full width at the top (4:5, rounded 16), camera angle picker under
 it: one card per angle with that angle's own poster thumbnail and a plain name (Angled,
 Front, Side, Back, Rear angle, Above, Foot end; spoken hints say where the camera is). Narrow
 screens (< 350 pt) and large text stack the name under the thumbnail. The picked angle stays
 selected for the next exercise opened in the session. A "0.5×" slow-motion toggle sits beside
-play/pause on the video (cobalt when on; also kept for the session). Title, muscles worked as chips (red primary, orange
+play/pause on the video (turquoise when on; also kept for the session). Title, muscles worked as chips (red primary, orange
 secondary) + a mini body thumbnail with those muscles tinted. Sticky bottom bar: a round
-timer button (starts the rest timer; its icon is cobalt while resting) and the big accent
+timer button (starts the rest timer; its icon is turquoise while resting) and the big accent
 **Log** button. Guide (`src/components/ExerciseGuide.tsx`), always open, one card per
-part with a cobalt icon badge: How to (numbered steps), Cues (cobalt checks), Common mistakes (red crosses),
+part with a turquoise icon badge: How to (numbered steps), Cues (turquoise checks), Common mistakes (red crosses),
 Breathing. Common mistakes is a Pro perk: free users see a PRO badge, grey bars shaped like the hidden
 lines (the text is not rendered), and "Unlock with Pro". "Your sessions" stays collapsible. Last-done line ("Last: 3 × 10 · 40 kg · Tue"), and
 once there are two or more sessions with sets, a best-set line ("Best set: 8 reps · 60 kg").
 Close is an X (the header's chevrons are previous/next exercise); a star beside them saves
-the exercise to favourites (cobalt when on). The best-set line adds an Epley one-rep-max estimate
+the exercise to favourites (turquoise when on). The best-set line adds an Epley one-rep-max estimate
 for 1–12-rep sets. With two or more sessions with sets, a "Progress" card charts the last 12
 (heaviest set or volume; reps for bodyweight work): columns from zero, at most 24 pt wide with
-4 pt rounded tops, earlier sessions gray #6E6E73 (≥ 3:1 on the card), the latest cobalt, the
+4 pt rounded tops, earlier sessions gray #6E6E73 (≥ 3:1 on the card), the latest turquoise, the
 first/last dates under a hairline baseline; tap a column to read that session. Barbell
 exercises get a collapsible "Plate calculator": total stepper, bar choice (20/15 kg or 45/35 lb)
 and the plates per side, drawn to scale. With two or more logs, a
 collapsible "Your sessions (n)" section lists the last 10 with grouped set summaries.
-Swipe up/down for next/previous exercise; swipe right / X to close. No ads here.
+The header arrows open the next or previous exercise. Use the close button to return.
 
 **Log sheet.** Glass bottom sheet. A day stepper on top (Today by default; ‹ goes back a
 day, never into the future; editing an entry can move it to another day, keeping its time).
@@ -104,8 +103,8 @@ Primary button "Done" (one tap = logged). Expandable
 "Rest 1:30" (the chosen length), which turns into the live countdown in the sheet.
 Save → haptic, recovery updates, sheet closes, toast with Undo.
 
-**Routine.** Name, "n exercises · k done today", a cobalt progress bar, the exercises in order
-(poster, name, equipment; a cobalt check once logged today, else its number) and a sticky
+**Routine.** Name, "n exercises · k done today", a turquoise progress bar, the exercises in order
+(poster, name, equipment; a turquoise check once logged today, else its number) and a sticky
 "Start workout" / "Continue" / "All done · Start again" that opens the next undone exercise.
 On the exercise screen the header reads "Push day · 2 of 5" and previous/next follow the
 routine. Edit and delete (with Undo) in the header. **Routine editor:** name field, "In this
@@ -114,8 +113,8 @@ disabled until there is a name and an exercise; Close asks before discarding cha
 
 **Rest timer.** One timer for the whole app, derived from timestamps so it stays right after
 backgrounding. While it runs, a dark pill floats above the toast lane on every screen: timer
-icon, "1:23 rest", "+15 s", "Skip" and a cobalt line running down. Light haptic ticks at 3-2-1;
-at zero a success haptic and a cobalt "Rest over" pill (OK, or it hides after 5 s); VoiceOver
+icon, "1:23 rest", "+15 s", "Skip" and a turquoise line running down. Light haptic ticks at 3-2-1;
+at zero a success haptic and a turquoise "Rest over" pill (OK, or it hides after 5 s); VoiceOver
 and TalkBack hear "Rest over". No sound or notification while the app is closed (that needs a
 notifications module and a native build). Sheets cover root overlays, so the Log sheet shows
 the countdown inline.
@@ -154,9 +153,9 @@ cross-fade and the toast countdown are off then too.
 - Press feedback: buttons, chips, pills, stat tiles, model and angle cards and grid cards shrink
   slightly while held (`PressableScale` / `usePressScale`) and spring back; list rows keep a
   background highlight instead.
-- Segmented controls: the cobalt pill slides to the chosen segment; label colours follow it.
-- Tabs: 150 ms native cross-fade between tabs; the active icon's cobalt pill grows in.
-- Toast: slides up, fades down; a thin cobalt line counts down the 10 s Undo window.
+- Segmented controls: the turquoise pill slides to the chosen segment; label colours follow it.
+- Tabs: 150 ms native cross-fade between tabs; the active icon's turquoise pill grows in.
+- Toast: slides up, fades down; a thin turquoise line counts down the 10 s Undo window.
 - Home: the recovery bar eases to its value; Front/Back cross-fades; the muscle row fades in.
 - Exercise detail: the info block slides in from the direction of the previous/next move;
   the sessions chevron rotates, content fades in, cards below glide.

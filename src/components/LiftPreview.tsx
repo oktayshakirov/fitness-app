@@ -27,7 +27,7 @@ export function LiftPreview({
   return (
     <View style={{ gap: 8 }}>
       {live ? (
-        <ExerciseVideo media={media} visible compact />
+        <ExerciseVideo media={media} visible compact title={exercise.name} />
       ) : (
         <Image
           source={content.resolve(media.poster)}

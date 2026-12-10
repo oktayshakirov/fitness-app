@@ -1,11 +1,5 @@
-import { useEffect, useState } from "react";
-import {
-  AppState,
-  Pressable,
-  StyleSheet,
-  View,
-  useWindowDimensions,
-} from "react-native";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { AppState, StyleSheet, View, useWindowDimensions } from "react-native";
 import { useIsFocused } from "expo-router";
 import { useEvent } from "expo";
 import { useVideoPlayer, VideoView, type VideoPlayer } from "expo-video";
@@ -14,54 +8,85 @@ import { content, mediaBackground } from "../content";
 import type { ExerciseView } from "../content/types";
 import { colors } from "../theme";
 import { Text } from "./Text";
-import { s } from "./ui";
+import { IconButton, s } from "./ui";
 
 let slowMotion = false;
 interface Props {
   media: ExerciseView;
-  second?: ExerciseView;
+  angles?: { label: string; media: ExerciseView }[];
   visible: boolean;
-  cues?: string[];
-  cueTimes?: number[];
   compact?: boolean;
+  title?: string;
+  onCompare?: () => void;
 }
 
 function Frame({
-  player,
   media,
+  label,
+  register,
 }: {
-  player: VideoPlayer;
   media: ExerciseView;
+  label?: string;
+  register: (
+    path: string,
+    player: VideoPlayer | null,
+    status?: VideoPlayer["status"],
+  ) => void;
 }) {
   const [shown, setShown] = useState(false);
+  const player = useVideoPlayer(content.resolve(media.video), (p) => {
+    p.muted = true;
+  });
+  const { status } = useEvent(player, "statusChange", {
+    status: player.status,
+  });
+  useEffect(() => {
+    register(media.video.path, player, status);
+  }, [media.video.path, player, status, register]);
+  useEffect(
+    () => () => register(media.video.path, null),
+    [media.video.path, register],
+  );
+
   return (
-    <View style={{ flex: 1, backgroundColor: mediaBackground }}>
-      <VideoView
-        player={player}
-        nativeControls={false}
-        contentFit="contain"
-        surfaceType="textureView"
-        style={StyleSheet.absoluteFill}
-        onFirstFrameRender={() => setShown(true)}
-      />
-      {!shown && (
-        <Image
-          source={content.resolve(media.poster)}
-          style={StyleSheet.absoluteFill}
+    <>
+      <View style={{ flex: 1, backgroundColor: mediaBackground }}>
+        <VideoView
+          player={player}
+          nativeControls={false}
           contentFit="contain"
+          surfaceType="textureView"
+          style={StyleSheet.absoluteFill}
+          onFirstFrameRender={() => setShown(true)}
         />
+        {!shown && (
+          <Image
+            source={content.resolve(media.poster)}
+            style={StyleSheet.absoluteFill}
+            contentFit="contain"
+          />
+        )}
+      </View>
+      {label && (
+        <Text
+          style={[s.footnote, { paddingHorizontal: 8, paddingVertical: 4 }]}
+        >
+          {label}
+        </Text>
       )}
-    </View>
+    </>
   );
 }
 
+type Registration = { player: VideoPlayer; status: VideoPlayer["status"] };
+
 function Playback({
   media,
-  second,
+  angles,
   visible,
-  cues,
-  cueTimes,
   compact,
+  title,
+  onCompare,
   retry,
 }: Props & { retry: () => void }) {
   const { width } = useWindowDimensions();
@@ -69,31 +94,36 @@ function Playback({
   const [active, setActive] = useState(AppState.currentState === "active");
   const [paused, setPaused] = useState(false);
   const [slow, setSlow] = useState(slowMotion);
-  const [cue, setCue] = useState(cueTimes?.[0] ? -1 : 0);
-  const primary = useVideoPlayer(content.resolve(media.video), (p) => {
-    p.muted = true;
-    p.loop = !second;
-    p.timeUpdateEventInterval = second ? 1 / 30 : 0.1;
-  });
-  const other = useVideoPlayer(
-    second ? content.resolve(second.video) : null,
-    (p) => {
-      p.muted = true;
+  const [registrations, setRegistrations] = useState<
+    Record<string, Registration>
+  >({});
+  const register = useCallback(
+    (
+      path: string,
+      player: VideoPlayer | null,
+      status?: VideoPlayer["status"],
+    ) => {
+      setRegistrations((previous) => {
+        if (player && status)
+          return { ...previous, [path]: { player, status } };
+        const next = { ...previous };
+        delete next[path];
+        return next;
+      });
     },
+    [],
   );
-  const firstStatus = useEvent(primary, "statusChange", {
-    status: primary.status,
-  }).status;
-  const secondStatus = useEvent(other, "statusChange", {
-    status: other.status,
-  }).status;
+  const clips = angles?.length ? angles : [{ media, label: undefined }];
+  const count = clips.length;
+  const players = useMemo(() => Object.values(registrations), [registrations]);
+  const error = players.some(({ status }) => status === "error");
   const running =
     visible &&
     active &&
     focused &&
     !paused &&
-    firstStatus === "readyToPlay" &&
-    (!second || secondStatus === "readyToPlay");
+    players.length === count &&
+    players.every(({ status }) => status === "readyToPlay");
   useEffect(() => {
     const sub = AppState.addEventListener("change", (state) =>
       setActive(state === "active"),
@@ -101,67 +131,47 @@ function Playback({
     return () => sub.remove();
   }, []);
   useEffect(() => {
-    if (!running) {
-      primary.pause();
-      other.pause();
-      if (
-        second &&
-        firstStatus === "readyToPlay" &&
-        secondStatus === "readyToPlay"
-      )
-        other.currentTime = primary.currentTime;
-      return;
-    }
+    const [leader, ...followers] = players.map(({ player }) => player);
+    if (!running || !leader) return;
     const rate = slow ? 0.5 : 1;
-    if (second) {
-      other.currentTime = primary.currentTime;
-      other.playbackRate = rate;
-      other.play();
+    const start = leader.currentTime;
+    for (const player of [leader, ...followers]) {
+      player.loop = count === 1;
+      player.currentTime = start;
+      player.playbackRate = rate;
+      player.play();
     }
-    primary.playbackRate = rate;
-    primary.play();
-    const end = primary.addListener("playToEnd", () => {
-      if (!second) return;
-      primary.currentTime = 0;
-      other.currentTime = 0;
-      other.play();
-      primary.play();
-    });
-    const tick = primary.addListener("timeUpdate", ({ currentTime }) => {
-      // Compare native clocks at the same instant, since the event can arrive late.
-      if (second) {
-        const masterTime = primary.currentTime;
-        if (Math.abs(other.currentTime - masterTime) > 1 / 30)
-          other.currentTime = masterTime;
+    const end = leader.addListener("playToEnd", () => {
+      if (count === 1) return;
+      for (const { player } of players) {
+        player.currentTime = 0;
+        player.play();
       }
-      if (!cues?.length || !primary.duration) return;
-      const phase = currentTime / primary.duration;
-      let index = -1;
-      for (let i = 0; i < cues.length; i++) {
-        if (phase >= (cueTimes?.[i] ?? i / cues.length)) index = i;
-      }
-      setCue(index);
     });
+    const timer =
+      count > 1
+        ? setInterval(() => {
+            const current = leader.currentTime;
+            for (const follower of followers) {
+              if (Math.abs(follower.currentTime - current) > 0.08)
+                follower.currentTime = current;
+            }
+          }, 140)
+        : undefined;
     return () => {
       end.remove();
-      tick.remove();
-      primary.pause();
-      other.pause();
+      clearInterval(timer);
+      for (const { player } of players) {
+        try {
+          player.pause();
+        } catch {
+          /* The native view was already released. */
+        }
+      }
     };
-  }, [
-    primary,
-    other,
-    running,
-    firstStatus,
-    secondStatus,
-    second,
-    slow,
-    cues,
-    cueTimes,
-  ]);
-  const stacked = !!second && width < 520;
-  const error =
-    firstStatus === "error" || (!!second && secondStatus === "error");
+  }, [count, players, running, slow]);
+
+  const columns = count === 3 ? 3 : count > 4 ? (width >= 520 ? 4 : 3) : 2;
   return (
     <View
       style={{
@@ -170,73 +180,52 @@ function Playback({
         backgroundColor: colors.surface2,
       }}
     >
-      <View
-        style={{
-          width: "100%",
-          aspectRatio: compact ? 1.65 : second ? (stacked ? 1 : 1.8) : 0.8,
-          flexDirection: stacked ? "column" : "row",
-          gap: 2,
-        }}
-      >
-        <Frame player={primary} media={media} />
-        {second && <Frame player={other} media={second} />}
-      </View>
-      {!!cues?.length && (
-        <View
-          style={{
-            paddingHorizontal: 14,
-            paddingVertical: 6,
-            backgroundColor: colors.surface,
-          }}
-        >
-          {/* The horizontal row takes the tallest caption’s natural height at any text size. */}
-          <View style={{ overflow: "hidden" }}>
-            <View style={{ flexDirection: "row", left: `${-100 * cue}%` }}>
-              {cues.map((line, index) => (
-                <View key={index} accessibilityElementsHidden={index !== cue}
-                  importantForAccessibility={index === cue ? "auto" : "no-hide-descendants"}
-                  style={{ width: "100%", flexShrink: 0 }}>
-                  <Text style={s.headline}>{line}</Text>
-                </View>
-              ))}
-            </View>
+      <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+        {clips.map((clip) => (
+          <View
+            key={clip.media.video.path}
+            style={{
+              width: count === 1 ? "100%" : `${100 / columns}%`,
+              aspectRatio: compact ? 1.65 : count === 1 ? 0.8 : 0.72,
+              borderWidth: count > 1 ? 1 : 0,
+              borderColor: colors.surface2,
+            }}
+          >
+            <Frame {...clip} register={register} />
           </View>
+        ))}
+      </View>
+      <View style={[s.row, { paddingHorizontal: 6, minHeight: 48 }]}>
+        <View style={{ flex: 1, paddingLeft: 8 }}>
+          {title && <Text style={s.headline}>{title}</Text>}
         </View>
-      )}
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "flex-end",
-          gap: 16,
-          paddingHorizontal: 12,
-        }}
-      >
-        <Pressable
-          accessibilityRole="switch"
-          accessibilityLabel="Slow motion"
-          accessibilityState={{ checked: slow }}
+        {onCompare && (
+          <IconButton
+            plain
+            name={angles ? "square-outline" : "grid-outline"}
+            label={angles ? "Show single angle" : "Compare angles"}
+            selected={!!angles}
+            color={angles ? colors.accentInk : colors.text}
+            onPress={onCompare}
+          />
+        )}
+        <IconButton
+          plain
+          name="speedometer-outline"
+          label="Slow motion"
+          selected={slow}
+          color={slow ? colors.accentInk : colors.text}
           onPress={() => {
             slowMotion = !slow;
             setSlow(!slow);
           }}
-          style={{ minHeight: 44, justifyContent: "center" }}
-        >
-          <Text style={{ color: slow ? colors.accentInk : colors.text }}>
-            0.5×
-          </Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={
-            error ? "Retry video" : paused ? "Play video" : "Pause video"
-          }
+        />
+        <IconButton
+          plain
+          name={error ? "refresh" : paused ? "play" : "pause"}
+          label={error ? "Retry video" : paused ? "Play video" : "Pause video"}
           onPress={() => (error ? retry() : setPaused(!paused))}
-          style={{ minWidth: 48, minHeight: 44, justifyContent: "center" }}
-        >
-          <Text style={s.headline}>
-            {error ? "Retry" : paused ? "Play" : "Pause"}
-          </Text>
-        </Pressable>
+        />
       </View>
     </View>
   );
@@ -244,14 +233,13 @@ function Playback({
 
 export function ExerciseVideo(props: Props) {
   const [attempt, setAttempt] = useState(0);
+  const paths = props.angles?.map((angle) => angle.media.video.path) ?? [
+    props.media.video.path,
+  ];
   return (
     <Playback
       {...props}
-      key={JSON.stringify([
-        props.media.video.path,
-        props.second?.video.path,
-        attempt,
-      ])}
+      key={JSON.stringify([paths, attempt])}
       retry={() => setAttempt((n) => n + 1)}
     />
   );

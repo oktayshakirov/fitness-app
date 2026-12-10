@@ -168,8 +168,7 @@ export default function Home() {
     <Screen>
       <ScrollView contentContainerStyle={[{ paddingBottom: tabBarSpace, gap: 14 }, s.column]}>
         <Heading
-          eyebrow="Muscle Pal"
-          title="Today's lift"
+          title="Muscle Pal"
           action={
             <View style={[s.row, { gap: 8 }]}>
               <IconButton
@@ -193,8 +192,119 @@ export default function Home() {
           }
         />
         <View style={{ paddingHorizontal: 20, gap: 14 }}>
+          {figure && (
+            <>
+              <SectionTitle title="Body map" />
+              <View style={[s.card, { padding: 14 }]}>
+                <View style={{ alignSelf: "center", width: 200 }}>
+                  <Segmented
+                    label="Body side"
+                    value={side}
+                    onChange={setSide}
+                    options={[
+                      { value: "front", title: "Front" },
+                      { value: "back", title: "Back" },
+                    ]}
+                  />
+                </View>
+                {/* Keeps its space while hidden, so the body never shifts under the finger that tapped it. */}
+                <Animated.View
+                  style={hintStyle}
+                  pointerEvents="none"
+                  accessibilityElementsHidden={!!focused}
+                  importantForAccessibility={focused ? "no-hide-descendants" : "auto"}
+                >
+                  <Text style={[s.footnote, { textAlign: "center", marginTop: 10 }]}>
+                    Tap a muscle to see its exercises
+                  </Text>
+                </Animated.View>
+                {/* Front/Back cross-fade: the old view fades out on top while the new one fades in. */}
+                <Animated.View
+                  key={side}
+                  entering={FadeIn.duration(motion.base)}
+                  exiting={FadeOut.duration(motion.fast)}
+                >
+                  <BodyFigure
+                    view={figure}
+                    tints={tints}
+                    focused={focused}
+                    onPressMuscle={select}
+                    accessibilityLabel={`${label(side)} body${focused ? `, ${label(focused)} selected` : ""}`}
+                    style={{ height: Math.min(height * 0.35, 380), marginTop: 6 }}
+                  />
+                </Animated.View>
+                <View style={[s.row, { justifyContent: "center", flexWrap: "wrap", gap: 12, marginTop: 6 }]}>
+                  {(["trained", "recovering", "almost", "ready"] as const).map((state) => (
+                    <View key={state} style={[s.row, { gap: 5 }]}>
+                      <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: stateColors[state] }} />
+                      <Text style={s.caption}>{stateNames[state]}</Text>
+                    </View>
+                  ))}
+                </View>
+                {focused ? (
+                  <Animated.View key={focused} entering={FadeIn.duration(motion.fast)}>
+                    <Pressable
+                      accessibilityRole="button"
+                      onPress={() => open(focused)}
+                      style={({ pressed }) => [
+                        s.row,
+                        {
+                          marginTop: 14,
+                          padding: 12,
+                          borderRadius: 18,
+                          backgroundColor: pressed ? colors.surface3 : colors.surface2,
+                        },
+                      ]}
+                    >
+                      <MuscleIcon
+                        muscle={focused}
+                        size={44}
+                        ring={colors.surface2}
+                        badge={{ color: stateColors[status[focused].state] }}
+                      />
+                      <View style={{ flex: 1 }}>
+                        <Text style={s.headline}>{label(focused)}</Text>
+                        <Text style={s.footnote}>
+                          {stateNames[status[focused].state]}
+                          {status[focused].readyInHours ? ` · ${readyIn(status[focused].readyInHours)}` : ""}
+                        </Text>
+                      </View>
+                      <Text style={[s.subhead, { color: colors.accentInk }]}>{counts[focused]} exercises</Text>
+                      <Icon name="chevron-forward" size={18} color={colors.accentInk} />
+                    </Pressable>
+                  </Animated.View>
+                ) : null}
+              </View>
+            </>
+          )}
+          <View style={[s.row, { gap: 12, alignItems: "stretch" }]}>
+            <Stat
+              label="Day streak"
+              value={stats.current}
+              unit={stats.current === 1 ? "day" : "days"}
+              icon="flame"
+              onPress={() => router.navigate("/(tabs)/history")}
+              hint="Opens History"
+              footer={
+                <Text numberOfLines={1} style={s.footnote}>
+                  {stats.longest ? `Best: ${plural(stats.longest, "day")}` : "Log today to start"}
+                </Text>
+              }
+            />
+            <Stat
+              label="This week"
+              value={thisWeek.length}
+              unit={`of ${weeklyGoal} days`}
+              icon={goalMet ? "trophy" : "barbell"}
+              onPress={() => router.navigate("/(tabs)/history")}
+              hint="Opens History"
+              description={`${goalMet ? "Weekly goal reached." : `${weeklyGoal - thisWeek.length} to go for your goal.`}${thisWeek.length ? ` Trained ${thisWeek.map((d) => d.name).join(", ")}.` : ""}`}
+              footer={<WeekStrip days={week} today={today} />}
+            />
+          </View>
           {lift && (
             <View style={{ gap: 10 }}>
+              <SectionTitle title="Today's lift" />
               <LiftPreview exercise={lift} model={model} angle={selectedAngle} onAngle={setStudyAngle} />
               <PressableScale
                 accessibilityRole="button"
@@ -259,31 +369,6 @@ export default function Home() {
               <Button secondary icon="add" title="Create a routine" onPress={addRoutine} />
             </View>
           )}
-          <View style={[s.row, { gap: 12, alignItems: "stretch" }]}>
-            <Stat
-              label="Day streak"
-              value={stats.current}
-              unit={stats.current === 1 ? "day" : "days"}
-              icon="flame"
-              onPress={() => router.navigate("/(tabs)/history")}
-              hint="Opens History"
-              footer={
-                <Text numberOfLines={1} style={s.footnote}>
-                  {stats.longest ? `Best: ${plural(stats.longest, "day")}` : "Log today to start"}
-                </Text>
-              }
-            />
-            <Stat
-              label="This week"
-              value={thisWeek.length}
-              unit={`of ${weeklyGoal} days`}
-              icon={goalMet ? "trophy" : "barbell"}
-              onPress={() => router.navigate("/(tabs)/history")}
-              hint="Opens History"
-              description={`${goalMet ? "Weekly goal reached." : `${weeklyGoal - thisWeek.length} to go for your goal.`}${thisWeek.length ? ` Trained ${thisWeek.map((d) => d.name).join(", ")}.` : ""}`}
-              footer={<WeekStrip days={week} today={today} />}
-            />
-          </View>
           {suggestions.length > 0 && (
             <>
               <SectionTitle title="Ready to train" />
@@ -336,91 +421,6 @@ export default function Home() {
             {entries.length > 0 && <Text style={[s.headline, { color: colors.ready }]}>{readyShare}%</Text>}
             <Icon name="chevron-forward" size={16} color={colors.secondary} />
           </PressableScale>
-          {figure && (
-            <>
-              <SectionTitle title="Body map" />
-              <View style={[s.card, { padding: 14 }]}>
-                <View style={{ alignSelf: "center", width: 200 }}>
-                  <Segmented
-                    label="Body side"
-                    value={side}
-                    onChange={setSide}
-                    options={[
-                      { value: "front", title: "Front" },
-                      { value: "back", title: "Back" },
-                    ]}
-                  />
-                </View>
-                {/* Keeps its space while hidden, so the body never shifts under the finger that tapped it. */}
-                <Animated.View
-                  style={hintStyle}
-                  pointerEvents="none"
-                  accessibilityElementsHidden={!!focused}
-                  importantForAccessibility={focused ? "no-hide-descendants" : "auto"}
-                >
-                  <Text style={[s.footnote, { textAlign: "center", marginTop: 10 }]}>
-                    Tap a muscle to see its exercises
-                  </Text>
-                </Animated.View>
-                {/* Front/Back cross-fade: the old view fades out on top while the new one fades in. */}
-                <Animated.View
-                  key={side}
-                  entering={FadeIn.duration(motion.base)}
-                  exiting={FadeOut.duration(motion.fast)}
-                >
-                  <BodyFigure
-                    view={figure}
-                    tints={tints}
-                    focused={focused}
-                    onPressMuscle={select}
-                    accessibilityLabel={`${label(side)} body${focused ? `, ${label(focused)} selected` : ""}`}
-                    style={{ height: Math.min(height * 0.42, 400), marginTop: 6 }}
-                  />
-                </Animated.View>
-                <View style={[s.row, { justifyContent: "center", flexWrap: "wrap", gap: 12, marginTop: 6 }]}>
-                  {(["trained", "recovering", "almost", "ready"] as const).map((state) => (
-                    <View key={state} style={[s.row, { gap: 5 }]}>
-                      <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: stateColors[state] }} />
-                      <Text style={s.caption}>{stateNames[state]}</Text>
-                    </View>
-                  ))}
-                </View>
-                {focused ? (
-                  <Animated.View key={focused} entering={FadeIn.duration(motion.fast)}>
-                    <Pressable
-                      accessibilityRole="button"
-                      onPress={() => open(focused)}
-                      style={({ pressed }) => [
-                        s.row,
-                        {
-                          marginTop: 14,
-                          padding: 12,
-                          borderRadius: 18,
-                          backgroundColor: pressed ? colors.surface3 : colors.surface2,
-                        },
-                      ]}
-                    >
-                      <MuscleIcon
-                        muscle={focused}
-                        size={44}
-                        ring={colors.surface2}
-                        badge={{ color: stateColors[status[focused].state] }}
-                      />
-                      <View style={{ flex: 1 }}>
-                        <Text style={s.headline}>{label(focused)}</Text>
-                        <Text style={s.footnote}>
-                          {stateNames[status[focused].state]}
-                          {status[focused].readyInHours ? ` · ${readyIn(status[focused].readyInHours)}` : ""}
-                        </Text>
-                      </View>
-                      <Text style={[s.subhead, { color: colors.accentInk }]}>{counts[focused]} exercises</Text>
-                      <Icon name="chevron-forward" size={18} color={colors.accentInk} />
-                    </Pressable>
-                  </Animated.View>
-                ) : null}
-              </View>
-            </>
-          )}
           <SectionTitle title="Muscles" action="All exercises" onAction={() => open()} />
           <View style={[s.card, { padding: 0, overflow: "hidden" }]}>
             {muscles.map((item, index) => {
