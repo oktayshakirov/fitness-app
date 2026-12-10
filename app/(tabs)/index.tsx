@@ -190,7 +190,10 @@ export default function Home() {
                   <Segmented
                     label="Body side"
                     value={side}
-                    onChange={setSide}
+                    onChange={(next) => {
+                      setFocused(undefined);
+                      setSide(next);
+                    }}
                     options={[
                       { value: "front", title: "Front" },
                       { value: "back", title: "Back" },

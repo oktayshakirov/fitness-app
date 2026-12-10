@@ -9,6 +9,7 @@ import Animated, {
 import { content, muscleAt } from "../content";
 import { muscleIds, type BodyView, type MediaAsset, type Muscle } from "../content/types";
 import { colors } from "../theme";
+import { bodyMapSkin } from "./bodyMapSkin";
 function Mask({
   asset,
   tint,
@@ -55,28 +56,28 @@ export function BodyFigure({
 }) {
   const [size, setSize] = useState({ width: 0, height: 0 });
   const figure = (
-    <>
+    <View pointerEvents="none" style={{ width: "100%", height: "100%" }}>
       <Image
-        source={content.resolve(view.base)}
+        source={bodyMapSkin(view) ?? content.resolve(view.base)}
         contentFit="contain"
         style={{ width: "100%", height: "100%" }}
       />
       {muscleIds.map((m) => {
         const asset = view.masks[m];
         if (!asset) return null;
-        // Focus keeps the muscle's own colour (white when it has none) so it never reads as "Ready".
+        // Focus strengthens an existing state colour. A ready muscle gets the turquoise selection colour.
         const tint = tints[m];
         const isFocused = m === focused;
         return (
           <Mask
             key={m}
             asset={asset}
-            tint={tint ?? colors.text}
-            opacity={isFocused ? (tint ? 1 : 0.55) : tint ? 0.7 : 0}
+            tint={tint ?? colors.accentInk}
+            opacity={isFocused ? 0.88 : tint ? 0.64 : 0}
           />
         );
       })}
-    </>
+    </View>
   );
   if (!onPressMuscle)
     return (
@@ -92,6 +93,7 @@ export function BodyFigure({
       onPress={(e) => {
         // contentFit="contain": map the touch into the 800×1000 render frame.
         const scale = Math.min(size.width / 800, size.height / 1000);
+        if (!scale) return;
         const x = (e.nativeEvent.locationX - (size.width - 800 * scale) / 2) / scale;
         const y = (e.nativeEvent.locationY - (size.height - 1000 * scale) / 2) / scale;
         onPressMuscle(muscleAt(view, x, y));

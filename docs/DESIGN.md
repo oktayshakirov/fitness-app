@@ -47,16 +47,13 @@ The model picker and profile portraits are generated from references of the exis
 
 **Onboarding.** The welcome screen lets people change the camera on a playing squat before tapping Get started. The remaining steps cover model, weight units, appearance and a summary of the selections.
 
-**Home.** The body map comes first, followed by training stats and routines. Two stat tiles: day streak (with the best streak below) and "This
-week": training days against the weekly goal ("2 of 3 days", a trophy once met) with a Mon–Sun
-bar strip. "Routines": a row per routine (exercises, done today) opening its screen, or a
-"Build a routine" card. "Ready to train": up to three exercises whose primary muscles are fully
-recovered, rested-longest first, one per muscle, favourites winning ties. "Body map" card with
-a Front | Back pill switch, the body render with tinted masks per recovery state and a
-legend; tapping a muscle selects it and shows a row linking to its exercises; tapping it
-again or outside the body clears the selection. "Muscles"
-list (resting muscles first) with state icon circles and exercise counts; tap opens the
-filtered library.
+**Home.** The body map comes first, followed by day streak, weekly progress and routines.
+The map uses softly lit figures with natural skin tones, charcoal athletic wear and turquoise seams.
+Tapping a muscle highlights it and reveals a link to its exercises. A fatigued muscle keeps its
+recovery color. A ready muscle uses turquoise. Tapping the selection again or tapping outside
+the figure clears it, as does switching between Front and Back.
+The Ready to train section suggests up to three exercises for fully recovered muscles.
+The muscle list shows recovery state and exercise counts, with resting muscles first.
 
 **Exercises.** Large title (muscle name or "All exercises"), search field, horizontal chips
 for equipment (icons rendered from our equipment). 2-column grid; card = poster on

@@ -1,5 +1,9 @@
 # Muscle Pal review handoff
 
+## Body map materials
+
+Home and the exercise guide use four new front and back body-map renders. Natural skin, softer studio lighting and turquoise details bring the figures closer to the banner athletes. The versions are keyed to the approved base and hit-map hashes. Other content releases fall back to their own base images if either hash differs. Selecting a ready muscle uses turquoise, and selecting a fatigued muscle strengthens its existing recovery color.
+
 ## Banner and icon refresh
 
 The banner uses an angled portrait of the approved athletes, with the male athlete behind the female athlete as in the original composition. The original chest emblem returns in turquoise across the app, launcher, splash, favicon, notifications and companion icon sources.
