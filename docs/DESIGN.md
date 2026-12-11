@@ -7,7 +7,7 @@ deep ink. Light mode uses deeper fills with white text. Recovery keeps its statu
 
 Onboarding and Profile offer Light, Dark and Automatic. Automatic follows the device. Both screens
 also offer Turquoise, Lime, Red, Yellow, Orange, Purple, Pink and Ice Blue accents. Turquoise is the default.
-The choices save immediately and are included in backups. The app icon uses the original chest
+The choices save immediately and are included in backups. RevenueCat uses `#6BE5DB` for the dark paywall accent and `#006D69` for the light variant. The app icon uses the original chest
 emblem with mint turquoise highlights. The Watch variant uses a lighter blue field for the circular mask.
 
 The shared `colors` object changes with the theme and accent. `useScheme()` subscribes screens to
@@ -46,7 +46,7 @@ The model picker and profile portraits are generated from references of the exis
 
 ## Screens
 
-**Onboarding.** The welcome screen lets people change the camera on a playing squat before tapping Get started. The remaining steps cover model, weight units, appearance and a summary of the selections.
+**Onboarding.** The welcome screen lets people change the camera on a playing squat before tapping Get started. The player toolbar shows the exercise name, speed and pause. The remaining steps cover model, weight units, appearance and a summary of the selections.
 
 **Home.** The body map comes first, followed by day streak, weekly progress and routines.
 The map uses softly lit figures with natural skin tones, charcoal athletic wear and turquoise seams.

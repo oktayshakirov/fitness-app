@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A behind-the-scenes look at the original Blender exercise library in Muscle Pal.">
+  <title>How Muscle Pal is made</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>How Muscle Pal is made</h1>
+      <p class="lead">I make the 3D demonstrations for Muscle Pal in Blender. Each lift starts with a written movement spec and ends as a set of synchronized views you can study in the app.</p>
+      <p>Oktay Shakirov, solo developer</p>
+    </header>
+    <section aria-labelledby="process">
+      <h2 id="process">From movement spec to exercise guide</h2>
+      <ol>
+        <li><strong>Define the rep.</strong> The motion spec sets the exercise equipment, starting pose, movement phases and tempo. I write the form guidance alongside it.</li>
+        <li><strong>Animate and render.</strong> The pipeline applies the movement to both rigs, lights the scene and renders each available camera. It produces looping videos and still frames with the working muscles marked.</li>
+        <li><strong>Review each delivery.</strong> I inspect contact with the floor and equipment, joint positions and clearance, and the motion across camera views. The pipeline ties approval to the reviewed files.</li>
+        <li><strong>Bundle the approved library.</strong> The app ships with 45 exercises and 250 loops. Each camera views the same rep, so the app can play them together and slow them together.</li>
+      </ol>
+      <figure>
+        <img src="assets/squat-review-sheet.jpg" alt="Blender review contact sheet showing successive poses in a squat from one camera" loading="lazy">
+        <figcaption>A squat contact sheet from the Blender pipeline’s quality checks.</figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="cameras">
+      <h2 id="cameras">One rep, three cameras</h2>
+      <p>The six frames below are the approved poster renders for Barbell Back Squat.</p>
+      <h3>Male model</h3>
+      <div class="camera-grid">
+        <figure><img src="assets/male-poster-threeq.webp" alt="Male squat model seen from a three-quarter angle" loading="lazy"><figcaption>Angled</figcaption></figure>
+        <figure><img src="assets/male-poster-front.webp" alt="Male squat model seen from the front" loading="lazy"><figcaption>Front</figcaption></figure>
+        <figure><img src="assets/male-poster-side.webp" alt="Male squat model seen from the side" loading="lazy"><figcaption>Side</figcaption></figure>
+      </div>
+      <h3>Female model</h3>
+      <div class="camera-grid">
+        <figure><img src="assets/female-poster-threeq.webp" alt="Female squat model seen from a three-quarter angle" loading="lazy"><figcaption>Angled</figcaption></figure>
+        <figure><img src="assets/female-poster-front.webp" alt="Female squat model seen from the front" loading="lazy"><figcaption>Front</figcaption></figure>
+        <figure><img src="assets/female-poster-side.webp" alt="Female squat model seen from the side" loading="lazy"><figcaption>Side</figcaption></figure>
+      </div>
+    </section>
+    <footer><a href="../support/muscle-pal.html">Muscle Pal support</a> <a href="https://oktayshakirov.com/privacy-policy/muscle-pal.html">Privacy Policy</a></footer>
+  </main>
+</body>
+</html>

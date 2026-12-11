@@ -1,47 +1,59 @@
 {
-  "screenshots": 43,
+  "version": "1.3.0",
+  "iosBuild": 5,
+  "appleScreenshots": 17,
   "groups": {
-    "Apple/iPhone": 8,
-    "Apple/iPad": 8,
-    "Google-Play/Phone": 8,
-    "Google-Play/Tablet-7-inch": 8,
-    "Google-Play/Tablet-10-inch": 8,
-    "Apple/Apple-Watch": 3
+    "Apple/iPhone": {
+      "count": 8,
+      "dimensions": [
+        1320,
+        2868
+      ]
+    },
+    "Apple/iPad": {
+      "count": 8,
+      "dimensions": [
+        2064,
+        2752
+      ]
+    },
+    "Apple/Apple-Watch": {
+      "count": 1,
+      "dimensions": [
+        416,
+        496
+      ]
+    }
   },
-  "dimensions": {
-    "Apple/iPhone": [
-      1206,
-      2622
-    ],
-    "Apple/iPad": [
-      2064,
-      2752
-    ],
-    "Google-Play/Phone": [
-      1080,
-      1920
-    ],
-    "Google-Play/Tablet-7-inch": [
-      1200,
-      1600
-    ],
-    "Google-Play/Tablet-10-inch": [
-      1800,
-      2400
-    ],
-    "Apple/Apple-Watch": [
-      416,
-      496
-    ]
+  "videos": {
+    "App Preview": {
+      "file": "Apple/App-Preview/iphone-preview.mp4",
+      "dimensions": [
+        886,
+        1920
+      ],
+      "frameRate": "30/1",
+      "seconds": 28.867,
+      "codec": "h264",
+      "bitRate": 10949709
+    },
+    "App Review": {
+      "file": "Apple/App-Review/pipeline-and-app.mp4",
+      "dimensions": [
+        1658,
+        1080
+      ],
+      "frameRate": "24/1",
+      "seconds": 59.542,
+      "codec": "h264",
+      "bitRate": 542332
+    }
   },
   "checks": [
-    "RGB PNG decode",
-    "exact dimensions",
-    "eight matching phone/tablet pages",
-    "widget third, logging fourth",
-    "no stale upload files",
-    "breadcrumb footer removed from all 40 composed screenshots",
-    "pixels above footer preserved in primary layouts",
-    "Watch inspected: no breadcrumb footer present"
+    "PNG decoded as RGB without alpha",
+    "Exact device dimensions",
+    "Numbered upload order",
+    "H.264 streams decoded",
+    "Reviewed screenshots and video frames"
   ]
 }

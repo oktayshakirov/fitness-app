@@ -1,5 +1,22 @@
 # Muscle Pal review handoff
 
+## Phase 5 — Apple store draft and review media
+
+The new 1.3.0 listing leads with the Blender form coach. The 6.9-inch iPhone and 13-inch iPad sets each have eight screenshots, followed by a separate 46 mm Watch screenshot. The app preview shows camera changes, synchronized views, half speed, written guidance and saving a set. The App Review attachment shows the approved male and female squat renders in the local pipeline review page alongside the release app.
+
+- [App Store draft and reviewer notes](docs/STORE.md) · [Upload guide](assets/screenshots/Upload-guide.md)
+- [iPhone contact sheet](assets/screenshots/Preview.png) · [iPad contact sheet](assets/screenshots/Preview-iPad.png) · [Watch screenshot](assets/screenshots/Apple/Apple-Watch/01-recovery-and-streak.png)
+- [App Preview](assets/screenshots/Apple/App-Preview/iphone-preview.mp4) · [App Review attachment](assets/screenshots/Apple/App-Review/pipeline-and-app.mp4)
+- [Support page draft](docs/store-site/support/muscle-pal.html) · [How Muscle Pal is made draft](docs/store-site/muscle-pal/how-it-is-made.html)
+
+TypeScript and all 94 tests passed, including accent contrast. The store captures were checked on the current release with fresh demo data. The simulator’s saved entries confirmed the workout at the end of the preview. The Apple media was checked for dimensions, color format, duration and playback. The marketing and support HTML links work in the local drafts.
+
+### Before submission
+
+- Review the copy and media. Publish the dedicated support and pipeline pages on the portfolio and verify their URLs.
+- Apply `#6BE5DB` in RevenueCat for the dark paywall accent, with `#10282B` text. If publishing a light variant, use `#006D69` with white text.
+- Set the App Store Connect version record to **1.3.0**, attach **build 5**, and upload the numbered artwork for each size. Put the app preview in the iPhone media slot and the side-by-side walkthrough in the App Review information attachment.
+
 ## Phase 4 — Binary and project hygiene
 
 The release candidate is **1.3.0** on `ios-distinct`. Set the App Store Connect version record to
@@ -27,19 +44,9 @@ respectively 719 and 723 asset entries, with **250 camera loops for 45 exercises
 - The iPhone simulator verified onboarding, the offline library, camera comparison, half speed, logging, saved appearance and the displayed version. The purchase entry showed the unavailable alert. [Comparison](docs/reviews/phase-4/ios-comparison.png) · [Version](docs/reviews/phase-4/ios-version.png) · [Purchase alert](docs/reviews/phase-4/ios-purchase-fallback.png)
 - The Android emulator verified fresh onboarding, the Ice Blue option, the offline library, and three-camera comparison at half speed, plus the app version in Profile. [Comparison](docs/reviews/phase-4/android-comparison.png) · [Version](docs/reviews/phase-4/android-version.png)
 
-### Live paywall review remains open
+### RevenueCat paywall approved
 
-The app presents the RevenueCat `default` offering. The paired iPhone was locked when checked.
-The Release simulator takes the app’s purchase-unavailable path. The destination URLs for Muscle Pal’s
-Privacy Policy and the Apple Standard EULA both returned HTTP 200. This confirms the public pages
-are available. The live prices, trial styling and paywall button destinations need a physical-device
-check. If any of those differ from the checklist, make the correction in the published RevenueCat
-paywall. [Phase 4 store checklist](docs/STORE.md#live-revenuecat-check-before-submission)
-
-### Review gate
-
-Review the 1.3.0 candidate and complete the live paywall check before preparing the store artwork
-and listing in Phase 5.
+Oktay approved the live paywall before starting Phase 5. The public Privacy Policy and Apple Standard EULA returned HTTP 200. The dark RevenueCat accent is `#6BE5DB` with `#10282B` text. The light variant uses `#006D69` with `#FFFFFF` text. [Store checklist](docs/STORE.md#revenuecat-paywall)
 
 ## Earlier body map materials (historical)
 
@@ -57,7 +64,7 @@ Primary buttons, the active tab and the segmented control have a turquoise gradi
 
 ## UI revisions before Phase 4
 
-The accent is turquoise, with dark ink on the bright dark-mode fill and white on the deep teal light-mode fill. Home starts with the body map and training stats. The welcome player shows the exercise name in its toolbar. The model picker uses new sportswear portraits rendered from the exercise rigs.
+The accent is turquoise, with dark ink on the bright dark-mode fill and white on the deep teal light-mode fill. Home starts with the body map and training stats. The welcome player shows the exercise name in its toolbar. The model picker uses the approved generated sportswear portraits based on the exercise athletes.
 
 Exercise detail uses icon controls for comparison, half speed and playback. Compare shows all available synchronized cameras and hides the single-camera picker. The exercise guide retains written cues. The header arrows navigate between exercises. The UI was checked on iPhone 17e using a refreshed JavaScript bundle. Native icon and companion artwork need a fresh native build to preview.
 
@@ -87,15 +94,15 @@ Open the local review page, select **Needs review**, and inspect the camera loop
 
 ## Phase 2 — Offline form coach
 
-Fresh installs open in Dark. Onboarding plays the app’s squat loop with a working camera picker. Today’s lift uses the chosen model and opens the guide at the selected angle. The daily selection prioritizes ready lifts in routines, then ready favourites and other ready exercises. Routines and training stats sit above muscle readiness.
+Fresh installs open in Dark. Onboarding plays the app’s squat loop with a live camera picker. The exercise name, speed and pause appear in its toolbar. Home opens on the body map and shows the day streak and weekly progress beneath it.
 
-Compare angles and Timed cues are free. The cameras share play, pause and half-speed controls, restart together at the loop boundary and correct drift against the primary player. Captions follow motion-spec timing for the 30 bundled exercises. They occupy a separate band below the model. The default switches them off when a screen reader is active.
+Compare angles is free. The available cameras share play, pause and half-speed controls, restart together at the loop boundary and correct drift against the primary player. Technique cues appear in the written guide. The original Phase 2 recordings below predate the removal of timed cues and Today’s lift and the later camera layout and accent changes.
 
-[Watch the iPad walkthrough from onboarding to logging](docs/reviews/phase-2/form-coach.mp4) · [iPhone stacked cameras](docs/reviews/phase-2/iphone-compare.png) · [iPad side-by-side cameras](docs/reviews/phase-2/ipad-compare.png)
+[Original Phase 2 walkthrough](docs/reviews/phase-2/form-coach.mp4) · [Original iPhone comparison](docs/reviews/phase-2/iphone-compare.png) · [Original iPad comparison](docs/reviews/phase-2/ipad-compare.png)
 
 TypeScript and 86 Node tests passed, including contrast and legacy content parsing. The 30 imported cue schedules matched the motion specs. iPhone 17 Pro and 13-inch iPad Pro simulator flows covered the camera handoff, comparison, half speed, logging and saved appearance. A separate larger-text iPad run checked the second angle picker and disabling and enabling cues. The navigation and library simulator flows passed. The review recording predates a final layout fix that keeps the playback controls stationary when cues wrap. The iPhone library run verified pause, resume and angle switching after that fix. The Android JavaScript bundle and offline assets exported successfully. Physical-device VoiceOver and Android playback remain unverified in this phase.
 
-Phase 2 is ready for visual review. Phase 3 expands the approved exercise library.
+Phase 3 expanded the approved library to 45 exercises.
 
 ## Phase 1 — Studio identity (historical)
 

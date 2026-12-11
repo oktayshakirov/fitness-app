@@ -1,4 +1,4 @@
-# Store listing and release checklist (M8)
+# Muscle Pal 1.3.0 store draft and release checklist
 
 Release notes and drafts for App Store Connect and Google Play. Oktay owns the store and RevenueCat actions.
 
@@ -19,7 +19,7 @@ The offline library includes 45 exercises with male and female models. The welco
   with the other apps. Update it before any version with ads or purchases ships.
 - **Icon** The original chest emblem with turquoise highlights. `swift scripts/make_brand_assets.swift`
   builds the phone icon, Android layers, splash and favicon.
-- **Pricing:** free with ads; Muscle Pal Pro at €2.99/month or €29.99 lifetime, matching Drone Pal. Set in App Store Connect and Play Console; the RevenueCat paywall reads them.
+- **Pricing** Free with ads. RevenueCat displays the live store prices for Muscle Pal Pro Monthly and Lifetime.
 
 ## Phase 4 release candidate
 
@@ -28,38 +28,76 @@ The offline library includes 45 exercises with male and female models. The welco
 - Local production exports include **45 exercises and 250 camera loops** on both platforms. The brand exploration and archived store screenshots are outside the app bundles.
 - The app and its Apple Watch companion display **Muscle Pal**. The widget and complication names use **Muscle Pal Recovery**.
 
-### Live RevenueCat check before submission
+### RevenueCat paywall
 
-- Open **Profile → Upgrade to Pro** on a physical iPhone using the release build. Verify the live monthly and lifetime prices. The actual billed amount should be the largest price for each choice. If an introductory trial is offered, the smaller trial line should show its duration and when the full charge begins. [Apple subscription guidance](https://developer.apple.com/app-store/subscriptions/)
-- Tap **Terms of Use** and **Privacy Policy** on the paywall. Both intended destinations responded with HTTP 200 on December 11. The physical-device check covers the buttons themselves. [Apple Standard EULA](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) · [Muscle Pal privacy policy](https://oktayshakirov.com/privacy-policy/muscle-pal.html)
-- The current `default` offering is rendered by RevenueCat. If the live layout needs changes, update the price hierarchy or URLs in the published paywall. Use the store-supplied price for the selected package, including the full one-time amount for Lifetime. [RevenueCat price variables](https://www.revenuecat.com/docs/tools/paywalls/creating-paywalls/variables) · [RevenueCat preview guide](https://www.revenuecat.com/docs/tools/paywalls/testing-paywalls)
+Oktay confirmed that the live paywall is good. Phase 4 verified the public legal pages. The color update uses the app’s default Turquoise palette. [Apple Standard EULA](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) · [Muscle Pal privacy policy](https://oktayshakirov.com/privacy-policy/muscle-pal.html)
 
-## Listing copy (draft)
+| Appearance | Paywall accent | Text on accent |
+| --- | --- | --- |
+| Dark default | `#6BE5DB` | `#10282B` |
+| Light | `#006D69` | `#FFFFFF` |
 
-- **Subtitle (iOS, 30):** Exercise form & muscle recovery
-- **Short description (Play, 80):** See every exercise from every angle, log sets and know which muscles are ready.
-- **Category:** Health & Fitness. **Age rating:** 4+ / Everyone (no user content, no web views). From 1.1 the questionnaires
-  must say "contains ads" and "in-app purchases"; Play also asks for the ads declaration (Contains ads: Yes).
-- **Developer website** in both stores: https://oktayshakirov.com, where `app-ads.txt` lists
-  `pub-5852582960793521` (AdMob checks it there).
-- **Subscription rules (App Store 3.1.2):** the paywall and the App Store description need working links to
-  the Privacy Policy (https://oktayshakirov.com/privacy-policy/muscle-pal.html) and Terms of Use (Apple's
-  standard EULA, https://www.apple.com/legal/internet-services/itunes/dev/stdeula/, unless a custom one is
-  written). The paywall is edited in RevenueCat's dashboard.
-- **Keywords (iOS, 100):** workout,gym,exercise,form,technique,muscle,recovery,log,tracker,strength,training,routine
+## App Store listing draft
 
-**Description**
+| Field | Draft |
+| --- | --- |
+| Name | Muscle Pal |
+| Primary category | Health & Fitness |
+| Subtitle | 3D exercise form, every angle |
+| Keywords | `form,technique,exercise guide,3d,angles,how to lift,gym,workout log,strength,routine,muscles` |
+| Promotional text | See how a lift moves from every available angle. Compare synced 3D views, slow the rep to half speed and log your sets. |
+| Support | `https://oktayshakirov.com/support/muscle-pal.html` once the dedicated page is published |
+| Marketing | `https://oktayshakirov.com/muscle-pal/how-it-is-made.html` once the pipeline page is published |
+| Privacy | [Muscle Pal Privacy Policy](https://oktayshakirov.com/privacy-policy/muscle-pal.html) |
+| Terms | [Apple Standard EULA](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) |
 
-Learn every exercise with correct form, then track what you did.
+### Description
 
-- 3D exercise videos from several camera angles, with the working muscles highlighted
-- A male or female model, your choice
-- Body map that shows which muscles are trained, recovering or ready
-- Log sets, reps and weight in seconds; edit any day in History
-- Routines, personal records, a progress chart and a weekly goal
-- Plate calculator and rest timer
-- Works offline. No account: your logs stay on your phone
-- Export and import your data as a plain file
+Learn the movement with 3D exercise demos made for Muscle Pal. Switch cameras to see the bar path, stance and joint positions. Open Compare angles to play the available views together, and use half speed to follow the rep.
+
+**Study 45 exercises**
+
+Choose a male or female model and find lifts by name, muscle group or equipment. The animated demos highlight the working muscles. Written steps, form cues and breathing tips sit below the video.
+
+**Log your training**
+
+Mark a lift done or record your sets, reps and weight. Build routines, save favorites, time your rests and revisit your sessions in History.
+
+**See which muscles are ready**
+
+Tap the front or back body map to explore training and recovery across muscle groups. Muscle readiness and recovery times are estimates based on your log. They do not measure physiological recovery.
+
+The bundled exercise library and workout log work offline. No account is needed. Export your training history if you want to keep a backup.
+
+Muscle Pal Pro includes an ad-free experience, the Common mistakes section, more than three routines, and recovery widgets and Apple Watch summaries.
+
+Privacy Policy
+
+https://oktayshakirov.com/privacy-policy/muscle-pal.html
+
+Terms of Use (Apple Standard EULA)
+
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
+### What’s New in 1.3.0
+
+The form coach now compares all available angles in sync, with a shared half-speed control. The offline library includes 45 exercises with male and female models. The updated body map turns between front and back, and you can choose a glass accent in Profile.
+
+## App Review notes draft
+
+I am the solo developer of Muscle Pal. I designed and built the app and its exercise production pipeline, including the player that compares the cameras in sync. The demonstrations were produced in Blender for this app. I author a motion spec for each lift, render the movement on male and female 3D models from the available cameras, review equipment contact and body positions, and approve each set of renders before bundling it. The submitted build contains 45 exercises, 90 model deliveries and 250 camera loops.
+
+Since build 4, I’ve revised the welcome screen to open with an interactive exercise demonstration and made form coaching the focus of the product page. Exercise detail now plays all available views together and lets the reviewer switch to half speed. The library has grown to 45 exercises. Home opens on the interactive front and back body map, with a training streak and weekly progress below it.
+
+To try the main free feature after onboarding, tap Exercises, open Barbell Back Squat, and tap the grid icon on the left of the playback controls. All three views play in sync. Tap 1x to switch to 0.5x or tap a pane to watch that view on its own. Scroll below the video for the written How to, Cues and Breathing sections. Logging is available from the bottom of the exercise screen. No account or purchase is required for these steps.
+
+The review attachment shows the local Blender review page alongside the release app. For purchase review, open Profile and tap Upgrade to Pro on a physical device. The Terms of Use and Privacy Policy are linked from the paywall.
+
+## Release web drafts
+
+- Dedicated support with the app’s contact address, purchase and restore instructions, and backup guidance. [Support HTML draft](store-site/support/muscle-pal.html)
+- The marketing page explains the exercise pipeline and shows the original squat contact sheet and the six approved squat camera views. [How Muscle Pal is made HTML draft](store-site/muscle-pal/how-it-is-made.html)
+- Oktay publishes the two pages and verifies the final URLs before submitting. The portfolio root currently describes the project. [Public portfolio](https://oktayshakirov.com/)
 
 ## Privacy answers
 
@@ -71,24 +109,12 @@ Drafts for a build with AdMob and RevenueCat. Check them against each SDK's curr
 - **Android permissions:** INTERNET, VIBRATE, POST_NOTIFICATIONS and SCHEDULE_EXACT_ALARM (rest
   alert, both asked from the user), plus normal ones added by libraries (network state, wake lock,
   boot completed). Since 1.0.1 also `com.android.vending.BILLING`, which Play Console requires before
-  it lets you create in-app products (no billing code ships yet). `app.json` blocks SYSTEM_ALERT_WINDOW and legacy storage. `expo-notifications`
+  it lets you create in-app products. The current build uses RevenueCat for billing. `app.json` blocks SYSTEM_ALERT_WINDOW and legacy storage. `expo-notifications`
   bundles the Firebase messaging library, but no Firebase project is configured and it stays unused.
 
-## Screenshots
+## Phase 5 media
 
-Required sizes: iOS 6.9" (1320×2868, iPhone 17 Pro Max simulator) is enough for all
-iPhones; iPad 13" (2064×2752, iPad Pro 13-inch simulator) covers every iPad; the Apple Watch app
-needs its own set (one size is enough, e.g. 416×496 from an Apple Watch Series 11 46mm simulator,
-or the Ultra size). Play needs 2-8 phone shots (1080×1920 or larger, 9:16).
-
-Planned set, captured from a release build with clean demo data:
-1. Home: recovery card, week strip and body map
-2. Exercise detail: video with highlighted muscles and the angle cards
-3. Exercises grid filtered by a muscle
-4. Log sheet with sets
-5. History calendar with a day open
-6. Progress chart and records
-7. Onboarding model choice
+See the numbered Apple screenshots, preview video, and App Review attachment in the upload guide. The screenshot order follows the form-coaching flow, from the camera picker through logging and recovery. The review attachment is for App Review notes and attachments. [Apple upload guide](../assets/screenshots/Upload-guide.md) · [Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/) · [App preview specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications/)
 
 ## Release checklist
 
@@ -97,7 +123,9 @@ Planned set, captured from a release build with clean demo data:
 - [x] Unneeded Android permissions removed
 - [x] Store name: Muscle Pal
 - [x] Contact email, privacy URL
-- [ ] Screenshots from a release build: iPhone, iPad, Apple Watch, Android phone
+- [ ] Review the new Apple store assets, App Store preview and the App Review attachment
+- [ ] Publish and verify the dedicated support and marketing pages
+- [ ] Prepare updated Android store assets on the Google Play track
 - [x] iPad: layouts capped to a centred 720 pt column, all orientations (resizable windows)
 - [x] Apple Watch app on a paired iPhone 17 Pro + Apple Watch Series 11 simulator: the summary arrives on launch
   and after each log (100% -> 53%, streak, resting list)
@@ -109,7 +137,8 @@ Planned set, captured from a release build with clean demo data:
 - [ ] Performance: 60 fps grid scroll and video start on a mid-range Android phone (physical)
 - [ ] Web export of the library
 - [x] Release candidate 1.3.0, iOS build 5, Android version code 7, Wear OS version code 1000007 on `ios-distinct`
-- [ ] Verify and capture the live RevenueCat paywall on a physical iPhone
+- [x] Oktay approved the live RevenueCat paywall
+- [ ] Apply `#6BE5DB` to the dark RevenueCat paywall and `#006D69` if using a light variant
 - [x] Version 1.0.0, iOS build 1, Android versionCode 1
 - [x] Version 1.0.1, iOS build 2, Android versionCode 2: adds the BILLING permission so Play Console
   allows in-app products

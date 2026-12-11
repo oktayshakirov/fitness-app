@@ -1,18 +1,8 @@
-# Muscle Pal store listing · English (US)
+# Muscle Pal listing drafts
 
-## App Store Connect
+## App Store 1.3.0
 
-**Name**  
-Muscle Pal
-
-**Subtitle**  
-Workout Log & Muscle Recovery
-
-**Promotional text**  
-See lifts from multiple angles, log your sets, and check which muscle groups are still recovering. Start training without creating an account.
-
-**Keywords**  
-gym,strength,exercise,form,weightlifting,sets,reps,tracker,routine,rest,plate,offline,body map
+The copy for the current candidate, including the subtitle, keywords, legal URLs and reviewer notes, is in the [App Store listing draft](../../docs/STORE.md#app-store-listing-draft).
 
 ## Google Play
 
@@ -22,7 +12,7 @@ Muscle Pal
 **Short description**  
 Watch 3D exercise demos, log your sets, and track muscle recovery offline.
 
-## Full description for both stores
+## Earlier Google Play description
 
 See how a lift is done, record your sets, and see how your training adds up. Muscle Pal brings 3D exercise demonstrations, a strength training log, and a muscle recovery map together in one app. No account required.
 
@@ -41,13 +31,4 @@ Review workouts on the calendar, edit past entries, and follow personal records,
 TRAIN OFFLINE  
 The bundled exercise library and workout log work offline. Export and import a backup to keep a copy of your training history.
 
-**Append to the App Store description only**
-
-CHECK RECOVERY ON APPLE WATCH  
-See your recovery summary, streak, and estimated time remaining for resting muscles on your paired Apple Watch. Log your workouts on iPhone.
-
-## Listing details
-
-Category · Health & Fitness  
-Support contact · muscle-pal@oktayshakirov.com  
-Privacy policy · https://oktayshakirov.com/privacy-policy/muscle-pal.html
+The Google Play text above is from the earlier Android listing.

@@ -24,7 +24,7 @@ npm test
 CI (`.github/workflows/ci.yml`) runs `npm ci`, the typecheck, the unit tests and a JavaScript-only
 Android bundle (`expo export`) on every pull request and on pushes to `main`.
 
-The current release handoff and review checklist are in [CODEX_HANDOFF.md](CODEX_HANDOFF.md).
+The release handoff is in [CODEX_HANDOFF.md](CODEX_HANDOFF.md). The App Store draft and capture links are in [docs/STORE.md](docs/STORE.md).
 [docs/PLAN.md](docs/PLAN.md) records the implementation history.
 
 Development builds are used, not Expo Go. For a physical iPhone, build with Xcode signing
