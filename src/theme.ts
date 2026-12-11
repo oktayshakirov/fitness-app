@@ -1,37 +1,42 @@
 import { useSyncExternalStore } from "react";
 import { StyleSheet } from "react-native";
 
-import { colors, palettes, type Palette, type Scheme } from "./palettes";
+import { defaultAccent, type Accent } from "./accents";
+import { colors, paletteFor, palettes, type Palette, type Scheme } from "./palettes";
 
 export { colors, palettes, type Palette, type Scheme };
 
-let current: Scheme = "dark";
+let current: { scheme: Scheme; accent: Accent } = { scheme: "dark", accent: defaultAccent };
 const listeners = new Set<() => void>();
 
-/** Switches the palette. Call `notifyScheme()` after render so mounted screens repaint. */
-export function setScheme(next: Scheme) {
-  if (next === current) return false;
-  current = next;
-  Object.assign(colors, palettes[next]);
-  return true;
+/** Switches the palette before rendering. Notify mounted screens after commit. */
+export function setTheme(scheme: Scheme, accent: Accent) {
+  if (scheme === current.scheme && accent === current.accent) return;
+  current = { scheme, accent };
+  Object.assign(colors, paletteFor(scheme, accent));
 }
-export function notifyScheme() {
+export function notifyTheme() {
   listeners.forEach((l) => l());
 }
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}
+export function useTheme() {
+  return useSyncExternalStore(subscribe, () => current);
+}
 export function useScheme() {
-  return useSyncExternalStore(
-    (l) => (listeners.add(l), () => void listeners.delete(l)),
-    () => current,
-  );
+  return useTheme().scheme;
 }
 
 type Styles = Parameters<typeof StyleSheet.create>[0];
-/** StyleSheet.create for styles that use `colors`: built once per scheme, read through a proxy. */
+/** StyleSheet.create for styles that use `colors`: built once per theme, read through a proxy. */
 export function themed<S extends Styles>(make: () => S & Styles): Readonly<S> {
-  const sheets: Partial<Record<Scheme, Readonly<S>>> = {};
+  const sheets: Record<string, Readonly<S>> = {};
   return new Proxy({} as Readonly<S>, {
     get(_, key) {
-      const sheet = (sheets[current] ??= StyleSheet.create(make()));
+      const keyForTheme = `${current.scheme}:${current.accent}`;
+      const sheet = (sheets[keyForTheme] ??= StyleSheet.create(make()));
       return sheet[key as keyof S];
     },
   });

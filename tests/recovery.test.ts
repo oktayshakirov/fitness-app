@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { recovery, recoveryState } from "../src/recovery/engine";
+import { lastMuscleLog, recovery, recoveryState } from "../src/recovery/engine";
 import { readyIn } from "../src/recovery/labels";
 import type { LogEntry } from "../src/storage/types";
 const now = Date.UTC(2026, 9, 25, 12);
@@ -83,4 +83,22 @@ test("ready times read in hours under a day, then whole days", () => {
   assert.equal(readyIn(30), "ready in ~1 day");
   assert.equal(readyIn(54), "ready in ~2 days");
   assert.equal(readyIn(90), "ready in ~4 days");
+});
+
+test("last muscle log includes secondary work and finds the latest past entry outside the recovery window", () => {
+  const oldPrimary = log({ timestamp: now - 240 * hour });
+  const recentSecondary = log({
+    exerciseName: "Imported press",
+    timestamp: now - 192 * hour,
+    primary: ["shoulders"],
+    secondary: ["chest"],
+    sets: [],
+  });
+  const unrelated = log({ primary: ["quadriceps"], secondary: [] });
+  const future = log({ timestamp: now + hour });
+  const history = [recentSecondary, unrelated, future, oldPrimary];
+  assert.equal(lastMuscleLog(history, "chest", now), recentSecondary);
+  assert.equal(lastMuscleLog(history, "triceps", now), oldPrimary);
+  assert.equal(lastMuscleLog(history, "calves", now), undefined);
+  assert.equal(lastMuscleLog([future], "chest", now), undefined);
 });

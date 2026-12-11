@@ -1,7 +1,13 @@
+import { defaultAccent, isAccent, type Accent } from "../accents";
 import type { Model } from "../content/types";
 import type { RecoverySpeed } from "../recovery/engine";
 export type Units = "kg" | "lb";
 export type Appearance = "system" | "light" | "dark";
+export const appearanceChoices: { value: Appearance; title: string }[] = [
+  { value: "system", title: "Automatic" },
+  { value: "light", title: "Light" },
+  { value: "dark", title: "Dark" },
+];
 /** Rest timer lengths offered in Profile, in seconds. */
 export const restChoices = [30, 60, 90, 120, 180] as const;
 export const defaultRest = 90;
@@ -22,6 +28,7 @@ export interface Preferences {
   restAlerts: boolean;
   /** "system" follows the phone's light or dark setting. */
   appearance: Appearance;
+  accent: Accent;
 }
 export interface Settings extends Preferences {
   onboarded: boolean;
@@ -35,6 +42,7 @@ export const defaults: Settings = {
   favorites: [],
   restAlerts: false,
   appearance: "dark",
+  accent: defaultAccent,
   onboarded: false,
 };
 export function parsePreferences(value: unknown): Preferences {
@@ -62,5 +70,6 @@ export function parsePreferences(value: unknown): Preferences {
     favorites: [...new Set(favorites)].slice(0, 500),
     restAlerts: v.restAlerts === true,
     appearance: v.appearance === "system" || v.appearance === "light" ? v.appearance : defaults.appearance,
+    accent: isAccent(v.accent) ? v.accent : defaultAccent,
   };
 }

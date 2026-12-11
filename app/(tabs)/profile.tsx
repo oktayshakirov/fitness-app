@@ -10,6 +10,7 @@ import Animated, { FadeIn } from "react-native-reanimated";
 import { motion } from "../../src/components/motion";
 import { reloadAppAsync } from "expo";
 import { Screen, Heading, Group, IconCircle, Row, Segmented, SectionTitle, s } from "../../src/components/ui";
+import { AccentChoice } from "../../src/components/AccentChoice";
 import { ModelChoice } from "../../src/components/ModelChoice";
 import { Avatar } from "../../src/components/Avatar";
 import { useToast } from "../../src/components/Toast";
@@ -27,7 +28,7 @@ import {
   useEntries,
   useSettings,
 } from "../../src/storage/store";
-import { goalChoices, restChoices, type Settings as Preferences } from "../../src/storage/preferences";
+import { appearanceChoices, goalChoices, restChoices, type Settings as Preferences } from "../../src/storage/preferences";
 import { clock } from "../../src/workout/rest";
 import { askForRestAlerts, useExactRestAlerts } from "../../src/workout/restNotification";
 import { ContactSection } from "../../src/components/ContactSection";
@@ -200,17 +201,14 @@ export default function Profile() {
         </Text>
         <SectionTitle title="Appearance" />
         <Group>
-          <View style={{ padding: 16 }}>
+          <View style={{ padding: 16, gap: 16 }}>
             <Segmented
               label="Appearance"
               value={settings.appearance}
               onChange={(appearance) => save({ appearance })}
-              options={[
-                { value: "system", title: "Automatic" },
-                { value: "light", title: "Light" },
-                { value: "dark", title: "Dark" },
-              ]}
+              options={appearanceChoices}
             />
+            <AccentChoice value={settings.accent} onChange={(accent) => save({ accent })} />
           </View>
         </Group>
         <SectionTitle title="Training" />

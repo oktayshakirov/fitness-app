@@ -42,7 +42,7 @@ import { MuscleIcon } from "../../src/components/MuscleIcon";
 import { AdBanner } from "../../src/components/AdBanner";
 import { deleteEntry, logExercise, useEntries, useSettings } from "../../src/storage/store";
 import { dayKey } from "../../src/storage/calendar";
-import { colors, contentWidth, tabBarSpace, themed, useScheme } from "../../src/theme";
+import { colors, contentWidth, tabBarSpace, themed, useTheme } from "../../src/theme";
 export { ScreenError as ErrorBoundary } from "../../src/components/ErrorScreen";
 /** Quick-log "+": shrinks while held; after a log the icon pops into a check for a moment. */
 function QuickLogButton({ name, onLog }: { name: string; onLog: () => boolean }) {
@@ -112,7 +112,7 @@ function ExerciseCard({
         />
         {done && (
           <View style={styles.today}>
-            <Icon name="checkmark" size={13} color="#90F0E7" />
+            <Icon name="checkmark" size={13} color={colors.accentBrightInk} />
             {/* Always light: the badge is a dark chip on the white poster in both themes. */}
             <Text style={[s.caption, { color: "#FFFFFF" }]}>Today</Text>
           </View>
@@ -135,7 +135,7 @@ function ExerciseCard({
   );
 }
 export default function Library() {
-  const scheme = useScheme();
+  const theme = useTheme();
   const { model, favorites } = useSettings();
   const { fontScale, width } = useWindowDimensions();
   // The grid, search and strips share the centred column; an iPad-wide column fits a third card.
@@ -211,7 +211,7 @@ export default function Library() {
     [muscle, equipment, query, favoritesOnly, favoriteSet],
   );
   // FlashList re-renders cells only when this changes.
-  const cellState = useMemo(() => ({ doneToday, favoriteSet, scheme }), [doneToday, favoriteSet, scheme]);
+  const cellState = useMemo(() => ({ doneToday, favoriteSet, theme }), [doneToday, favoriteSet, theme]);
   function chooseMuscle(m: string) {
     setMuscle(m);
     router.setParams({ muscle: m });

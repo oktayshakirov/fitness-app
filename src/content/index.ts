@@ -15,7 +15,6 @@ import {
   type Exercise,
   type MediaAsset,
   type Model,
-  type Muscle,
 } from "./types";
 /** Exercise videos and posters are rendered on white (MVP request of 2026-10-26). */
 export const mediaBackground = "#FFFFFF";
@@ -31,11 +30,9 @@ export const content: ContentRepository = {
   resolve: loaded.resolve,
 };
 export const contentOrigin = loaded.origin;
-/** Muscle under a point in the active release's body view. */
+/** Muscle at or near a point in the active release's body view. */
 export const muscleAt = (view: BodyView, x: number, y: number) =>
   muscleIn(view, x, y, loaded.hits);
-export const muscleRings = (view: BodyView, muscle: Muscle) =>
-  loaded.hits[view.hitRegions.path]?.[muscle];
 export const exercises = content.release.exercises;
 export function mediaFor(exercise: Exercise, model: Model) {
   const selected =

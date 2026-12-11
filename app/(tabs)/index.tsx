@@ -15,8 +15,9 @@ import {
   Button,
   s,
 } from "../../src/components/ui";
-import Animated, { FadeIn, FadeOut, useAnimatedStyle, withTiming } from "react-native-reanimated";
-import { BodyFigure } from "../../src/components/BodyFigure";
+import Animated, { FadeIn, useAnimatedStyle, withTiming } from "react-native-reanimated";
+import { BodyMapFigure } from "../../src/components/BodyMapFigure";
+import { bodyMapTurn } from "../../src/components/bodyMapSkin";
 import { PressableScale, motion } from "../../src/components/motion";
 import { Avatar } from "../../src/components/Avatar";
 import { bodyFor, content, coverFor, exercises, label, mediaBackground } from "../../src/content";
@@ -28,9 +29,9 @@ import { useEntries, useRoutines, useSettings } from "../../src/storage/store";
 import { doneOn } from "../../src/storage/routines";
 import { suggestExercises } from "../../src/recovery/suggest";
 import { Image } from "expo-image";
-import { dayKey, streaks, weekDays } from "../../src/storage/calendar";
+import { dayKey, dayLabel, streaks, weekDays } from "../../src/storage/calendar";
 import { plural } from "../../src/storage/format";
-import { recovery } from "../../src/recovery/engine";
+import { lastMuscleLog, recovery } from "../../src/recovery/engine";
 import { readyIn, stateColors, stateNames } from "../../src/recovery/labels";
 import { colors, tabBarSpace, useScheme } from "../../src/theme";
 export { ScreenError as ErrorBoundary } from "../../src/components/ErrorScreen";
@@ -40,6 +41,15 @@ const counts = Object.fromEntries(
     exercises.filter((e) => [...e.primary, ...e.secondary].includes(m)).length,
   ]),
 ) as Record<Muscle, number>;
+function trainingDayText(timestamp: number, now: number) {
+  const date = new Date(timestamp);
+  const today = new Date(now);
+  const day = dayLabel(date, today);
+  if (day === "Today" || day === "Yesterday") return day.toLowerCase();
+  if (date.getFullYear() === today.getFullYear()) return `on ${day}`;
+  return `on ${date.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`;
+}
+
 /** Mon–Sun bars: cobalt for days with a log, outlined today. */
 function WeekStrip({ days, today }: { days: { key: string; active: boolean }[]; today: string }) {
   return (
@@ -124,6 +134,7 @@ export default function Home() {
   );
   const body = bodyFor(model);
   const figure = body?.[side];
+  const lastTraining = focused ? lastMuscleLog(entries, focused, now) : undefined;
   const tints = Object.fromEntries(
     muscleIds.filter((m) => status[m].state !== "ready").map((m) => [m, stateColors[status[m].state]]),
   );
@@ -211,21 +222,17 @@ export default function Home() {
                     Tap a muscle to see its exercises
                   </Text>
                 </Animated.View>
-                {/* Front/Back cross-fade: the old view fades out on top while the new one fades in. */}
-                <Animated.View
-                  key={side}
-                  entering={FadeIn.duration(motion.base)}
-                  exiting={FadeOut.duration(motion.fast)}
-                >
-                  <BodyFigure
-                    view={figure}
-                    tints={tints}
-                    focused={focused}
-                    onPressMuscle={select}
-                    accessibilityLabel={`${label(side)} body${focused ? `, ${label(focused)} selected` : ""}`}
-                    style={{ height: Math.min(height * 0.35, 380), marginTop: 6 }}
-                  />
-                </Animated.View>
+                <BodyMapFigure
+                  key={model}
+                  side={side}
+                  turn={bodyMapTurn(body)}
+                  view={figure}
+                  tints={tints}
+                  focused={focused}
+                  onPressMuscle={select}
+                  accessibilityLabel={`${label(side)} body${focused ? `, ${label(focused)} selected` : ""}`}
+                  style={{ height: Math.min(height * 0.35, 380), marginTop: 6 }}
+                />
                 <View style={[s.row, { justifyContent: "center", flexWrap: "wrap", gap: 12, marginTop: 6 }]}>
                   {(["trained", "recovering", "almost", "ready"] as const).map((state) => (
                     <View key={state} style={[s.row, { gap: 5 }]}>
@@ -239,31 +246,36 @@ export default function Home() {
                     <Pressable
                       accessibilityRole="button"
                       onPress={() => open(focused)}
-                      style={({ pressed }) => [
-                        s.row,
-                        {
-                          marginTop: 14,
-                          padding: 12,
-                          borderRadius: 18,
-                          backgroundColor: pressed ? colors.surface3 : colors.surface2,
-                        },
-                      ]}
+                      style={({ pressed }) => ({
+                        marginTop: 14,
+                        padding: 12,
+                        gap: 8,
+                        borderRadius: 18,
+                        backgroundColor: pressed ? colors.surface3 : colors.surface2,
+                      })}
                     >
-                      <MuscleIcon
-                        muscle={focused}
-                        size={44}
-                        ring={colors.surface2}
-                        badge={{ color: stateColors[status[focused].state] }}
-                      />
-                      <View style={{ flex: 1 }}>
-                        <Text style={s.headline}>{label(focused)}</Text>
-                        <Text style={s.footnote}>
-                          {stateNames[status[focused].state]}
-                          {status[focused].readyInHours ? ` · ${readyIn(status[focused].readyInHours)}` : ""}
-                        </Text>
+                      <View style={s.row}>
+                        <MuscleIcon
+                          muscle={focused}
+                          size={44}
+                          ring={colors.surface2}
+                          badge={{ color: stateColors[status[focused].state] }}
+                        />
+                        <View style={{ flex: 1 }}>
+                          <Text style={s.headline}>{label(focused)}</Text>
+                          <Text style={s.footnote}>
+                            {stateNames[status[focused].state]}
+                            {status[focused].readyInHours ? ` · ${readyIn(status[focused].readyInHours)}` : ""}
+                          </Text>
+                        </View>
+                        <Text style={[s.subhead, { color: colors.accentInk }]}>{counts[focused]} exercises</Text>
+                        <Icon name="chevron-forward" size={18} color={colors.accentInk} />
                       </View>
-                      <Text style={[s.subhead, { color: colors.accentInk }]}>{counts[focused]} exercises</Text>
-                      <Icon name="chevron-forward" size={18} color={colors.accentInk} />
+                      {lastTraining && (
+                        <Text style={s.footnote}>
+                          Last trained {trainingDayText(lastTraining.timestamp, now)} · {lastTraining.exerciseName}
+                        </Text>
+                      )}
                     </Pressable>
                   </Animated.View>
                 ) : null}

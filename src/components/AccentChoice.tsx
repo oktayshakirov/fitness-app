@@ -1,0 +1,51 @@
+import { View } from "react-native";
+import * as Haptics from "expo-haptics";
+import { accentChoices, accentIds, accentStyle, type Accent } from "../accents";
+import { colors, useScheme } from "../theme";
+import { AccentGlass } from "./AccentGlass";
+import { Icon } from "./Icon";
+import { PressableScale } from "./motion";
+import { Text } from "./Text";
+import { s } from "./ui";
+
+export function AccentChoice({ value, onChange }: { value: Accent; onChange: (accent: Accent) => void }) {
+  const scheme = useScheme();
+  return (
+    <View style={{ gap: 10 }}>
+      <Text style={s.headline}>Accent color</Text>
+      <View accessibilityRole="radiogroup" style={{ flexDirection: "row", flexWrap: "wrap", rowGap: 8 }}>
+        {accentIds.map((accent) => {
+          const checked = accent === value;
+          return (
+            <PressableScale
+              key={accent}
+              accessibilityLabel={accentChoices[accent].title}
+              accessibilityRole="radio"
+              accessibilityState={{ checked }}
+              onPress={() => {
+                if (checked) return;
+                void Haptics.selectionAsync();
+                onChange(accent);
+              }}
+              style={{ width: "25%", alignItems: "center", gap: 4, padding: 2 }}
+            >
+              <View style={{
+                width: 48, height: 48, borderRadius: 24, borderWidth: 2,
+                borderColor: checked ? colors.accentInk : "transparent",
+                padding: 3,
+              }}>
+                <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+                  <AccentGlass accent={accent} scheme={scheme} />
+                  {checked && <Icon name="checkmark" size={19} color={accentStyle(accent, scheme).onAccent} />}
+                </View>
+              </View>
+              <Text style={[s.caption, { color: checked ? colors.text : colors.secondary, textAlign: "center" }]}>
+                {accentChoices[accent].title}
+              </Text>
+            </PressableScale>
+          );
+        })}
+      </View>
+    </View>
+  );
+}

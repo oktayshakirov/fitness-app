@@ -6,6 +6,7 @@ import {
   parseBackup,
   serializeBackup,
 } from "../src/storage/backup";
+import { accentIds } from "../src/accents";
 import { defaults, parsePreferences } from "../src/storage/preferences";
 import { migrate } from "../src/storage/migrations";
 import type { LogEntry } from "../src/storage/types";
@@ -93,4 +94,18 @@ test("appearance defaults to dark and retains explicit choices", () => {
     assert.equal(parsePreferences({ ...defaults, appearance }).appearance, appearance);
   }
   assert.equal(parsePreferences({ ...defaults, appearance: undefined }).appearance, "dark");
+});
+
+test("accent preferences survive export and restore and default on older backups", () => {
+  for (const accent of accentIds) {
+    const backup = parseBackup(serializeBackup([], { ...defaults, accent }));
+    assert.equal(backup.preferences.accent, accent);
+    const { db, adapter } = fixture();
+    applyBackup(adapter, backup);
+    assert.equal(db.prepare("SELECT value FROM settings WHERE key='accent'").get()?.value, JSON.stringify(accent));
+    db.close();
+  }
+  const older = { ...defaults, accent: undefined };
+  assert.equal(parsePreferences(older).accent, "turquoise");
+  assert.equal(parsePreferences({ ...older, accent: "unknown" }).accent, "turquoise");
 });

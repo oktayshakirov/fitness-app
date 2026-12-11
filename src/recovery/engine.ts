@@ -38,6 +38,17 @@ export function recoveryState(fatigue: number): RecoveryState {
   if (fatigue <= 0.66) return "recovering";
   return "trained";
 }
+/** Most recent log that worked this muscle, even after its fatigue has expired. */
+export function lastMuscleLog(entries: readonly LogEntry[], muscle: Muscle, now: number) {
+  let latest: LogEntry | undefined;
+  for (const entry of entries) {
+    if (!Number.isFinite(entry.timestamp) || entry.timestamp > now) continue;
+    if (latest && latest.timestamp >= entry.timestamp) continue;
+    if (entry.primary.includes(muscle) || entry.secondary.includes(muscle)) latest = entry;
+  }
+  return latest;
+}
+
 /** Done-only is half a session; 30 total reps reaches the per-entry cap.
  * Weight is deliberately excluded: this estimate does not know relative effort.
  * Contributions decay independently, then sum to a maximum displayed fatigue of 1.

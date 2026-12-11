@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { palettes } from "../src/palettes";
+import { accentIds } from "../src/accents";
+import { paletteFor, palettes } from "../src/palettes";
 
 type RGB = [number, number, number];
 /** Parses #RRGGBB or rgba(r,g,b,a) into sRGB 0-1 and alpha. */
@@ -48,5 +49,21 @@ for (const [scheme, colors] of Object.entries(palettes)) {
     }
     assert.ok(ratio(colors.chartPast, colors.surface) >= 3, "past bars");
     assert.ok(ratio(colors.chartPastSelected, colors.surface) >= 3, "selected past bar");
+  });
+}
+
+for (const scheme of ["dark", "light"] as const) {
+  test(`${scheme}: every accent keeps readable ink and glass controls`, () => {
+    for (const accent of accentIds) {
+      const p = paletteFor(scheme, accent);
+      for (const bg of [p.bg, p.surface, p.surface2]) {
+        assert.ok(ratio(p.accentInk, bg) >= 4.5, `${accent} ink against ${bg}`);
+      }
+      for (const stop of [p.accent, ...p.glassStops]) {
+        assert.ok(ratio(p.onAccent, stop) >= 4.5, `${accent} label against ${stop}`);
+      }
+      assert.deepEqual([p.trained, p.recovering, p.almost, p.ready],
+        [palettes[scheme].trained, palettes[scheme].recovering, palettes[scheme].almost, palettes[scheme].ready]);
+    }
   });
 }

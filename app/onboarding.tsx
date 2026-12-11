@@ -15,21 +15,18 @@ import Animated, {
 } from "react-native-reanimated";
 import { motion } from "../src/components/motion";
 import { Text } from "../src/components/Text";
-import { Screen, Button, IconCircle, s, type IconName } from "../src/components/ui";
+import { Screen, Button, IconCircle, Segmented, s } from "../src/components/ui";
+import { AccentChoice } from "../src/components/AccentChoice";
+import { AccentGlass } from "../src/components/AccentGlass";
 import { ModelChoice } from "../src/components/ModelChoice";
 import { updateSettings, useSettings } from "../src/storage/store";
 import type { Model } from "../src/content/types";
-import type { Appearance, Units } from "../src/storage/preferences";
+import { appearanceChoices, type Units } from "../src/storage/preferences";
 import { colors, useScheme } from "../src/theme";
 export { ScreenError as ErrorBoundary } from "../src/components/ErrorScreen";
 const welcomeLift = exercises.find(e => e.id === "barbell_back_squat") ?? exercises[0]!;
 const steps = ["welcome", "model", "units", "appearance", "ready"] as const;
 type Step = (typeof steps)[number];
-const appearanceChoices: { value: Appearance; title: string; detail: string; icon: IconName }[] = [
-  { value: "system", title: "Automatic", detail: "Match your device's setting", icon: "phone-portrait-outline" },
-  { value: "light", title: "Light", detail: "Bright screens for daytime", icon: "sunny-outline" },
-  { value: "dark", title: "Dark", detail: "Easy on the eyes in the gym", icon: "moon-outline" },
-];
 /** Page dot that stretches into a cobalt bar for the current step. */
 function Dot({ active }: { active: boolean }) {
   // Copy the colour out first: a worklet freezes the objects it captures, and `colors` changes with the theme.
@@ -211,60 +208,18 @@ export default function Onboarding() {
             </>
           ) : step === "appearance" ? (
             <>
-              <View style={{ gap: 6 }}>
-                <Text accessibilityRole="header" style={s.large}>
-                  Appearance
-                </Text>
-                <Text style={s.subhead}>Light or dark. Change it anytime in Profile.</Text>
-              </View>
-              <View style={{ gap: 12 }}>
-                {appearanceChoices.map(({ value, title, detail, icon }) => {
-                  const selected = settings.appearance === value;
-                  return (
-                    <Pressable
-                      key={value}
-                      accessibilityRole="radio"
-                      accessibilityState={{ checked: selected }}
-                      accessibilityLabel={title}
-                      // Saved straight away so the screen switches while choosing.
-                      onPress={() => updateSettings({ appearance: value })}
-                      style={({ pressed }) => [
-                        s.row,
-                        {
-                          gap: 16,
-                          padding: 18,
-                          borderRadius: 24,
-                          borderWidth: 2,
-                          borderColor: selected ? colors.accentInk : colors.surface,
-                          backgroundColor: selected ? colors.accentDim : colors.surface,
-                          opacity: pressed ? 0.85 : 1,
-                        },
-                      ]}
-                    >
-                      <View
-                        style={{
-                          width: 56,
-                          height: 56,
-                          borderRadius: 28,
-                          alignItems: "center",
-                          justifyContent: "center",
-                          backgroundColor: selected ? colors.accent : colors.surface2,
-                        }}
-                      >
-                        <Icon name={icon} size={26} color={selected ? colors.onAccent : colors.text} />
-                      </View>
-                      <View style={{ flex: 1 }}>
-                        <Text style={s.title}>{title}</Text>
-                        <Text style={s.footnote}>{detail}</Text>
-                      </View>
-                      <Icon
-                        name={selected ? "checkmark-circle" : "ellipse-outline"}
-                        size={24}
-                        color={selected ? colors.accentInk : colors.secondary}
-                      />
-                    </Pressable>
-                  );
-                })}
+              <Text accessibilityRole="header" style={s.large}>Appearance</Text>
+              <View style={[s.card, { gap: 16 }]}>
+                <View style={{ gap: 10 }}>
+                  <Text style={s.headline}>Theme</Text>
+                  <Segmented
+                    label="Theme"
+                    value={settings.appearance}
+                    onChange={(appearance) => updateSettings({ appearance })}
+                    options={appearanceChoices}
+                  />
+                </View>
+                <AccentChoice value={settings.accent} onChange={(accent) => updateSettings({ accent })} />
               </View>
               <View style={{ flex: 1 }} />
               <Button title="Continue" arrow onPress={() => go("ready")} />
@@ -274,6 +229,7 @@ export default function Onboarding() {
               <View style={{ alignItems: "center", marginTop: 12 }}>
                 <Image
                   source={require("../assets/ui/glow.png")}
+                  tintColor={colors.accentVivid}
                   style={{ position: "absolute", width: 260, height: 260, top: -70, opacity: 0.5 }}
                 />
                 <Animated.View
@@ -287,6 +243,7 @@ export default function Onboarding() {
                     backgroundColor: colors.accent,
                   }}
                 >
+                  <AccentGlass />
                   <Icon name="checkmark" size={56} color={colors.onAccent} />
                 </Animated.View>
               </View>

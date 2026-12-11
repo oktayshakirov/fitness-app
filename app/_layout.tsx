@@ -18,7 +18,7 @@ import {
   Poppins_600SemiBold,
   Poppins_700Bold,
 } from "@expo-google-fonts/poppins";
-import { colors, notifyScheme, setScheme, type Scheme } from "../src/theme";
+import { colors, notifyTheme, setTheme, type Scheme } from "../src/theme";
 import { useContentUpdates } from "../src/content/updates";
 void SplashScreen.preventAutoHideAsync();
 export const unstable_settings = { anchor: "(tabs)" };
@@ -32,12 +32,12 @@ export default function RootLayout() {
     settings.appearance === "system" ? (system === "light" ? "light" : "dark") : settings.appearance;
   // Swap the palette before this render so the tree below paints with it; screens that did not
   // re-render with it are told after commit.
-  setScheme(scheme);
+  setTheme(scheme, settings.accent);
   useLayoutEffect(() => {
-    notifyScheme();
+    notifyTheme();
     // Root view behind sheets, the keyboard and transitions: no flash of the other colour.
     void SystemUI.setBackgroundColorAsync(colors.bg).catch(() => {});
-  }, [scheme]);
+  }, [scheme, settings.accent]);
   useEffect(() => {
     // Native parts (alerts, keyboard, switches, pickers) follow the in-app choice too.
     Appearance.setColorScheme(settings.appearance === "system" ? "unspecified" : settings.appearance);

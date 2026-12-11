@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { router, useLocalSearchParams } from "expo-router";
-import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { Text } from "../../src/components/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "../../src/components/Icon";
@@ -234,8 +234,16 @@ export default function ExerciseDetail() {
   const selected = media[view] ? view : views[0]!;
   const current = media[selected]!;
   const comparing = compare && views.length > 1;
-  const angles = comparing ? views.map(v => ({ label: viewLabels[v], media: media[v]! })) : undefined;
-  const playerWidth = comparing ? Math.min(width, contentWidth) - 32 : videoWidth;
+  const angles = comparing
+    ? [selected, ...views.filter((v) => v !== selected)].map((v) => ({
+        label: viewLabels[v],
+        media: media[v]!,
+        onPress: () => {
+          chooseView(v);
+          setCompare(false);
+        },
+      }))
+    : undefined;
   const body = bodyFor(model);
   const tints = Object.fromEntries([
     ...exercise.secondary.map((m) => [m, colors.recovering]),
@@ -277,11 +285,30 @@ export default function ExerciseDetail() {
           scrollEventThrottle={32}
           contentContainerStyle={[{ padding: 16, paddingTop: 4, gap: 16, paddingBottom: 32 }, s.column]}
         >
-          <View onLayout={e => { playerHeight.current = e.nativeEvent.layout.height; }} style={{ width: playerWidth, alignSelf: "center" }}>
+          <View onLayout={e => { playerHeight.current = e.nativeEvent.layout.height; }} style={{ width: videoWidth, alignSelf: "center" }}>
             <ExerciseVideo media={current} angles={angles} visible={visible}
               onCompare={views.length > 1 ? () => setCompare(!compare) : undefined} />
           </View>
-          {!comparing && <AnglePicker media={media} value={selected} onChange={chooseView} />}
+          {views.length > 1 && (
+            <View>
+              {/* Use the picker's measured height in both modes, including at larger text sizes. */}
+              <View
+                pointerEvents={comparing ? "none" : "auto"}
+                accessibilityElementsHidden={comparing}
+                importantForAccessibility={comparing ? "no-hide-descendants" : "auto"}
+                style={comparing && { opacity: 0 }}
+              >
+                <AnglePicker media={media} value={selected} onChange={chooseView} />
+              </View>
+              {comparing && (
+                <View style={[StyleSheet.absoluteFill, { justifyContent: "center" }]}>
+                  <Text style={[s.footnote, { textAlign: "center" }]}>
+                    Tap an angle to view it on its own
+                  </Text>
+                </View>
+              )}
+            </View>
+          )}
           <Animated.View key={exercise.id} style={{ gap: 16 }}>
             <View style={{ gap: 4, paddingHorizontal: 4 }}>
               <Text accessibilityRole="header" style={[s.large, { fontSize: 26, lineHeight: 34 }]}>

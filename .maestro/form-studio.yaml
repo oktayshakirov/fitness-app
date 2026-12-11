@@ -31,7 +31,7 @@ name: First launch and all-angle coaching
 - tapOn: Compare angles
 - assertVisible: Show single angle
 - assertNotVisible: Camera angle
-- tapOn: Slow motion
+- tapOn: Playback speed
 - takeScreenshot: lesson
 - tapOn: Pause video
 - tapOn: Log this exercise

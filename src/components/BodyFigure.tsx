@@ -1,22 +1,23 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Pressable, View, type StyleProp, type ViewStyle } from "react-native";
 import { Image } from "expo-image";
-import { fromByteArray } from "base64-js";
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
   withTiming,
 } from "react-native-reanimated";
-import { content, muscleAt, muscleRings } from "../content";
-import { muscleIds, type BodyView, type MediaAsset, type Muscle } from "../content/types";
+import { content, muscleAt } from "../content";
+import { muscleIds, type BodyView, type MediaSource, type Muscle } from "../content/types";
 import { colors } from "../theme";
 import { bodyMapSkin } from "./bodyMapSkin";
+import { bodyMapTints } from "./bodyMapTints";
+
 function Mask({
-  asset,
+  source,
   tint,
   opacity,
 }: {
-  asset: MediaAsset;
+  source: MediaSource;
   tint: string;
   opacity: number;
 }) {
@@ -30,28 +31,13 @@ function Mask({
       style={[{ position: "absolute", inset: 0 }, style]}
     >
       <Image
-        source={content.resolve(asset)}
+        source={source}
         tintColor={tint}
         contentFit="contain"
         style={{ width: "100%", height: "100%" }}
       />
     </Animated.View>
   );
-}
-// Use the same polygon rings as the tap lookup. The dark edge separates the
-// turquoise contour from light skin, and a light fill lets fabric remain visible.
-function selectionImage(rings: number[][], color: string) {
-  const path = rings
-    .filter(ring => ring.length >= 6)
-    .map(ring => {
-      const points: string[] = [];
-      for (let i = 0; i + 1 < ring.length; i += 2) points.push(`${ring[i]},${ring[i + 1]}`);
-      return `M${points.join("L")}Z`;
-    })
-    .join("");
-  if (!path) return undefined;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000"><path d="${path}" fill="none" stroke="#10282B" stroke-opacity=".72" stroke-width="9" stroke-linejoin="round"/><path d="${path}" fill="${color}" fill-opacity=".29" fill-rule="evenodd" stroke="${color}" stroke-width="4.5" stroke-linejoin="round"/></svg>`;
-  return { uri: `data:image/svg+xml;base64,${fromByteArray(Uint8Array.from(svg, char => char.charCodeAt(0)))}` };
 }
 
 /** Base render plus one tinted alpha mask per coloured muscle; taps resolve through the hit regions. */
@@ -66,47 +52,41 @@ export function BodyFigure({
   view: BodyView;
   tints: Partial<Record<Muscle, string>>;
   focused?: Muscle;
-  /** Called with the tapped muscle, or undefined for a tap outside every muscle. */
+  /** Called with the tapped muscle, or undefined when no muscle is nearby. */
   onPressMuscle?: (muscle: Muscle | undefined) => void;
   style?: StyleProp<ViewStyle>;
   accessibilityLabel: string;
 }) {
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const selectedColor = focused ? tints[focused] ?? "#6BE5DB" : undefined;
-  const selection = useMemo(() => {
-    const rings = focused ? muscleRings(view, focused) : undefined;
-    return rings && selectedColor ? selectionImage(rings, selectedColor) : undefined;
-  }, [view, focused, selectedColor]);
+  const skin = bodyMapSkin(view);
+  const layers = focused
+    ? [...muscleIds.filter((muscle) => muscle !== focused), focused]
+    : muscleIds;
+  const backgroundOpacity = focused ? 0.22 : onPressMuscle ? 0.52 : 0.64;
   const figure = (
     <View pointerEvents="none" style={{ width: "100%", height: "100%" }}>
       <Image
-        source={bodyMapSkin(view) ?? content.resolve(view.base)}
+        source={skin ?? content.resolve(view.base)}
         contentFit="contain"
         style={{ width: "100%", height: "100%" }}
       />
-      {muscleIds.map((m) => {
+      {layers.map((m) => {
         const asset = view.masks[m];
         if (!asset) return null;
+        // An alternate mask is aligned to the local render and exact anatomy mask.
+        const source = (skin !== undefined ? bodyMapTints[asset.sha256] : undefined)
+          ?? content.resolve(asset);
         const tint = tints[m];
         const isFocused = m === focused;
         return (
           <Mask
             key={m}
-            asset={asset}
-            tint={tint ?? colors.accentInk}
-            opacity={isFocused ? (selection ? 0 : 0.46) : tint ? 0.64 : 0}
+            source={source}
+            tint={tint ?? colors.accentVivid}
+            opacity={isFocused ? 0.62 : tint ? backgroundOpacity : 0}
           />
         );
       })}
-      {selection && (
-        <Image
-          key={selection.uri}
-          source={selection}
-          contentFit="contain"
-          accessible={false}
-          style={{ position: "absolute", inset: 0 }}
-        />
-      )}
     </View>
   );
   if (!onPressMuscle)
@@ -118,7 +98,7 @@ export function BodyFigure({
   return (
     <Pressable
       accessibilityLabel={accessibilityLabel}
-      accessibilityHint="Tap a muscle to select it, or outside to clear"
+      accessibilityHint="Tap on or near a muscle to select it. Tap away from the figure to clear."
       onLayout={(e) => setSize(e.nativeEvent.layout)}
       onPress={(e) => {
         // contentFit="contain": map the touch into the 800×1000 render frame.

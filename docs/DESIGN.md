@@ -1,17 +1,18 @@
 # Design — studio palette
 
 Dark is the default. Graphite surfaces and warm white text frame the camera picker and the rendered athlete.
-Turquoise marks actions, selected controls and the active floating tab. Dark mode uses a bright mint fill with deep ink. Primary buttons, selected tabs and segmented controls use a beveled turquoise gradient. Light mode uses a deep teal fill with white text. In dark mode the screen is graphite and standalone links use a lighter blue.
-Recovery uses red, orange, ochre or yellow, and green for ready.
+The selected accent marks actions, selected controls and the active floating tab. Primary buttons,
+selected tabs and segmented controls use a beveled glass gradient. Dark mode uses bright fills with
+deep ink. Light mode uses deeper fills with white text. Recovery keeps its status colors.
 
-Onboarding and Profile offer Light, Dark and Automatic. Automatic follows the device. Existing saved
-choices persist. The app icon uses the original chest emblem with mint turquoise highlights.
-The Watch variant uses a lighter blue field for the circular mask.
+Onboarding and Profile offer Light, Dark and Automatic. Automatic follows the device. Both screens
+also offer Turquoise, Lime, Red, Yellow, Orange, Purple, Pink and Ice Blue accents. Turquoise is the default.
+The choices save immediately and are included in backups. The app icon uses the original chest
+emblem with mint turquoise highlights. The Watch variant uses a lighter blue field for the circular mask.
 
-How it works: `colors` is one object whose values switch with the scheme; every screen calls
-`useScheme()` so it repaints, and style sheets that use colours are built with `themed()` (one sheet per
-scheme). Inside Reanimated worklets copy colours into local strings first: a worklet freezes the objects it
-captures, which would stop `colors` from switching.
+The shared `colors` object changes with the theme and accent. `useScheme()` subscribes screens to
+both changes, and `themed()` caches one style sheet per combination. Copy colors into local strings
+before using them in Reanimated worklets so the worklets leave the shared object mutable.
 
 ## Tokens (`src/theme.ts`)
 
@@ -49,10 +50,15 @@ The model picker and profile portraits are generated from references of the exis
 
 **Home.** The body map comes first, followed by day streak, weekly progress and routines.
 The map uses softly lit figures with natural skin tones, charcoal athletic wear and turquoise seams.
-Tapping a muscle traces its selection with a thin outline and translucent fill. The outline follows
-the touch region across exposed skin and clothing. A fatigued muscle keeps its recovery color.
-A ready muscle uses turquoise. The selection reveals a link to the matching exercises.
-Tapping it again or tapping outside the figure clears it, as does switching between Front and Back.
+Switching between Front and Back plays a short 3D turn. Muscle taps resume when it settles.
+With Reduce Motion enabled, changing sides switches views immediately.
+Tapping a muscle adds a soft, translucent fill across its anatomy. The fill is fainter where it
+crosses clothing so the selected muscle stays visible along with the fabric and seams. A fatigued
+muscle keeps its recovery color. A ready muscle uses the chosen accent. The selection reveals a link to
+the matching exercises and shows the most recent log that worked the muscle, when available.
+Taps just outside a muscle can select the nearest one. The margin around each leg muscle extends
+sideways. Tapping the selection again or tapping away from the figure clears it, as does switching
+between Front and Back.
 The Ready to train section suggests up to three exercises for fully recovered muscles.
 The muscle list shows recovery state and exercise counts, with resting muscles first.
 
@@ -68,7 +74,7 @@ quads, delts, db/bb/kb, rdl, ohp), plurals and missing spaces ("push ups"). Exer
 equipment count as Bodyweight, in the chip and on the card.
 Ad banner (free tier) docked at the bottom above the tab bar, never covering content.
 
-**Free form coaching.** The player toolbar uses icons for comparison, half speed and playback. Compare angles displays every available camera in one grid and hides the single-angle picker. Three views sit in one row. Written cues remain in the exercise guide.
+**Free form coaching.** The player toolbar puts comparison on the left and playback speed and pause on the right. The speed control displays 1x or 0.5x. Compare angles keeps the player and exercise details in place. Two views fill more of their panes by using the full movement bounds. Tall movements sit side by side and wider ones are stacked inside the same stage. With three views, the selected angle gets the larger pane and the other two stack alongside it. Tapping any pane returns to that angle on its own. Written cues remain in the exercise guide.
 
 **Exercise detail.** Video full width at the top (4:5, rounded 16), camera angle picker under
 it: one card per angle with that angle's own poster thumbnail and a plain name (Angled,

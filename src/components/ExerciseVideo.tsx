@@ -1,19 +1,26 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AppState, StyleSheet, View, useWindowDimensions } from "react-native";
+import { AppState, Pressable, StyleSheet, View, useWindowDimensions, type ViewStyle } from "react-native";
 import { useIsFocused } from "expo-router";
 import { useEvent } from "expo";
 import { useVideoPlayer, VideoView, type VideoPlayer } from "expo-video";
 import { Image } from "expo-image";
 import { content, mediaBackground } from "../content";
+import { twoAngleFraming } from "../content/compare-framing";
 import type { ExerciseView } from "../content/types";
+import { palettes } from "../palettes";
 import { colors } from "../theme";
 import { Text } from "./Text";
 import { IconButton, s } from "./ui";
+import { PressableScale } from "./motion";
 
 let slowMotion = false;
+const angleBorder = 1.5;
+type Framing = NonNullable<ReturnType<typeof twoAngleFraming>>["frames"][number];
+type Clip = { media: ExerciseView; label?: string; onPress?: () => void };
+
 interface Props {
   media: ExerciseView;
-  angles?: { label: string; media: ExerciseView }[];
+  angles?: Clip[];
   visible: boolean;
   compact?: boolean;
   title?: string;
@@ -23,10 +30,14 @@ interface Props {
 function Frame({
   media,
   label,
+  framing,
+  labelHeight,
   register,
 }: {
   media: ExerciseView;
   label?: string;
+  framing?: Framing;
+  labelHeight: number;
   register: (
     path: string,
     player: VideoPlayer | null,
@@ -48,34 +59,55 @@ function Frame({
     [media.video.path, register],
   );
 
+  const mediaStyle = framing ? { position: "absolute" as const, ...framing } : StyleSheet.absoluteFill;
   return (
     <>
-      <View style={{ flex: 1, backgroundColor: mediaBackground }}>
+      {label && framing && (
+        <View style={{ height: labelHeight, justifyContent: "center", paddingHorizontal: 10, backgroundColor: colors.surface2 }}>
+          <Text numberOfLines={1} maxFontSizeMultiplier={1.6} style={s.footnote}>{label}</Text>
+        </View>
+      )}
+      <View style={{ flex: 1, overflow: "hidden", backgroundColor: mediaBackground }}>
         <VideoView
           player={player}
           nativeControls={false}
           contentFit="contain"
           surfaceType="textureView"
-          style={StyleSheet.absoluteFill}
+          style={mediaStyle}
           onFirstFrameRender={() => setShown(true)}
         />
         {!shown && (
           <Image
             source={content.resolve(media.poster)}
-            style={StyleSheet.absoluteFill}
+            style={mediaStyle}
             contentFit="contain"
           />
         )}
       </View>
-      {label && (
-        <Text
-          style={[s.footnote, { paddingHorizontal: 8, paddingVertical: 4 }]}
-        >
+      {label && !framing && (
+        <Text numberOfLines={1} style={[s.footnote, styles.angleLabel]}>
           {label}
         </Text>
       )}
     </>
   );
+}
+
+function tilePosition(index: number, count: number, stacked?: boolean): ViewStyle {
+  if (count === 1) return StyleSheet.absoluteFill;
+  if (stacked) return { left: 0, right: 0, top: index === 0 ? 0 : "50%", height: "50%" };
+  if (count === 3)
+    return index === 0
+      ? { left: 0, top: 0, bottom: 0, width: "63%" }
+      : { left: "63%", right: 0, top: index === 1 ? 0 : "50%", height: "50%" };
+  const columns = count <= 4 ? 2 : 3;
+  const rows = Math.ceil(count / columns);
+  return {
+    left: `${100 * (index % columns) / columns}%`,
+    top: `${100 * Math.floor(index / columns) / rows}%`,
+    width: `${100 / columns}%`,
+    height: `${100 / rows}%`,
+  };
 }
 
 type Registration = { player: VideoPlayer; status: VideoPlayer["status"] };
@@ -89,8 +121,9 @@ function Playback({
   onCompare,
   retry,
 }: Props & { retry: () => void }) {
-  const { width } = useWindowDimensions();
   const focused = useIsFocused();
+  const { fontScale } = useWindowDimensions();
+  const [stage, setStage] = useState({ width: 0, height: 0 });
   const [active, setActive] = useState(AppState.currentState === "active");
   const [paused, setPaused] = useState(false);
   const [slow, setSlow] = useState(slowMotion);
@@ -113,17 +146,14 @@ function Playback({
     },
     [],
   );
-  const clips = angles?.length ? angles : [{ media, label: undefined }];
+  const clips: Clip[] = angles?.length ? angles : [{ media }];
   const count = clips.length;
+  const labelHeight = Math.max(26, Math.ceil(16 * Math.min(fontScale, 1.6)) + 8);
+  const framing = twoAngleFraming(clips.map((clip) => clip.media), stage.width, stage.height, labelHeight, angleBorder);
   const players = useMemo(() => Object.values(registrations), [registrations]);
   const error = players.some(({ status }) => status === "error");
-  const running =
-    visible &&
-    active &&
-    focused &&
-    !paused &&
-    players.length === count &&
-    players.every(({ status }) => status === "readyToPlay");
+  const ready = players.length === count && players.every(({ status }) => status === "readyToPlay");
+  const running = visible && active && focused && !paused && ready;
   useEffect(() => {
     const sub = AppState.addEventListener("change", (state) =>
       setActive(state === "active"),
@@ -132,12 +162,13 @@ function Playback({
   }, []);
   useEffect(() => {
     const [leader, ...followers] = players.map(({ player }) => player);
-    if (!running || !leader) return;
-    const rate = slow ? 0.5 : 1;
+    if (!ready || !leader) return;
     const start = leader.currentTime;
+    for (const follower of followers) follower.currentTime = start;
+    if (!running) return;
+    const rate = slow ? 0.5 : 1;
     for (const player of [leader, ...followers]) {
       player.loop = count === 1;
-      player.currentTime = start;
       player.playbackRate = rate;
       player.play();
     }
@@ -169,9 +200,8 @@ function Playback({
         }
       }
     };
-  }, [count, players, running, slow]);
+  }, [count, players, ready, running, slow]);
 
-  const columns = count === 3 ? 3 : count > 4 ? (width >= 520 ? 4 : 3) : 2;
   return (
     <View
       style={{
@@ -180,25 +210,38 @@ function Playback({
         backgroundColor: colors.surface2,
       }}
     >
-      <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-        {clips.map((clip) => (
-          <View
+      <View
+        style={{ aspectRatio: compact ? 1.65 : 0.8 }}
+        onLayout={({ nativeEvent: { layout } }) => setStage(layout)}
+      >
+        {clips.map((clip, index) => (
+          <Pressable
             key={clip.media.video.path}
-            style={{
-              width: count === 1 ? "100%" : `${100 / columns}%`,
-              aspectRatio: compact ? 1.65 : count === 1 ? 0.8 : 0.72,
-              borderWidth: count > 1 ? 1 : 0,
-              borderColor: colors.surface2,
-            }}
+            accessible={!!clip.onPress}
+            accessibilityRole={clip.onPress ? "button" : undefined}
+            accessibilityLabel={clip.onPress ? `${clip.label} view` : undefined}
+            accessibilityHint={clip.onPress ? "Show this angle on its own" : undefined}
+            disabled={!clip.onPress}
+            onPress={clip.onPress}
+            style={[
+              styles.tile,
+              tilePosition(index, count, framing?.stacked),
+              count > 1 && { borderWidth: angleBorder, borderColor: colors.surface2 },
+            ]}
           >
-            <Frame {...clip} register={register} />
-          </View>
+            <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+              <Frame
+                media={clip.media}
+                label={clip.label}
+                framing={framing?.frames[index]}
+                labelHeight={labelHeight}
+                register={register}
+              />
+            </View>
+          </Pressable>
         ))}
       </View>
       <View style={[s.row, { paddingHorizontal: 6, minHeight: 48 }]}>
-        <View style={{ flex: 1, paddingLeft: 8 }}>
-          {title && <Text style={s.headline}>{title}</Text>}
-        </View>
         {onCompare && (
           <IconButton
             plain
@@ -209,17 +252,30 @@ function Playback({
             onPress={onCompare}
           />
         )}
-        <IconButton
-          plain
-          name="speedometer-outline"
-          label="Slow motion"
-          selected={slow}
-          color={slow ? colors.accentInk : colors.text}
+        <View style={{ flex: 1, paddingLeft: 8 }}>
+          {title && <Text style={s.headline}>{title}</Text>}
+        </View>
+        <PressableScale
+          accessibilityRole="button"
+          accessibilityLabel="Playback speed"
+          accessibilityValue={{ text: slow ? "0.5x" : "1x" }}
+          accessibilityHint={slow ? "Play at normal speed" : "Play at half speed"}
+          hitSlop={4}
+          scaleTo={0.88}
+          style={[s.icon, { width: 48, backgroundColor: "transparent" }]}
           onPress={() => {
             slowMotion = !slow;
             setSlow(!slow);
           }}
-        />
+        >
+          <Text
+            numberOfLines={1}
+            maxFontSizeMultiplier={1.6}
+            style={[s.subhead, { color: slow ? colors.accentInk : colors.text, fontVariant: ["tabular-nums"] }]}
+          >
+            {slow ? "0.5x" : "1x"}
+          </Text>
+        </PressableScale>
         <IconButton
           plain
           name={error ? "refresh" : paused ? "play" : "pause"}
@@ -233,14 +289,29 @@ function Playback({
 
 export function ExerciseVideo(props: Props) {
   const [attempt, setAttempt] = useState(0);
-  const paths = props.angles?.map((angle) => angle.media.video.path) ?? [
-    props.media.video.path,
-  ];
+  // Opening the comparison keeps the current clip's player and pause state.
+  const path = props.media.video.path;
   return (
     <Playback
       {...props}
-      key={JSON.stringify([paths, attempt])}
+      key={JSON.stringify([path, attempt])}
       retry={() => setAttempt((n) => n + 1)}
     />
   );
 }
+
+const styles = StyleSheet.create({
+  tile: { position: "absolute", overflow: "hidden" },
+  angleLabel: {
+    position: "absolute",
+    top: 8,
+    left: 8,
+    maxWidth: "90%",
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 8,
+    overflow: "hidden",
+    backgroundColor: palettes.dark.surface,
+    color: palettes.dark.text,
+  },
+});

@@ -91,9 +91,9 @@ export default function TabsLayout() {
               style={[
                 StyleSheet.absoluteFill,
                 {
-                  backgroundColor: scheme === "dark" ? "rgba(22,42,45,0.48)" : "rgba(255,255,255,0.72)",
+                  backgroundColor: colors.tabGlass,
                   borderWidth: 1,
-                  borderColor: scheme === "dark" ? "rgba(160,245,239,0.24)" : "rgba(0,109,105,0.18)",
+                  borderColor: colors.tabRim,
                   borderRadius: 35,
                 },
               ]}

@@ -1,9 +1,11 @@
 import { Image } from "expo-image";
-import { View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import type { IconName } from "./ui";
 import { Icon } from "./Icon";
 import type { Muscle } from "../content/types";
-import { colors } from "../theme";
+import { defaultAccent } from "../accents";
+import { colors, useTheme } from "../theme";
+import { muscleAccentMasks } from "./muscleAccentMasks";
 
 /** Generated from assets/ui/muscle-groups by scripts/make_brand_assets.swift. */
 const muscleIcons: Record<Muscle, number> = {
@@ -40,6 +42,7 @@ export function MuscleIcon({
   /** Colour behind the badge, so it stands off the artwork. */
   ring?: string;
 }) {
+  const { accent } = useTheme();
   const badgeSize = badge?.icon ? Math.round(size * 0.36) : Math.round(size * 0.3);
   return (
     <View style={{ width: size, height: size }}>
@@ -49,6 +52,15 @@ export function MuscleIcon({
         accessible={false}
         style={{ width: size, height: size }}
       />
+      {accent !== defaultAccent && (
+        <Image
+          source={muscleAccentMasks[muscle]}
+          tintColor={colors.accentVivid}
+          contentFit="contain"
+          accessible={false}
+          style={StyleSheet.absoluteFill}
+        />
+      )}
       {badge && (
         <View
           style={{
