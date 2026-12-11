@@ -101,7 +101,7 @@ struct RecoveryComplication: Widget {
     StaticConfiguration(kind: "MusclePalRecoveryWatch", provider: Provider()) { entry in
       ComplicationView(entry: entry).containerBackground(.clear, for: .widget)
     }
-    .configurationDisplayName("Muscle recovery")
+    .configurationDisplayName("Muscle Pal Recovery")
     .description("How recovered you are and which muscles are still resting.")
     .supportedFamilies([.accessoryCircular, .accessoryCorner, .accessoryInline, .accessoryRectangular])
   }

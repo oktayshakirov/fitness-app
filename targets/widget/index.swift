@@ -123,7 +123,7 @@ struct RecoveryWidget: Widget {
         RecoveryView(entry: entry).padding().background(background)
       }
     }
-    .configurationDisplayName("Muscle recovery")
+    .configurationDisplayName("Muscle Pal Recovery")
     .description("How recovered you are and which muscles are still resting.")
     .supportedFamilies([.systemSmall, .systemMedium])
   }

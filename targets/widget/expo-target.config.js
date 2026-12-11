@@ -1,6 +1,7 @@
 /** @type {import('@bacons/apple-targets').Config} */
 module.exports = {
   type: "widget",
+  displayName: "Muscle Pal",
   icon: "../../assets/brand/icon.png",
   deploymentTarget: "16.4",
   colors: {

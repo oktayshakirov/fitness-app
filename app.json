@@ -2,7 +2,7 @@
   "expo": {
     "name": "Muscle Pal",
     "slug": "fitness-app",
-    "version": "1.1.0",
+    "version": "1.3.0",
     "scheme": "fitness",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
@@ -22,7 +22,7 @@
           "group.com.shadev.musclepal"
         ]
       },
-      "buildNumber": "4"
+      "buildNumber": "5"
     },
     "android": {
       "package": "com.shadev.musclepal",
@@ -40,8 +40,8 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "com.android.vending.BILLING"
       ],
-      "version": "1.2.0",
-      "versionCode": 6,
+      "version": "1.3.0",
+      "versionCode": 7,
       "icon": "./assets/brand/icon-android.png"
     },
     "plugins": [
@@ -166,7 +166,7 @@
               "updatePeriodMillis": 1800000,
               "minHeight": "110dp",
               "name": "MusclePalRecovery",
-              "label": "Muscle recovery",
+              "label": "Muscle Pal Recovery",
               "minWidth": "110dp",
               "targetCellWidth": 2,
               "description": "How recovered you are and which muscles are resting."
@@ -178,7 +178,7 @@
               "updatePeriodMillis": 1800000,
               "minHeight": "110dp",
               "name": "MusclePalRecoveryWide",
-              "label": "Muscle recovery (wide)",
+              "label": "Muscle Pal Recovery (Wide)",
               "minWidth": "250dp",
               "targetCellWidth": 4,
               "description": "How recovered you are and which muscles are resting."
@@ -186,6 +186,7 @@
           ]
         }
       ],
+      "./plugins/withReleaseVersion",
       "./plugins/withWearApp"
     ],
     "experiments": {

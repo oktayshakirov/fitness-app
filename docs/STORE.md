@@ -1,11 +1,10 @@
 # Store listing and release checklist (M8)
 
-Drafts for App Store Connect and Google Play. Nothing here has been submitted; no store
-accounts or listings exist yet (MVP rule: no accounts or submissions without Oktay's go-ahead).
+Release notes and drafts for App Store Connect and Google Play. Oktay owns the store and RevenueCat actions.
 
 The offline library includes 45 exercises with male and female models. The welcome screen plays a 3D loop with a live camera picker. The free guide includes synchronized camera comparison and half-speed playback.
 
-## Decisions Oktay still has to make
+## Store configuration
 
 - **Store name: Muscle Pal** (chosen 2026-11-09). On 2026-11-07 no app with this name was on the
   App Store (US, DE) or Google Play. Risk: musclepal.app was registered in March 2026 and shows
@@ -18,9 +17,22 @@ The offline library includes 45 exercises with male and female models. The welco
 - **Contact email:** muscle-pal@oktayshakirov.com.
 - **Privacy page:** https://oktayshakirov.com/privacy-policy/muscle-pal.html, in the portfolio repo
   with the other apps. Update it before any version with ads or purchases ships.
-- **Icon:** a mid-squat frame from the Blender pipeline with an orbit ring on cobalt. `swift scripts/make_brand_assets.swift`
-  builds the app icon, Android layers, splash and favicon from it.
+- **Icon** The original chest emblem with turquoise highlights. `swift scripts/make_brand_assets.swift`
+  builds the phone icon, Android layers, splash and favicon.
 - **Pricing:** free with ads; Muscle Pal Pro at €2.99/month or €29.99 lifetime, matching Drone Pal. Set in App Store Connect and Play Console; the RevenueCat paywall reads them.
+
+## Phase 4 release candidate
+
+- Set the App Store Connect version record to **1.3.0** and select **build 5** after it is uploaded. The bundle identifier is `com.shadev.musclepal`.
+- The Android phone build on `ios-distinct` uses version **1.3.0** and version code **7**. The Wear OS companion uses version code **1000007**.
+- Local production exports include **45 exercises and 250 camera loops** on both platforms. The brand exploration and archived store screenshots are outside the app bundles.
+- The app and its Apple Watch companion display **Muscle Pal**. The widget and complication names use **Muscle Pal Recovery**.
+
+### Live RevenueCat check before submission
+
+- Open **Profile → Upgrade to Pro** on a physical iPhone using the release build. Verify the live monthly and lifetime prices. The actual billed amount should be the largest price for each choice. If an introductory trial is offered, the smaller trial line should show its duration and when the full charge begins. [Apple subscription guidance](https://developer.apple.com/app-store/subscriptions/)
+- Tap **Terms of Use** and **Privacy Policy** on the paywall. Both intended destinations responded with HTTP 200 on December 11. The physical-device check covers the buttons themselves. [Apple Standard EULA](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) · [Muscle Pal privacy policy](https://oktayshakirov.com/privacy-policy/muscle-pal.html)
+- The current `default` offering is rendered by RevenueCat. If the live layout needs changes, update the price hierarchy or URLs in the published paywall. Use the store-supplied price for the selected package, including the full one-time amount for Lifetime. [RevenueCat price variables](https://www.revenuecat.com/docs/tools/paywalls/creating-paywalls/variables) · [RevenueCat preview guide](https://www.revenuecat.com/docs/tools/paywalls/testing-paywalls)
 
 ## Listing copy (draft)
 
@@ -96,12 +108,14 @@ Planned set, captured from a release build with clean demo data:
 - [ ] Accessibility by ear: VoiceOver/TalkBack walk-through; accessibility text sizes (AX1-AX5)
 - [ ] Performance: 60 fps grid scroll and video start on a mid-range Android phone (physical)
 - [ ] Web export of the library
+- [x] Release candidate 1.3.0, iOS build 5, Android version code 7, Wear OS version code 1000007 on `ios-distinct`
+- [ ] Verify and capture the live RevenueCat paywall on a physical iPhone
 - [x] Version 1.0.0, iOS build 1, Android versionCode 1
 - [x] Version 1.0.1, iOS build 2, Android versionCode 2: adds the BILLING permission so Play Console
   allows in-app products
 - [ ] Uploaded to Google Play and App Store Connect (Oktay, from 2026-11-10)
 
-## Wear OS release (Android 1.2.0)
+## Earlier Wear OS release (Android 1.2.0)
 
 - [ ] Add the Wear OS form factor and release track in the existing Play app (Oktay, in progress 2026-11-18).
 - [ ] Capture actual Wear screenshots in `assets/screenshots/Android/Wear` after
@@ -116,8 +130,8 @@ Planned set, captured from a release build with clean demo data:
 - [ ] Upload the phone and watch AABs to their appropriate tracks; Oktay handles Play (in progress 2026-11-18).
 
 `targets/wear/build.gradle` reads `app.json`: versionName uses `expo.android.version`
-(or `expo.version`); watch versionCode is **1,000,000 + phone versionCode**. For this
-release: phone 6, watch 1000006, both versionName 1.2.0. Version codes must be unique
+(or `expo.version`); watch versionCode is **1,000,000 + phone versionCode**. For that earlier
+release, the phone used code 6 and the watch used code 1000006, both version 1.2.0. Version codes must be unique
 and exceed any already uploaded for the corresponding delivery track.
 
 `./gradlew :wear:bundleRelease` verifies bundle generation but leaves it unsigned;

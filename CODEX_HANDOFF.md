@@ -1,6 +1,47 @@
 # Muscle Pal review handoff
 
-## Body map materials
+## Phase 4 — Binary and project hygiene
+
+The release candidate is **1.3.0** on `ios-distinct`. Set the App Store Connect version record to
+**1.3.0** and attach **iOS build 5** after upload. The Android phone uses code **7** and the Wear OS
+companion uses code **1000007**. The versions are explicit in `app.json` and the generated native
+projects. `withReleaseVersion` keeps the Xcode app target in sync with its Info.plist on future
+prebuilds. EAS uses the local version values.
+
+The phone and Watch app display **Muscle Pal**. The phone widgets, Apple Watch complication and
+Wear surfaces use **Muscle Pal Recovery**. The prior approved UI is recorded in `1d4f3e6`. It includes
+the soft muscle highlights, animated body map, synced comparison and eight glass accents. The
+onboarding and Profile retain the owner-approved generated portraits. Exercise and body-map media
+come from the Blender pipeline.
+
+Removed the superseded still-camera component, its stills, the unused model placeholders and two
+unused splash variants. Removed Prettier and redundant direct Expo dependencies. Expo Router still
+provides `expo-glass-effect` and `expo-status-bar`. The iOS and Android production asset maps contain
+respectively 719 and 723 asset entries, with **250 camera loops for 45 exercises** on each. They exclude
+`assets/screenshots` and `assets/brand/muscle-pal-exploration`.
+
+### Release verification
+
+- TypeScript and all 94 tests passed. The iOS Release simulator build, Android arm64 release APK and Wear OS release bundle built successfully.
+- The signed-off exercise video hashes matched all 250 packaged loops in both phone builds. The native package audit also excluded both asset archives. All four iOS bundles report **1.3.0 (5)**. The Android phone APK reports **1.3.0 (7)** and the Wear OS bundle reports **1.3.0 (1000007)**.
+- The iPhone simulator verified onboarding, the offline library, camera comparison, half speed, logging, saved appearance and the displayed version. The purchase entry showed the unavailable alert. [Comparison](docs/reviews/phase-4/ios-comparison.png) · [Version](docs/reviews/phase-4/ios-version.png) · [Purchase alert](docs/reviews/phase-4/ios-purchase-fallback.png)
+- The Android emulator verified fresh onboarding, the Ice Blue option, the offline library, and three-camera comparison at half speed, plus the app version in Profile. [Comparison](docs/reviews/phase-4/android-comparison.png) · [Version](docs/reviews/phase-4/android-version.png)
+
+### Live paywall review remains open
+
+The app presents the RevenueCat `default` offering. The paired iPhone was locked when checked.
+The Release simulator takes the app’s purchase-unavailable path. The destination URLs for Muscle Pal’s
+Privacy Policy and the Apple Standard EULA both returned HTTP 200. This confirms the public pages
+are available. The live prices, trial styling and paywall button destinations need a physical-device
+check. If any of those differ from the checklist, make the correction in the published RevenueCat
+paywall. [Phase 4 store checklist](docs/STORE.md#live-revenuecat-check-before-submission)
+
+### Review gate
+
+Review the 1.3.0 candidate and complete the live paywall check before preparing the store artwork
+and listing in Phase 5.
+
+## Earlier body map materials (historical)
 
 Home and the exercise guide use four new front and back body-map renders. Lighter skin tones, soft studio lighting and turquoise details bring the figures closer to the banner athletes. The versions are keyed to the approved base and hit-map hashes. Other content releases fall back to their own base images if either hash differs. Selection uses a thin contour and translucent fill drawn from the actual tap regions so clothing remains visible. Ready muscles use turquoise and fatigued muscles retain their recovery color. iPhone 17e verification covered abs and glutes selection, switching views, and tapping outside to clear.
 

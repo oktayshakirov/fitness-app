@@ -205,12 +205,9 @@ func fitInCircle(_ img: CGImage) -> CGImage {
 write(resized(appIcon, to: 1024), "\(brand)/icon.png")
 write(resized(appIcon, to: 196), "\(brand)/favicon.png")
 let darkSplash = splashImage(nameColor: paleMint)
-let lightSplash = splashImage(nameColor: turquoise)
 write(makeBanner(), "\(brand)/banner.png")
 write(darkSplash, "\(brand)/splash.png")
-write(lightSplash, "\(brand)/splash-light.png")
 write(fitInCircle(darkSplash), "\(brand)/splash-android.png")
-write(fitInCircle(lightSplash), "\(brand)/splash-android-light.png")
 write(fitted(mark, size: 256, padding: 0.02), "\(brand)/logo.png")
 
 // Android adaptive icon: the launcher can mask down to a circle of 66/108 of the canvas, so the
