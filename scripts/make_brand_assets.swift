@@ -2,7 +2,7 @@
 //   assets/brand/dumbbell-grip.png and src/accent-colors.json -> launcher icons and alternate accents
 //   The original turquoise mark also supplies the favicon, notification icon, and banner mark.
 //   assets/brand/chest-identity/ -> splash and in-app logo
-//   assets/brand/banner-athletes.png -> banner portraits
+//   assets/brand/banner-athletes.png -> banner portraits and Google Play feature graphic
 //   assets/ui/muscle-groups/      -> assets/ui/muscles/<muscle>.png, trimmed and small for the UI
 // Run from the repo root: swift scripts/make_brand_assets.swift
 import CoreGraphics
@@ -148,6 +148,76 @@ func splashImage(nameColor: CGColor) -> CGImage {
   return c.makeImage()!
 }
 
+/// Adds a translucent glass panel that borrows its tint from the banner lighting.
+func drawBannerGlass(in context: CGContext) {
+  let panel = CGRect(x: 100, y: 205, width: 684, height: 589)
+  let shape = CGPath(roundedRect: panel, cornerWidth: 42, cornerHeight: 42, transform: nil)
+
+  context.saveGState()
+  context.setShadow(offset: CGSize(width: 0, height: -12), blur: 24, color: CGColor(gray: 0, alpha: 0.22))
+  context.addPath(shape)
+  context.setFillColor(CGColor(gray: 0, alpha: 0.05))
+  context.fillPath()
+  context.restoreGState()
+
+  context.saveGState()
+  context.addPath(shape)
+  context.clip()
+  let tint = CGGradient(colorsSpace: sRGB, colors: [
+    CGColor(srgbRed: 0.66, green: 0.91, blue: 0.90, alpha: 0.085),
+    CGColor(srgbRed: 0.22, green: 0.46, blue: 0.47, alpha: 0.026),
+    CGColor(srgbRed: 0.16, green: 0.28, blue: 0.32, alpha: 0.065),
+  ] as CFArray, locations: [0, 0.48, 1])!
+  context.drawLinearGradient(tint, start: CGPoint(x: 118, y: 810), end: CGPoint(x: 744, y: 205), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+
+  // A soft diagonal reflection picks up the lighting already in the studio scene.
+  let reflected = CGMutablePath()
+  reflected.move(to: CGPoint(x: 100, y: 810))
+  reflected.addLine(to: CGPoint(x: 532, y: 810))
+  reflected.addLine(to: CGPoint(x: 128, y: 426))
+  reflected.addLine(to: CGPoint(x: 89, y: 426))
+  reflected.closeSubpath()
+  context.saveGState()
+  context.addPath(reflected)
+  context.clip()
+  let sheen = CGGradient(colorsSpace: sRGB, colors: [
+    CGColor(srgbRed: 0.84, green: 1, blue: 0.99, alpha: 0.098),
+    CGColor(srgbRed: 0.84, green: 1, blue: 0.99, alpha: 0),
+  ] as CFArray, locations: [0, 1])!
+  context.drawLinearGradient(sheen, start: CGPoint(x: 140, y: 785), end: CGPoint(x: 165, y: 493), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+  context.restoreGState()
+  context.restoreGState()
+
+  // Catch a second, softer refraction just inside the polished edge.
+  context.saveGState()
+  let inset = CGPath(roundedRect: panel.insetBy(dx: 4.5, dy: 4.5), cornerWidth: 37.5, cornerHeight: 37.5, transform: nil)
+  context.addPath(inset)
+  context.setLineWidth(7)
+  context.replacePathWithStrokedPath()
+  context.clip()
+  let refraction = CGGradient(colorsSpace: sRGB, colors: [
+    CGColor(srgbRed: 0.72, green: 1, blue: 0.97, alpha: 0.19),
+    CGColor(srgbRed: 0.52, green: 0.81, blue: 0.83, alpha: 0.025),
+    CGColor(srgbRed: 0.55, green: 0.97, blue: 0.90, alpha: 0.17),
+  ] as CFArray, locations: [0, 0.43, 1])!
+  context.drawLinearGradient(refraction, start: CGPoint(x: 137, y: 794), end: CGPoint(x: 748, y: 206), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+  context.restoreGState()
+
+  // Use a continuous, shaded rim with brighter reflections near opposite corners.
+  context.saveGState()
+  context.addPath(shape)
+  context.setLineWidth(2.1)
+  context.replacePathWithStrokedPath()
+  context.clip()
+  let rim = CGGradient(colorsSpace: sRGB, colors: [
+    CGColor(srgbRed: 0.82, green: 1, blue: 0.98, alpha: 0.81),
+    CGColor(srgbRed: 0.53, green: 0.88, blue: 0.86, alpha: 0.17),
+    CGColor(srgbRed: 0.48, green: 0.87, blue: 0.83, alpha: 0.49),
+  ] as CFArray, locations: [0, 0.56, 1])!
+  context.drawLinearGradient(rim, start: CGPoint(x: 192, y: 794), end: CGPoint(x: 690, y: 217), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+  context.restoreGState()
+}
+
 /// The banner pairs the approved athlete identities in the original angled composition.
 func makeBanner() -> CGImage {
   let c = canvas(1774, 887, opaque: true)
@@ -168,6 +238,7 @@ func makeBanner() -> CGImage {
   c.closePath()
   c.fillPath()
 
+  drawBannerGlass(in: c)
   c.draw(load("\(brand)/banner-athletes.png"), in: CGRect(x: 793, y: -35, width: 895, height: 895))
   let area = artBounds(launcherMark)
   let width: CGFloat = 360
@@ -185,7 +256,8 @@ func makeBanner() -> CGImage {
   c.textPosition = CGPoint(x: centre - textWidth / 2, y: 323)
   CTLineDraw(line, c)
   c.setFillColor(CGColor(srgbRed: 107/255, green: 229/255, blue: 219/255, alpha: 1))
-  c.fill(CGRect(x: centre - 175, y: 265, width: 350, height: 6))
+  c.addPath(CGPath(roundedRect: CGRect(x: centre - 137, y: 265, width: 274, height: 5), cornerWidth: 2.5, cornerHeight: 2.5, transform: nil))
+  c.fillPath()
   return c.makeImage()!
 }
 
@@ -214,7 +286,12 @@ func fitInCircle(_ image: CGImage) -> CGImage {
 write(resized(appIcon, to: 1024), "\(brand)/icon.png")
 write(resized(appIcon, to: 196), "\(brand)/favicon.png")
 let darkSplash = splashImage(nameColor: paleMint)
-write(makeBanner(), "\(brand)/banner.png")
+let banner = makeBanner()
+write(banner, "\(brand)/banner.png")
+let feature = canvas(1024, 500, opaque: true)
+let featureHeight = 1024 * CGFloat(banner.height) / CGFloat(banner.width)
+feature.draw(banner, in: CGRect(x: 0, y: (500 - featureHeight) / 2, width: 1024, height: featureHeight))
+write(feature.makeImage()!, "assets/screenshots/Google-Play/Feature-graphic.png")
 write(darkSplash, "\(brand)/splash.png")
 write(fitInCircle(darkSplash), "\(brand)/splash-android.png")
 write(fitted(mark, size: 256, padding: 0.02), "\(brand)/logo.png")

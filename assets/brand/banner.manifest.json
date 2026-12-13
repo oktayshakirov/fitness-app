@@ -4,6 +4,8 @@
   "width": 1774,
   "height": 887,
   "accent": "#6BE5DB",
+  "lockup": "Dumbbell grip and Muscle Pal wordmark inside a transparent glass panel",
+  "googlePlayFeatureGraphic": "assets/screenshots/Google-Play/Feature-graphic.png",
   "references": [
     "assets/ui/models/male-body.png",
     "assets/ui/models/female-body.png",

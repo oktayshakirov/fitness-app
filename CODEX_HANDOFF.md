@@ -54,7 +54,7 @@ Home and the exercise guide use four new front and back body-map renders. Lighte
 
 ## Banner and icon refresh
 
-The banner uses an angled portrait of the approved athletes, with the male athlete behind the female athlete as in the original composition. The turquoise dumbbell grip appears above the banner wordmark and in the launcher and companion icons. The chest emblem remains on the splash and in-app logo.
+The banner uses an angled portrait of the approved athletes, with the male athlete behind the female athlete as in the original composition. The turquoise dumbbell grip and wordmark sit inside a transparent glass panel. The same banner supplies the Google Play feature graphic and the artwork shared by the portfolio project and privacy page. The dumbbell grip also appears in the launcher and companion icons. The chest emblem remains on the splash and in-app logo.
 
 ## Glass and portrait revisions
 
