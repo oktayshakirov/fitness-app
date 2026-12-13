@@ -20,6 +20,7 @@ import {
 } from "@expo-google-fonts/poppins";
 import { colors, notifyTheme, setTheme, type Scheme } from "../src/theme";
 import { useContentUpdates } from "../src/content/updates";
+import { useLauncherIcon } from "../src/launcher-icon";
 void SplashScreen.preventAutoHideAsync();
 export const unstable_settings = { anchor: "(tabs)" };
 export { RootError as ErrorBoundary } from "../src/components/ErrorScreen";
@@ -52,6 +53,7 @@ export default function RootLayout() {
     Poppins_700Bold,
   });
   const ready = fontsLoaded || !!fontError;
+  useLauncherIcon(ready && settings.onboarded ? settings.accent : undefined);
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
   }, [ready]);

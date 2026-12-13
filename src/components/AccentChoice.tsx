@@ -1,5 +1,6 @@
 import { View } from "react-native";
 import * as Haptics from "expo-haptics";
+import { Image, type ImageSource } from "expo-image";
 import { accentChoices, accentIds, accentStyle, type Accent } from "../accents";
 import { colors, useScheme } from "../theme";
 import { AccentGlass } from "./AccentGlass";
@@ -7,6 +8,17 @@ import { Icon } from "./Icon";
 import { PressableScale } from "./motion";
 import { Text } from "./Text";
 import { s } from "./ui";
+
+const iconPreviews = {
+  turquoise: require("../../assets/brand/icon.png"),
+  lime: require("../../assets/brand/accent-icons/lime.png"),
+  red: require("../../assets/brand/accent-icons/red.png"),
+  yellow: require("../../assets/brand/accent-icons/yellow.png"),
+  orange: require("../../assets/brand/accent-icons/orange.png"),
+  purple: require("../../assets/brand/accent-icons/purple.png"),
+  pink: require("../../assets/brand/accent-icons/pink.png"),
+  iceBlue: require("../../assets/brand/accent-icons/iceBlue.png"),
+} satisfies Record<Accent, ImageSource>;
 
 export function AccentChoice({ value, onChange }: { value: Accent; onChange: (accent: Accent) => void }) {
   const scheme = useScheme();
@@ -45,6 +57,21 @@ export function AccentChoice({ value, onChange }: { value: Accent; onChange: (ac
             </PressableScale>
           );
         })}
+      </View>
+      <View
+        accessible
+        accessibilityLabel={`App icon preview, ${accentChoices[value].title}`}
+        style={[s.row, { gap: 12, padding: 8, borderRadius: 16, backgroundColor: colors.surface2 }]}
+      >
+        <Image
+          source={iconPreviews[value]}
+          accessible={false}
+          style={{ width: 52, height: 52, borderRadius: 12 }}
+        />
+        <View style={{ flex: 1 }}>
+          <Text style={s.subhead}>App icon</Text>
+          <Text style={s.caption}>{accentChoices[value].title}</Text>
+        </View>
       </View>
     </View>
   );

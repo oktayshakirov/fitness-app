@@ -54,7 +54,7 @@ Home and the exercise guide use four new front and back body-map renders. Lighte
 
 ## Banner and icon refresh
 
-The banner uses an angled portrait of the approved athletes, with the male athlete behind the female athlete as in the original composition. The original chest emblem returns in turquoise across the app, launcher, splash, favicon, notifications and companion icon sources.
+The banner uses an angled portrait of the approved athletes, with the male athlete behind the female athlete as in the original composition. The turquoise dumbbell grip appears above the banner wordmark and in the launcher and companion icons. The chest emblem remains on the splash and in-app logo.
 
 ## Glass and portrait revisions
 

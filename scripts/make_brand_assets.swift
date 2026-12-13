@@ -1,5 +1,8 @@
 // Builds every shipped brand and muscle image from the source artwork:
-//   assets/brand/chest-identity/ and banner-athletes.png -> app icon, Android adaptive layers, splash, favicon, logo
+//   assets/brand/dumbbell-grip.png and src/accent-colors.json -> launcher icons and alternate accents
+//   The original turquoise mark also supplies the favicon, notification icon, and banner mark.
+//   assets/brand/chest-identity/ -> splash and in-app logo
+//   assets/brand/banner-athletes.png -> banner portraits
 //   assets/ui/muscle-groups/      -> assets/ui/muscles/<muscle>.png, trimmed and small for the UI
 // Run from the repo root: swift scripts/make_brand_assets.swift
 import CoreGraphics
@@ -100,17 +103,19 @@ for name in ["logo-mark", "logo-gradient", "logo-wordmark"] {
   let path = "\(identity)/\(name).png"
   write(turquoiseHighlights(load(path)), path)
 }
+let launcherMark = load("\(brand)/dumbbell-grip.png")
 let graphite = CGColor(srgbRed: 22/255, green: 24/255, blue: 29/255, alpha: 1)
-func icon(background: CGColor) -> CGImage {
+func icon(_ image: CGImage, background: CGColor, padding: CGFloat) -> CGImage {
   let c = canvas(1024, 1024, opaque: true)
   let rect = CGRect(x: 0, y: 0, width: 1024, height: 1024)
   c.setFillColor(background)
   c.fill(rect)
-  c.draw(mark, in: rect)
+  c.draw(fitted(image, size: 1024, padding: padding), in: rect)
   return c.makeImage()!
 }
-let appIcon = icon(background: graphite)
-let watchIcon = icon(background: CGColor(srgbRed: 61/255, green: 92/255, blue: 94/255, alpha: 1))
+let appIcon = icon(launcherMark, background: graphite, padding: 0.11)
+let watchBackground = CGColor(srgbRed: 61/255, green: 92/255, blue: 94/255, alpha: 1)
+let watchIcon = icon(launcherMark, background: watchBackground, padding: 0.15)
 write(watchIcon, "\(brand)/watch-icon.png")
 write(watchIcon, "targets/watch/Assets.xcassets/AppIcon.appiconset/App-Icon-1024x1024@1x.png")
 let widgetIcons = "targets/widget/Assets.xcassets/AppIcon.appiconset"
@@ -164,11 +169,11 @@ func makeBanner() -> CGImage {
   c.fillPath()
 
   c.draw(load("\(brand)/banner-athletes.png"), in: CGRect(x: 793, y: -35, width: 895, height: 895))
-  let area = artBounds(mark)
-  let height: CGFloat = 294
-  let width = area.width * height / area.height
+  let area = artBounds(launcherMark)
+  let width: CGFloat = 360
+  let height = area.height * width / area.width
   let centre: CGFloat = 442
-  c.draw(mark.cropping(to: area)!, in: CGRect(x: centre - width / 2, y: 448, width: width, height: height))
+  c.draw(launcherMark.cropping(to: area)!, in: CGRect(x: centre - width / 2, y: 595 - height / 2, width: width, height: height))
 
   let attributes: [CFString: Any] = [
     kCTFontAttributeName: CTFontCreateWithName("Poppins-Bold" as CFString, 102, nil),
@@ -184,21 +189,25 @@ func makeBanner() -> CGImage {
   return c.makeImage()!
 }
 
-/// Android 12+ shows the splash icon through a circle two thirds of its size: shrink the whole
-/// logo-and-name block until its farthest pixel sits inside that circle.
-func fitInCircle(_ img: CGImage) -> CGImage {
-  let size = img.width
-  let box = artBounds(img)
-  let data = pixels(img)
-  var reach: CGFloat = 1
+/// The farthest visible pixel from the art's center, used for circular masks.
+func visibleRadius(_ image: CGImage, box: CGRect) -> CGFloat {
+  let data = pixels(image)
+  var radius: CGFloat = 1
   for y in Int(box.minY)..<Int(box.maxY) {
-    for x in Int(box.minX)..<Int(box.maxX) where data[(y * size + x) * 4 + 3] > 40 {
-      reach = max(reach, hypot(CGFloat(x) - box.midX, CGFloat(y) - box.midY))
+    for x in Int(box.minX)..<Int(box.maxX) where data[(y * image.width + x) * 4 + 3] > 40 {
+      radius = max(radius, hypot(CGFloat(x) - box.midX, CGFloat(y) - box.midY))
     }
   }
+  return radius
+}
+
+/// Android 12+ shows the splash icon through a circle two thirds of its size.
+func fitInCircle(_ image: CGImage) -> CGImage {
+  let size = image.width
+  let box = artBounds(image)
   let radius = CGFloat(size) / 3 * 0.94
   let c = canvas(size, size)
-  centred(img, box: box, scale: radius / reach, in: c, size: size)
+  centred(image, box: box, scale: radius / visibleRadius(image, box: box), in: c, size: size)
   return c.makeImage()!
 }
 
@@ -210,29 +219,65 @@ write(darkSplash, "\(brand)/splash.png")
 write(fitInCircle(darkSplash), "\(brand)/splash-android.png")
 write(fitted(mark, size: 256, padding: 0.02), "\(brand)/logo.png")
 
-// Android adaptive icon: the launcher can mask down to a circle of 66/108 of the canvas, so the
-// farthest visible pixel from the art's centre has to stay inside that circle.
-let box = artBounds(mark)
-let data = pixels(mark)
-var reach: CGFloat = 0
-for y in Int(box.minY)...Int(box.maxY - 1) {
-  for x in Int(box.minX)...Int(box.maxX - 1) where data[(y * mark.width + x) * 4 + 3] > 40 {
-    reach = max(reach, hypot(CGFloat(x) - box.midX, CGFloat(y) - box.midY))
-  }
-}
 let adaptiveSize = 1024
-// Some launchers (Pixel on Android 16) crop tighter than the 66 dp guideline, so stay well inside it.
-let safeRadius = CGFloat(adaptiveSize) * (44.0 / 108.0) / 2
-let foreground = canvas(adaptiveSize, adaptiveSize)
-centred(mark, box: box, scale: safeRadius / reach, in: foreground, size: adaptiveSize)
-let foregroundImage = foreground.makeImage()!
+let box = artBounds(launcherMark)
+let reach = visibleRadius(launcherMark, box: box)
+
+// Keep the art inside the launcher mask, including launchers that crop tighter than 66 dp.
+func adaptiveForeground(_ mark: CGImage) -> CGImage {
+  let safeRadius = CGFloat(adaptiveSize) * (44.0 / 108.0) / 2
+  let foreground = canvas(adaptiveSize, adaptiveSize)
+  centred(mark, box: box, scale: safeRadius / reach, in: foreground, size: adaptiveSize)
+  return foreground.makeImage()!
+}
+
+let foregroundImage = adaptiveForeground(launcherMark)
 write(foregroundImage, "\(brand)/adaptive-foreground.png")
+
+// Recolor the turquoise facets and cuff while retaining their shading and the original hand.
+func launcherAccent(_ image: CGImage, hex: String) -> CGImage {
+  let value = Int(hex.dropFirst(), radix: 16)!
+  let accent = [16, 8, 0].map { Double((value >> $0) & 255) / 255 }
+  let context = canvas(image.width, image.height)
+  context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+  let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+  for offset in stride(from: 0, to: image.width * image.height * 4, by: 4) {
+    let alpha = Double(bytes[offset + 3]) / 255
+    guard alpha > 0 else { continue }
+    let r = Double(bytes[offset]) / (255 * alpha)
+    let g = Double(bytes[offset + 1]) / (255 * alpha)
+    let b = Double(bytes[offset + 2]) / (255 * alpha)
+    let strength = min(1, (min(g, b) - r - 0.09) / 0.15)
+    guard strength > 0 else { continue }
+    let luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    for (channel, original) in [r, g, b].enumerated() {
+      let base = accent[channel]
+      let shaded = luminance <= 0.73
+        ? base * luminance / 0.73
+        : base + (1 - base) * (luminance - 0.73) / 0.27
+      let composite = original + (shaded - original) * strength
+      bytes[offset + channel] = UInt8((min(1, max(0, composite)) * alpha * 255).rounded())
+    }
+  }
+  return context.makeImage()!
+}
+
+struct AccentPalette: Decodable { let dark: String }
+let accentPalettes = try JSONDecoder().decode([String: AccentPalette].self,
+  from: Data(contentsOf: URL(fileURLWithPath: "src/accent-colors.json")))
+let accentIcons = "\(brand)/accent-icons"
+try FileManager.default.createDirectory(atPath: accentIcons, withIntermediateDirectories: true)
+for (accent, palette) in accentPalettes.sorted(by: { $0.key < $1.key }) where accent != "turquoise" {
+  let mark = launcherAccent(launcherMark, hex: palette.dark)
+  write(icon(mark, background: graphite, padding: 0.11), "\(accentIcons)/\(accent).png")
+  write(resized(adaptiveForeground(mark), to: 432, opaque: false), "\(accentIcons)/\(accent)-foreground.png")
+}
 
 // Legacy and round Android icons (older launchers): flat background, no glow ring at the edge.
 let flat = canvas(adaptiveSize, adaptiveSize, opaque: true)
 flat.setFillColor(graphite)
 flat.fill(CGRect(x: 0, y: 0, width: adaptiveSize, height: adaptiveSize))
-centred(mark, box: box, scale: CGFloat(adaptiveSize) * 0.36 / reach, in: flat, size: adaptiveSize)
+centred(launcherMark, box: box, scale: CGFloat(adaptiveSize) * 0.36 / reach, in: flat, size: adaptiveSize)
 write(flat.makeImage()!, "\(brand)/icon-android.png")
 
 // A single alpha silhouette stays legible when tinted by the launcher.

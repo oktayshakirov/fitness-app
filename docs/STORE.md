@@ -17,8 +17,8 @@ The offline library includes 45 exercises with male and female models. The welco
 - **Contact email:** muscle-pal@oktayshakirov.com.
 - **Privacy page:** https://oktayshakirov.com/privacy-policy/muscle-pal.html, in the portfolio repo
   with the other apps. Update it before any version with ads or purchases ships.
-- **Icon** The original chest emblem with turquoise highlights. `swift scripts/make_brand_assets.swift`
-  builds the phone icon, Android layers, splash and favicon.
+- **Icon** A hand gripping a turquoise dumbbell on graphite. `swift scripts/make_brand_assets.swift`
+  builds the phone and companion icons, Android layers and favicon from `assets/brand/dumbbell-grip.png`.
 - **Pricing** Free with ads. RevenueCat displays the live store prices for Muscle Pal Pro Monthly and Lifetime.
 
 ## Phase 4 release candidate

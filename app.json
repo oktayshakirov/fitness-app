@@ -186,6 +186,7 @@
           ]
         }
       ],
+      "./plugins/withLauncherIcons",
       "./plugins/withReleaseVersion",
       "./plugins/withWearApp"
     ],

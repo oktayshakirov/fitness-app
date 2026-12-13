@@ -11,6 +11,7 @@ docs/references/
 
 /ios/
 /android/
+/modules/*/android/build/
 work/
 *.tsbuildinfo
 

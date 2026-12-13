@@ -36,8 +36,8 @@ Release version and build numbers are set in `app.json`; the prebuild plugins ap
 ## Icon, splash and release prep (M8)
 
 `assets/brand/` holds the app icon, Android adaptive and themed-icon layers, the splash mark, the
-in-app logo and the web favicon. `swift scripts/make_brand_assets.swift` builds them from the turquoise chest mark
-in `assets/brand/chest-identity`, and builds the small muscle icons in `assets/ui/muscles`
+in-app logo and the web favicon. `swift scripts/make_brand_assets.swift` builds the launcher icons from
+`assets/brand/dumbbell-grip.png`, the splash and logo from `assets/brand/chest-identity`, and the small muscle icons in `assets/ui/muscles`
 (used through `src/components/MuscleIcon.tsx`) from the artwork in `assets/ui/muscle-groups`.
 Native projects pick up generated assets and version settings on the next prebuild. The `ios-distinct`
 release candidate is 1.3.0 with iOS build 5, Android version code 7, and Wear OS version code 1000007.

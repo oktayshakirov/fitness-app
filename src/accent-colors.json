@@ -1,0 +1,42 @@
+{
+  "turquoise": {
+    "title": "Turquoise",
+    "dark": "#6BE5DB",
+    "light": "#006D69"
+  },
+  "lime": {
+    "title": "Lime",
+    "dark": "#C8FA3C",
+    "light": "#496200"
+  },
+  "red": {
+    "title": "Red",
+    "dark": "#FF767D",
+    "light": "#A82037"
+  },
+  "yellow": {
+    "title": "Yellow",
+    "dark": "#FFDA53",
+    "light": "#765900"
+  },
+  "orange": {
+    "title": "Orange",
+    "dark": "#FFA05C",
+    "light": "#963D0B"
+  },
+  "purple": {
+    "title": "Purple",
+    "dark": "#C5A3FF",
+    "light": "#6340AA"
+  },
+  "pink": {
+    "title": "Pink",
+    "dark": "#FF8DCA",
+    "light": "#983467"
+  },
+  "iceBlue": {
+    "title": "Ice Blue",
+    "dark": "#8CC9FF",
+    "light": "#285B99"
+  }
+}

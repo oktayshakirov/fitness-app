@@ -7,8 +7,7 @@ deep ink. Light mode uses deeper fills with white text. Recovery keeps its statu
 
 Onboarding and Profile offer Light, Dark and Automatic. Automatic follows the device. Both screens
 also offer Turquoise, Lime, Red, Yellow, Orange, Purple, Pink and Ice Blue accents. Turquoise is the default.
-The choices save immediately and are included in backups. RevenueCat uses `#6BE5DB` for the dark paywall accent and `#006D69` for the light variant. The app icon uses the original chest
-emblem with mint turquoise highlights. The Watch variant uses a lighter blue field for the circular mask.
+The choices save immediately and are included in backups. The same picker previews the matching launcher icon. iOS applies the icon after onboarding or when the accent changes in Profile. Android applies it when the app goes to the background so the picker stays open. RevenueCat uses `#6BE5DB` for the dark paywall accent and `#006D69` for the light variant. The app icon shows a hand gripping a turquoise dumbbell on graphite. The Watch variant uses a lighter background for the circular mask.
 
 The shared `colors` object changes with the theme and accent. `useScheme()` subscribes screens to
 both changes, and `themed()` caches one style sheet per combination. Copy colors into local strings
@@ -178,4 +177,4 @@ cross-fade and the toast countdown are off then too.
 - From fitness-automation (our renders): exercise videos/posters (dark bg), body views and
   muscle masks per model, onboarding hero renders, equipment icons.
 - Icons: SF Symbols on iOS via `expo-symbols`, matching Material/lucide on Android.
-- The phone, Watch and widget icons use the same turquoise chest emblem.
+- The phone, Watch and widget icons share the turquoise dumbbell grip.
