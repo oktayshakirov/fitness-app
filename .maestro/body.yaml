@@ -1,12 +1,14 @@
 appId: com.shadev.musclepal
 name: M4 recovery list with bundled content
 ---
-# Taps that raise a toast skip the settle wait: its 10 s countdown line keeps
-# the screen moving, and Maestro would otherwise wait until the toast has gone.
 - openLink: fitness:///
 - scrollUntilVisible:
-    element: About recovery
+    element: Find or log an exercise
     direction: UP
+- scrollUntilVisible:
+    element: About recovery
+    direction: DOWN
+    timeout: 45000
 - takeScreenshot: body
 - scrollUntilVisible:
     element: "Chest, .*"
@@ -17,8 +19,12 @@ name: M4 recovery list with bundled content
 - tapOn:
     text: Log Barbell Bench Press
     waitToSettleTimeoutMs: 500
-- assertVisible: "Logged.*"
+- assertVisible: "Barbell Bench Press, .*logged today"
 - tapOn: "Home.*"
+# A newly fatigued muscle moves toward the top of the list.
+- scrollUntilVisible:
+    element: About recovery
+    direction: UP
 - scrollUntilVisible:
     element: "Chest, (Recovering|Trained).*"
     direction: DOWN

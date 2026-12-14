@@ -1,5 +1,17 @@
 # Muscle Pal review handoff
 
+## Phase 6 — Build 6 and final Home layout
+
+Home opens with exercise search and logging. Search by exercise name to view the offline form guide or open the set editor. A query like `bench press, 3 × 8 at 60 kg` finds matching exercises and fills the sets for review before saving. One card shows the current streak and Mon–Sun training days and opens History. Empty Routines shows a single create action. The interactive body map is under Muscle readiness. [Updated App Review notes](docs/STORE.md#app-review-notes-draft)
+
+The approved dumbbell launcher icons, portraits and banner are used for release. The transparent logo now comes from the same dumbbell-grip artwork. The onboarding summary presents Correct form, One-tap logging, Private by default and Recovery estimates, in that order.
+
+The native iOS simulator build and unsigned Xcode device archive both report 1.3.0 (6) in the phone app, widget, Watch app and complication. All 250 packaged exercise videos in both builds matched their approved SHA-256 hashes. TypeScript and all 97 automated code tests passed, including contrast. [Onboarding summary](docs/reviews/phase6/onboarding-summary.png)
+
+The Apple Muscle readiness cards were refreshed from the native build 6 on iPhone 17 Pro Max and iPad Pro 13-inch. The two updated upload PNGs passed RGB and exact-dimension checks, and both contact sheets were regenerated. [iPhone before](docs/reviews/phase6/iphone-before.png) · [iPhone after](docs/reviews/phase6/iphone-after.png) · [iPad before](docs/reviews/phase6/ipad-before.png) · [iPad after](docs/reviews/phase6/ipad-after.png)
+
+All 17 Maestro flows passed across the iOS simulator and Android release emulator. The initial iOS suite used the current release JavaScript in the existing native test app. The readiness captures and targeted iOS reruns used the rebuilt native build 6. The remote-content flow used the local v0.4.1 fixture. The Android backup flows used the synthetic JSON backup. The Android Undo rerun temporarily enabled Reduce Motion on the QA emulator to keep automation delays within the toast window, then restored the original setting.
+
 ## Phase 5 — Apple store draft and review media
 
 The new 1.3.0 listing leads with the Blender form coach. The 6.9-inch iPhone and 13-inch iPad sets each have eight screenshots, followed by a separate 46 mm Watch screenshot. The app preview shows camera changes, synchronized views, half speed, written guidance and saving a set. The App Review attachment shows the approved male and female squat renders in the local pipeline review page alongside the release app.
@@ -15,12 +27,12 @@ TypeScript and all 94 tests passed, including accent contrast. The store capture
 
 - Review the copy and media. Publish the dedicated support and pipeline pages on the portfolio and verify their URLs.
 - Apply `#6BE5DB` in RevenueCat for the dark paywall accent, with `#10282B` text. If publishing a light variant, use `#006D69` with white text.
-- Set the App Store Connect version record to **1.3.0**, attach **build 5**, and upload the numbered artwork for each size. Put the app preview in the iPhone media slot and the side-by-side walkthrough in the App Review information attachment.
+- Set the App Store Connect version record to **1.3.0**, attach **build 6**, and upload the numbered artwork for each size. Put the app preview in the iPhone media slot and the side-by-side walkthrough in the App Review information attachment.
 
 ## Phase 4 — Binary and project hygiene
 
 The release candidate is **1.3.0** on `ios-distinct`. Set the App Store Connect version record to
-**1.3.0** and attach **iOS build 5** after upload. The Android phone uses code **7** and the Wear OS
+**1.3.0** and attach **iOS build 6** after upload. The Android phone uses code **7** and the Wear OS
 companion uses code **1000007**. The versions are explicit in `app.json` and the generated native
 projects. `withReleaseVersion` keeps the Xcode app target in sync with its Info.plist on future
 prebuilds. EAS uses the local version values.
@@ -54,17 +66,17 @@ Home and the exercise guide use four new front and back body-map renders. Lighte
 
 ## Banner and icon refresh
 
-The banner uses an angled portrait of the approved athletes, with the male athlete behind the female athlete as in the original composition. The turquoise dumbbell grip and wordmark sit inside a transparent glass panel. The same banner supplies the Google Play feature graphic and the artwork shared by the portfolio project and privacy page. The dumbbell grip also appears in the launcher and companion icons. The chest emblem remains on the splash and in-app logo.
+The banner uses an angled portrait of the approved athletes, with the male athlete behind the female athlete as in the original composition. The turquoise dumbbell grip and wordmark sit inside a transparent glass panel. The same banner supplies the Google Play feature graphic and the artwork shared by the portfolio project and privacy page. The dumbbell grip also appears in the launcher and companion icons. The splash retains the chest emblem. The transparent standalone logo uses the dumbbell grip.
 
 ## Glass and portrait revisions
 
 The onboarding and Profile portraits use generated adaptations of the two Blender athletes. The supplied banner provided the charcoal outfits, with mint turquoise replacing its lime details. The exercise library continues to use the original Blender loops.
 
-Primary buttons, the active tab and the segmented control have a turquoise gradient and a fine reflected rim. The floating tab bar has a translucent teal tint. The muscle icons use turquoise to mark the worked areas. Home keeps the body map and training stats at the top, then routines and recovery.
+Primary buttons, the active tab and the segmented control have a turquoise gradient and a fine reflected rim. The floating tab bar has a translucent teal tint. The muscle icons use turquoise to mark the worked areas.
 
 ## UI revisions before Phase 4
 
-The accent is turquoise, with dark ink on the bright dark-mode fill and white on the deep teal light-mode fill. Home starts with the body map and training stats. The welcome player shows the exercise name in its toolbar. The model picker uses the approved generated sportswear portraits based on the exercise athletes.
+The accent is turquoise, with dark ink on the bright dark-mode fill and white on the deep teal light-mode fill. The welcome player shows the exercise name in its toolbar. The model picker uses the approved generated sportswear portraits based on the exercise athletes.
 
 Exercise detail uses icon controls for comparison, half speed and playback. Compare shows all available synchronized cameras and hides the single-camera picker. The exercise guide retains written cues. The header arrows navigate between exercises. The UI was checked on iPhone 17e using a refreshed JavaScript bundle. Native icon and companion artwork need a fresh native build to preview.
 
@@ -94,7 +106,7 @@ Open the local review page, select **Needs review**, and inspect the camera loop
 
 ## Phase 2 — Offline form coach
 
-Fresh installs open in Dark. Onboarding plays the app’s squat loop with a live camera picker. The exercise name, speed and pause appear in its toolbar. Home opens on the body map and shows the day streak and weekly progress beneath it.
+Fresh installs open in Dark. Onboarding plays the app’s squat loop with a live camera picker. The exercise name, speed and pause appear in its toolbar.
 
 Compare angles is free. The available cameras share play, pause and half-speed controls, restart together at the loop boundary and correct drift against the primary player. Technique cues appear in the written guide. The original Phase 2 recordings below predate the removal of timed cues and Today’s lift and the later camera layout and accent changes.
 
@@ -108,7 +120,7 @@ Phase 3 expanded the approved library to 45 exercises.
 
 ## Visual changes
 
-Fresh installs open in Dark even when the device uses Light. Saved appearance choices persist. Welcome and Home feature the app’s own rendered athletes in an interactive three-camera squat study. Choosing a camera on Home opens the offline exercise guide at that angle.
+Fresh installs open in Dark even when the device uses Light. Saved appearance choices persist. Welcome features the app’s own rendered athletes in an interactive three-camera squat study. Searching from Home links directly to the offline exercise guide.
 
 The phone and Watch icons use the male three-quarter barbell back squat at 1.15 seconds from `fitness-automation/dist/barbell_back_squat/male/male_loop_threeq.mp4`. The transparent frame lives in `assets/brand/studio`. Run `swift scripts/make_brand_assets.swift` from the app root to reproduce the orbit mark, launcher layers, splash, notification silhouette, favicon, extension icons and blue highlights. The Watch icon uses a lighter background for its circular mask.
 

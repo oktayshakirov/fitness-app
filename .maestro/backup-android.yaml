@@ -24,3 +24,4 @@ name: M5 Android backup import and export
     visible: .*fitness-backup.*
     timeout: 15000
 - takeScreenshot: android-export
+- back

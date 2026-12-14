@@ -18,16 +18,25 @@ name: First launch and all-angle coaching
       - assertVisible: Dark
       - takeScreenshot: appearance
       - tapOn: Continue
+      - assertVisible: "You.re all set"
+      - assertVisible: Correct form
+      - assertVisible:
+          text: One-tap logging
+          below: Correct form
+      - assertVisible:
+          text: Private by default
+          below: One-tap logging
+      - assertVisible:
+          text: Recovery estimates
+          below: Private by default
+      - takeScreenshot: build6-onboarding-summary
       - tapOn: Start training
-- assertVisible: Body map
+- assertVisible: Find or log an exercise
 - takeScreenshot: home
-- assertNotVisible: "Today's lift"
-- openLink: "fitness://exercise/barbell_back_squat"
-- runFlow:
-    when:
-      visible: "Open"
-    commands:
-      - tapOn: "Open"
+- tapOn:
+    id: home-exercise-input
+- inputText: barbell back squat
+- tapOn: View form for Barbell Back Squat
 - tapOn: Compare angles
 - assertVisible: Show single angle
 - assertNotVisible: Camera angle
@@ -46,9 +55,9 @@ name: First launch and all-angle coaching
     centerElement: true
 - tapOn: Light
 - tapOn: "Home.*"
-- assertVisible: Body map
+- assertVisible: Find or log an exercise
 - takeScreenshot: light-home
 - stopApp
 - launchApp
-- assertVisible: Body map
+- assertVisible: Find or log an exercise
 - takeScreenshot: restored-light

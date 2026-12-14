@@ -1,7 +1,7 @@
 // Builds every shipped brand and muscle image from the source artwork:
-//   assets/brand/dumbbell-grip.png and src/accent-colors.json -> launcher icons and alternate accents
+//   assets/brand/dumbbell-grip.png and src/accent-colors.json -> launcher icons, alternate accents and transparent in-app logo
 //   The original turquoise mark also supplies the favicon, notification icon, and banner mark.
-//   assets/brand/chest-identity/ -> splash and in-app logo
+//   assets/brand/chest-identity/ -> splash
 //   assets/brand/banner-athletes.png -> banner portraits and Google Play feature graphic
 //   assets/ui/muscle-groups/      -> assets/ui/muscles/<muscle>.png, trimmed and small for the UI
 // Run from the repo root: swift scripts/make_brand_assets.swift
@@ -294,7 +294,7 @@ feature.draw(banner, in: CGRect(x: 0, y: (500 - featureHeight) / 2, width: 1024,
 write(feature.makeImage()!, "assets/screenshots/Google-Play/Feature-graphic.png")
 write(darkSplash, "\(brand)/splash.png")
 write(fitInCircle(darkSplash), "\(brand)/splash-android.png")
-write(fitted(mark, size: 256, padding: 0.02), "\(brand)/logo.png")
+write(fitted(launcherMark, size: 256, padding: 0.02), "\(brand)/logo.png")
 
 let adaptiveSize = 1024
 let box = artBounds(launcherMark)

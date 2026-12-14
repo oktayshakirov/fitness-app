@@ -1,6 +1,6 @@
 {
   "version": "1.3.0",
-  "iosBuild": 5,
+  "iosBuild": 6,
   "appleScreenshots": 17,
   "groups": {
     "Apple/iPhone": {
@@ -55,5 +55,10 @@
     "Numbered upload order",
     "H.264 streams decoded",
     "Reviewed screenshots and video frames"
-  ]
+  ],
+  "build6RefreshedFiles": [
+    "Apple/iPhone/07-readiness.png",
+    "Apple/iPad/07-readiness.png"
+  ],
+  "earlierMediaBuild": 5
 }

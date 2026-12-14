@@ -13,9 +13,11 @@ export interface LogEntry {
   primary: Muscle[];
   secondary: Muscle[];
 }
+export const maxTrainingSets = 100;
+
 export function validateSets(sets: TrainingSet[]) {
   if (
-    sets.length > 100 ||
+    sets.length > maxTrainingSets ||
     sets.some(
       (s) =>
         !Number.isInteger(s.reps) ||

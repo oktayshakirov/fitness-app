@@ -1,6 +1,6 @@
 # Muscle Pal 1.3.0 Apple store media
 
-Everything in the Apple upload set comes from the 1.3.0 build 5 simulators, except the browser half of the review attachment, which records the actual Blender review page. The phone and iPad art uses the default Dark and Turquoise palette. Captions describe the visible features. The screenshots use demo training data.
+The iPhone and iPad Muscle readiness cards were refreshed from the 1.3.0 build 6 simulators. The remaining captures and the app footage use build 5. The App Review attachment also records the actual Blender review page. The phone and iPad art uses the default Dark and Turquoise palette. Captions describe the visible features. The screenshots use demo training data.
 
 | Upload slot | Files | Dimensions |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Everything in the Apple upload set comes from the 1.3.0 build 5 simulators, exce
 7. See which muscles are ready.
 8. Recovery at a glance.
 
-The library and the videos use the approved Blender exercise models. The phone captures show the male model and the iPad captures show the female model. The Home crop centers the map and its training stats. The widget panel shows the actual small and wide WidgetKit previews with the widget’s built-in gallery sample data. The Watch app displays the demo workout’s saved recovery summary in an isolated simulator. Muscle Pal Pro provides the widget and Watch recovery summary.
+The library and the videos use the approved Blender exercise models. The phone captures show the male model and the iPad captures show the female model. The Home crops show the body map under Muscle readiness. On iPhone the crop also shows the compact training progress and Routines rows. The widget panel shows the actual small and wide WidgetKit previews with the widget’s built-in gallery sample data. The Watch app displays the demo workout’s saved recovery summary in an isolated simulator. Muscle Pal Pro provides the widget and Watch recovery summary.
 
 ## Review copies
 

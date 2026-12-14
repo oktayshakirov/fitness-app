@@ -37,10 +37,10 @@ Release version and build numbers are set in `app.json`; the prebuild plugins ap
 
 `assets/brand/` holds the app icon, Android adaptive and themed-icon layers, the splash mark, the
 in-app logo and the web favicon. `swift scripts/make_brand_assets.swift` builds the launcher icons from
-`assets/brand/dumbbell-grip.png`, the splash and logo from `assets/brand/chest-identity`, and the small muscle icons in `assets/ui/muscles`
+`assets/brand/dumbbell-grip.png`, which also supplies the transparent logo, the splash from `assets/brand/chest-identity`, and the small muscle icons in `assets/ui/muscles`
 (used through `src/components/MuscleIcon.tsx`) from the artwork in `assets/ui/muscle-groups`.
 Native projects pick up generated assets and version settings on the next prebuild. The `ios-distinct`
-release candidate is 1.3.0 with iOS build 5, Android version code 7, and Wear OS version code 1000007.
+release candidate is 1.3.0 with iOS build 6, Android version code 7, and Wear OS version code 1000007.
 Expo packages the runtime asset references. The screenshot and brand exploration folders are source archives.
 Export both mobile bundles with `npx expo export --platform ios --platform android --dump-assetmap`
 to inspect the source paths included by Metro. Store copy, privacy answers,
@@ -200,8 +200,7 @@ The tests exercise functional behavior. They do not establish packaged offline
 startup, physical-device playback/lifecycle behavior or 60 fps performance.
 
 Full order (one device): library, navigation, body, tracking (iOS: tracking-ios), log-day,
-settings, settings-persistence, backup-android, backup-units (Android; dismiss the share
-sheet first), model-fallback, rest-timer, favorites, routine. Writing flows, on Android:
+settings, settings-persistence, backup-android, backup-units (Android), model-fallback, rest-timer, favorites, routine. Writing flows, on Android:
 
 - Maestro matches the whole text, so a toast with more words needs a pattern (`"Logged.*"`).
 - A playing exercise video keeps UiAutomator from going idle; every step then waits about
@@ -251,7 +250,7 @@ The approved bundle falls back to available male media until female assets ship.
 For Android backup tests, push `.maestro/fixtures/backup.json` to
 `/sdcard/Download/fitness-test-backup.json`, then run `.maestro/backup-android.yaml`.
 It imports one synthetic log, repeats the import without duplication, and opens
-native sharing. Dismiss sharing before running `.maestro/backup-units.yaml`, which
+native sharing before dismissing it. Then run `.maestro/backup-units.yaml`, which
 checks 40 kg → 88.18 lb → unchanged save → 40 kg. Tests leave synthetic local data.
 On iOS, put the same fixture in simulator Files, choose it with Import data, and
 check the confirmation/result; export should open the native JSON share sheet.

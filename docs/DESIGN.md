@@ -47,7 +47,7 @@ The model picker and profile portraits are generated from references of the exis
 
 **Onboarding.** The welcome screen lets people change the camera on a playing squat before tapping Get started. The player toolbar shows the exercise name, speed and pause. The remaining steps cover model, weight units, appearance and a summary of the selections.
 
-**Home.** The body map comes first, followed by day streak, weekly progress and routines.
+**Home.** Search the offline catalog from Home. Results use the selected athlete and offer View form or Log set. Enter a query such as `bench press, 3 × 8 at 60 kg` to fill editable set rows before saving. An omitted weight can be filled in the editor. A compact card combines the day streak and weekly goal with day markers. It opens History. Routines follow, with a single Create a routine row when there are none. The body map sits under Muscle readiness.
 The map uses softly lit figures with natural skin tones, charcoal athletic wear and turquoise seams.
 Switching between Front and Back plays a short 3D turn. Muscle taps resume when it settles.
 With Reduce Motion enabled, changing sides switches views immediately.

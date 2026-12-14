@@ -1,15 +1,16 @@
 appId: com.shadev.musclepal
 name: M5 saved preferences after process restart
 ---
-- openLink: fitness:///
+- stopApp
+- launchApp
 - scrollUntilVisible:
-    element: About recovery
+    element: Find or log an exercise
     direction: UP
 - assertNotVisible: Get started
 - tapOn: "Profile.*"
-- scrollUntilVisible:
-    element: Your training
-    direction: UP
+- extendedWaitUntil:
+    visible: "Female model · lb · Slow recovery"
+    timeout: 15000
 - scrollUntilVisible:
     element: Female model
     direction: DOWN

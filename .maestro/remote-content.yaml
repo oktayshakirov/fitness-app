@@ -49,7 +49,14 @@ name: M6 remote content (after a staged v0.4.1 fixture and a JS restart)
 - takeScreenshot: remote-exercise
 - tapOn: Close exercise
 - tapOn: "Profile.*"
+- swipe:
+    start: 50%, 72%
+    end: 50%, 26%
+    duration: 300
 - scrollUntilVisible:
-    element: "v0.4.1 · 46 exercises"
+    element: "v0[.]4[.]1 · 46 exercises"
     direction: DOWN
+    speed: 60
+    timeout: 45000
+- assertVisible: "v0[.]4[.]1 · 46 exercises"
 - takeScreenshot: remote-profile

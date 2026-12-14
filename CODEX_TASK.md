@@ -13,17 +13,17 @@ Apple rejected the earlier submission under 4.3(a). Lead with the original 3D fo
 - The default appearance is Dark with Turquoise. Lime is one of eight optional accents. Use Dark and Turquoise for the phone and tablet release captures.
 - Keep typecheck, unit and contrast tests, and relevant Maestro flows passing. Keep the README, design docs, store draft and handoff aligned with the release.
 - Preserve approved exercise deliveries and their source hashes. A change to a hashed input requires reviewing and approving its new delivery.
-- The candidate is iOS 1.3.0 build 5. Keep `app.json`, Info.plist and the Xcode build settings in sync. Android on `ios-distinct` uses version code 7 and Wear OS uses 1000007.
+- The candidate is iOS 1.3.0 build 6. Keep `app.json`, Info.plist and the Xcode build settings in sync. Android on `ios-distinct` uses version code 7 and Wear OS uses 1000007.
 
 ## Phase 1 — Studio identity
 
-Dark opens by default. Light and Automatic remain available. Glass controls use the selected accent. The original chest emblem uses turquoise highlights, with a lighter app icon treatment for Apple Watch. The floating tab bar and muscle buttons use the accent.
+Dark opens by default. Light and Automatic remain available. Glass controls use the selected accent. The approved dumbbell-grip identity uses turquoise by default, with a lighter app icon treatment for Apple Watch. The floating tab bar and muscle buttons use the accent.
 
 ## Phase 2 — Form coaching
 
 Onboarding plays the squat loop with a camera picker. The playback toolbar shows the exercise name, speed and pause. Onboarding offers model, weight unit, theme and accent. Profile lets users change those choices later.
 
-The Compare angles button shows every available camera in the existing player area. The views share playback, pause and 0.5x speed. Tap any pane to return to its camera. The exercise guide contains written steps, cues and breathing, with Common mistakes available in Pro. The previous timed cue overlay and Today’s lift card were removed. Home opens on the interactive body map and shows the streak and weekly progress beneath it. Exercise navigation uses the header arrows.
+The Compare angles button shows every available camera in the existing player area. The views share playback, pause and 0.5x speed. Tap any pane to return to its camera. The exercise guide contains written steps, cues and breathing, with Common mistakes available in Pro. The previous timed cue overlay and Today’s lift card were removed. Home opens on Search & Log, followed by training progress and routines. The interactive body map is under Muscle readiness. Exercise navigation uses the header arrows.
 
 ## Phase 3 — Offline library
 
@@ -42,3 +42,14 @@ The two mobile release archives exclude store artwork and brand exploration file
 5. Draft the App Review notes and a roughly 60-second attachment showing the local Blender review page alongside the app. Explain who made it, how the original library was produced, and how to find comparison and written guidance.
 
 Review gate 5 is a review of the copy, captures, previews and local website drafts. Oktay handles publishing, uploads and submission.
+
+## Phase 6 — Final pre-submission pass
+
+Oktay approved the dumbbell-grip launcher icon, generated portraits and glass banner, and chose Search & Log for Home after trying the form-coach prototype.
+
+- [x] Keep the approved launcher icons, portraits and banner. Make `assets/brand/logo.png` a transparent export of `assets/brand/dumbbell-grip.png`.
+- [x] Open Home on Search & Log. Follow with one compact training progress card and Routines. Keep the body map under Muscle readiness. Update the design docs and App Review notes.
+- [x] Show Correct form, One-tap logging, Private by default and Recovery estimates, in that order, on the onboarding summary.
+- [x] Prepare and verify **1.3.0 build 6**. Keep the Expo config, Info.plist and Xcode build settings in sync.
+- [x] Refresh affected Apple screenshots and record before/after captures in `CODEX_HANDOFF.md`.
+- [x] Run typecheck, unit and contrast tests, and all 17 applicable Maestro flows. The platform and fixture details are in the handoff.

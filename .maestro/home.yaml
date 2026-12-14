@@ -1,0 +1,37 @@
+appId: com.shadev.musclepal
+name: Home search, set review, and compact training progress
+---
+- launchApp
+- scrollUntilVisible:
+    element: Find or log an exercise
+    direction: UP
+- tapOn:
+    id: home-training-progress
+- assertVisible: Your training
+- tapOn: "Home.*"
+- runFlow:
+    when:
+      visible: Create a routine
+    commands:
+      - tapOn: Create a routine
+      - assertVisible: New routine
+      - tapOn: Close
+- tapOn:
+    id: home-exercise-input
+- inputText: "barbell bench press, 3 x 8 at 60 kg"
+- assertVisible: "3 sets × 8 reps.*"
+- tapOn: Review sets for Barbell Bench Press
+- assertVisible: Save 3 sets
+- assertVisible:
+    id: log-reps-0
+    text: "8"
+- scrollUntilVisible:
+    element:
+      id: log-reps-2
+    direction: DOWN
+    centerElement: true
+- assertVisible:
+    id: log-reps-2
+    text: "8"
+- tapOn: Close log
+- tapOn: Clear Home search

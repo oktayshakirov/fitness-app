@@ -23,7 +23,7 @@ The offline library includes 45 exercises with male and female models. The welco
 
 ## Phase 4 release candidate
 
-- Set the App Store Connect version record to **1.3.0** and select **build 5** after it is uploaded. The bundle identifier is `com.shadev.musclepal`.
+- Set the App Store Connect version record to **1.3.0** and select **build 6** after it is uploaded. The bundle identifier is `com.shadev.musclepal`.
 - The Android phone build on `ios-distinct` uses version **1.3.0** and version code **7**. The Wear OS companion uses version code **1000007**.
 - Local production exports include **45 exercises and 250 camera loops** on both platforms. The brand exploration and archived store screenshots are outside the app bundles.
 - The app and its Apple Watch companion display **Muscle Pal**. The widget and complication names use **Muscle Pal Recovery**.
@@ -87,9 +87,9 @@ The form coach now compares all available angles in sync, with a shared half-spe
 
 I am the solo developer of Muscle Pal. I designed and built the app and its exercise production pipeline, including the player that compares the cameras in sync. The demonstrations were produced in Blender for this app. I author a motion spec for each lift, render the movement on male and female 3D models from the available cameras, review equipment contact and body positions, and approve each set of renders before bundling it. The submitted build contains 45 exercises, 90 model deliveries and 250 camera loops.
 
-Since build 4, I’ve revised the welcome screen to open with an interactive exercise demonstration and made form coaching the focus of the product page. Exercise detail now plays all available views together and lets the reviewer switch to half speed. The library has grown to 45 exercises. Home opens on the interactive front and back body map, with a training streak and weekly progress below it.
+Since build 4, I’ve revised the welcome screen to open with an interactive exercise demonstration and made form coaching the focus of the product page. Exercise detail now plays all available views together and lets the reviewer switch to half speed. The library has grown to 45 exercises. Home now opens with offline exercise search and set logging. The day streak and weekly progress follow the search field. The front and back body map is under Muscle readiness below routines.
 
-To try the main free feature after onboarding, tap Exercises, open Barbell Back Squat, and tap the grid icon on the left of the playback controls. All three views play in sync. Tap 1x to switch to 0.5x or tap a pane to watch that view on its own. Scroll below the video for the written How to, Cues and Breathing sections. Logging is available from the bottom of the exercise screen. No account or purchase is required for these steps.
+After onboarding, search for Barbell Back Squat on Home and tap View form. The grid icon in the exercise guide plays all three squat cameras together. Tap 1x for half speed or scroll below the video for written steps, cues and breathing. To try logging from Home, enter `barbell bench press, 3 × 8 at 60 kg` and tap Review sets on Barbell Bench Press. The three sets can be edited before saving. No account or purchase is required for these steps.
 
 The review attachment shows the local Blender review page alongside the release app. For purchase review, open Profile and tap Upgrade to Pro on a physical device. The Terms of Use and Privacy Policy are linked from the paywall.
 
@@ -136,7 +136,7 @@ See the numbered Apple screenshots, preview video, and App Review attachment in 
 - [ ] Accessibility by ear: VoiceOver/TalkBack walk-through; accessibility text sizes (AX1-AX5)
 - [ ] Performance: 60 fps grid scroll and video start on a mid-range Android phone (physical)
 - [ ] Web export of the library
-- [x] Release candidate 1.3.0, iOS build 5, Android version code 7, Wear OS version code 1000007 on `ios-distinct`
+- [x] Release candidate 1.3.0, iOS build 6, Android version code 7, Wear OS version code 1000007 on `ios-distinct`
 - [x] Oktay approved the live RevenueCat paywall
 - [ ] Apply `#6BE5DB` to the dark RevenueCat paywall and `#006D69` if using a light variant
 - [x] Version 1.0.0, iOS build 1, Android versionCode 1

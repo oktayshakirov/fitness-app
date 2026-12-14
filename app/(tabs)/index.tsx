@@ -7,15 +7,13 @@ import { Text } from "../../src/components/Text";
 import {
   Screen,
   Heading,
-  IconButton,
   IconCircle,
   Segmented,
   SectionTitle,
-  Stat,
-  Button,
   s,
 } from "../../src/components/ui";
 import Animated, { FadeIn, useAnimatedStyle, withTiming } from "react-native-reanimated";
+import { HomeSearchLog } from "../../src/components/HomeSearchLog";
 import { BodyMapFigure } from "../../src/components/BodyMapFigure";
 import { bodyMapTurn } from "../../src/components/bodyMapSkin";
 import { PressableScale, motion } from "../../src/components/motion";
@@ -50,36 +48,46 @@ function trainingDayText(timestamp: number, now: number) {
   return `on ${date.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`;
 }
 
-/** Mon–Sun bars: cobalt for days with a log, outlined today. */
-function WeekStrip({ days, today }: { days: { key: string; active: boolean }[]; today: string }) {
+function WeekStrip({ days, today }: { days: { key: string; initial: string; active: boolean }[]; today: string }) {
   return (
     <View style={[s.row, { gap: 4 }]}>
-      {days.map(({ key, active }) => (
-        <View
-          key={key}
-          style={{
-            flex: 1,
-            height: 6,
-            borderRadius: 3,
-            backgroundColor: active ? colors.accentInk : key > today ? colors.surface2 : colors.surface3,
-            borderWidth: key === today && !active ? 1 : 0,
-            borderColor: colors.accentInk,
-          }}
-        />
+      {days.map(({ key, initial, active }) => (
+        <View key={key} style={{ flex: 1, gap: 3 }}>
+          <View
+            style={{
+              height: 5,
+              borderRadius: 3,
+              backgroundColor: active ? colors.accentInk : key > today ? colors.surface2 : colors.surface3,
+              borderWidth: key === today && !active ? 1 : 0,
+              borderColor: colors.accentInk,
+            }}
+          />
+          <Text
+            numberOfLines={1}
+            style={[
+              s.caption,
+              { textAlign: "center" },
+              key === today && { color: colors.accentInk, fontWeight: "700" },
+            ]}
+          >
+            {initial}
+          </Text>
+        </View>
       ))}
     </View>
   );
 }
 export default function Home() {
   useScheme();
-  const { model, recoverySpeed, weeklyGoal, favorites } = useSettings();
+  const { model, recoverySpeed, weeklyGoal, favorites, units } = useSettings();
   const routines = useRoutines();
   const isPro = useIsPro();
   const entries = useEntries();
   const [now, setNow] = useState(Date.now());
   const [side, setSide] = useState<"front" | "back">("front");
   const [focused, setFocused] = useState<Muscle>();
-  const { height } = useWindowDimensions();
+  const { height, width, fontScale } = useWindowDimensions();
+  const stackProgress = width < 360 || fontScale > 1.25;
   useEffect(() => setNow(Date.now()), [entries]);
   useFocusEffect(
     useCallback(() => {
@@ -114,6 +122,7 @@ export default function Home() {
   const week = weekDays(new Date(now)).map((d) => ({
     key: dayKey(d),
     name: d.toLocaleDateString(undefined, { weekday: "long" }),
+    initial: d.toLocaleDateString(undefined, { weekday: "narrow" }),
     active: trained.has(dayKey(d)),
   }));
   const thisWeek = week.filter((d) => d.active);
@@ -167,146 +176,66 @@ export default function Home() {
     router.push({ pathname: "/(tabs)/exercises", params: { muscle: muscle ?? "", at: String(Date.now()) } });
   return (
     <Screen>
-      <ScrollView contentContainerStyle={[{ paddingBottom: tabBarSpace, gap: 14 }, s.column]}>
+      <ScrollView
+        contentContainerStyle={[{ paddingBottom: tabBarSpace, gap: 14 }, s.column]}
+        automaticallyAdjustKeyboardInsets
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
+      >
         <Heading
           title="Muscle Pal"
           action={
-            <View style={[s.row, { gap: 8 }]}>
-              <IconButton
-                name="information-circle-outline"
-                label="About recovery"
-                onPress={() =>
-                  Alert.alert(
-                    "Recovery estimates",
-                    "Logs add estimated muscle fatigue. Done-only counts as half a session; 30 total reps reaches the per-entry cap. Primary muscles count fully, secondary muscles half. Fatigue fades over 48–72 hours, depending on the muscle. Weight does not affect this estimate. These are estimates, not medical advice.",
-                  )
-                }
-              />
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Open profile"
-                onPress={() => router.navigate("/(tabs)/profile")}
-              >
-                <Avatar model={model} size={44} />
-              </Pressable>
-            </View>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Open profile"
+              onPress={() => router.navigate("/(tabs)/profile")}
+            >
+              <Avatar model={model} size={44} />
+            </Pressable>
           }
         />
+        <HomeSearchLog model={model} units={units} />
         <View style={{ paddingHorizontal: 20, gap: 14 }}>
-          {figure && (
-            <>
-              <SectionTitle title="Body map" />
-              <View style={[s.card, { padding: 14 }]}>
-                <View style={{ alignSelf: "center", width: 200 }}>
-                  <Segmented
-                    label="Body side"
-                    value={side}
-                    onChange={(next) => {
-                      setFocused(undefined);
-                      setSide(next);
-                    }}
-                    options={[
-                      { value: "front", title: "Front" },
-                      { value: "back", title: "Back" },
-                    ]}
-                  />
+          <PressableScale
+            testID="home-training-progress"
+            accessibilityRole="button"
+            accessibilityLabel={[
+              "Training progress.",
+              `${plural(stats.current, "day")} streak.`,
+              stats.longest ? `Best streak ${plural(stats.longest, "day")}.` : "Log today to start a streak.",
+              `This week, ${thisWeek.length} of ${weeklyGoal} days.`,
+              goalMet ? "Weekly goal reached." : "",
+              thisWeek.length ? `Trained ${thisWeek.map((day) => day.name).join(", ")}.` : "",
+            ].filter(Boolean).join(" ")}
+            accessibilityHint="Opens History"
+            onPress={() => router.navigate("/(tabs)/history")}
+            style={[s.card, s.row, { padding: 14, gap: 10 }]}
+          >
+            <View style={[!stackProgress && s.row, { flex: 1, gap: 12 }]}>
+              <View style={[s.row, { gap: 8, flexShrink: 0 }]}>
+                <IconCircle name="flame" size={32} dim={!stats.current} />
+                <View>
+                  <Text style={s.caption}>Day streak</Text>
+                  <Text style={s.headline}>{plural(stats.current, "day")}</Text>
                 </View>
-                {/* Keeps its space while hidden, so the body never shifts under the finger that tapped it. */}
-                <Animated.View
-                  style={hintStyle}
-                  pointerEvents="none"
-                  accessibilityElementsHidden={!!focused}
-                  importantForAccessibility={focused ? "no-hide-descendants" : "auto"}
-                >
-                  <Text style={[s.footnote, { textAlign: "center", marginTop: 10 }]}>
-                    Tap a muscle to see its exercises
-                  </Text>
-                </Animated.View>
-                <BodyMapFigure
-                  key={model}
-                  side={side}
-                  turn={bodyMapTurn(body)}
-                  view={figure}
-                  tints={tints}
-                  focused={focused}
-                  onPressMuscle={select}
-                  accessibilityLabel={`${label(side)} body${focused ? `, ${label(focused)} selected` : ""}`}
-                  style={{ height: Math.min(height * 0.35, 380), marginTop: 6 }}
-                />
-                <View style={[s.row, { justifyContent: "center", flexWrap: "wrap", gap: 12, marginTop: 6 }]}>
-                  {(["trained", "recovering", "almost", "ready"] as const).map((state) => (
-                    <View key={state} style={[s.row, { gap: 5 }]}>
-                      <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: stateColors[state] }} />
-                      <Text style={s.caption}>{stateNames[state]}</Text>
-                    </View>
-                  ))}
-                </View>
-                {focused ? (
-                  <Animated.View key={focused} entering={FadeIn.duration(motion.fast)}>
-                    <Pressable
-                      accessibilityRole="button"
-                      onPress={() => open(focused)}
-                      style={({ pressed }) => ({
-                        marginTop: 14,
-                        padding: 12,
-                        gap: 8,
-                        borderRadius: 18,
-                        backgroundColor: pressed ? colors.surface3 : colors.surface2,
-                      })}
-                    >
-                      <View style={s.row}>
-                        <MuscleIcon
-                          muscle={focused}
-                          size={44}
-                          ring={colors.surface2}
-                          badge={{ color: stateColors[status[focused].state] }}
-                        />
-                        <View style={{ flex: 1 }}>
-                          <Text style={s.headline}>{label(focused)}</Text>
-                          <Text style={s.footnote}>
-                            {stateNames[status[focused].state]}
-                            {status[focused].readyInHours ? ` · ${readyIn(status[focused].readyInHours)}` : ""}
-                          </Text>
-                        </View>
-                        <Text style={[s.subhead, { color: colors.accentInk }]}>{counts[focused]} exercises</Text>
-                        <Icon name="chevron-forward" size={18} color={colors.accentInk} />
-                      </View>
-                      {lastTraining && (
-                        <Text style={s.footnote}>
-                          Last trained {trainingDayText(lastTraining.timestamp, now)} · {lastTraining.exerciseName}
-                        </Text>
-                      )}
-                    </Pressable>
-                  </Animated.View>
-                ) : null}
               </View>
-            </>
-          )}
-          <View style={[s.row, { gap: 12, alignItems: "stretch" }]}>
-            <Stat
-              label="Day streak"
-              value={stats.current}
-              unit={stats.current === 1 ? "day" : "days"}
-              icon="flame"
-              onPress={() => router.navigate("/(tabs)/history")}
-              hint="Opens History"
-              footer={
-                <Text numberOfLines={1} style={s.footnote}>
-                  {stats.longest ? `Best: ${plural(stats.longest, "day")}` : "Log today to start"}
-                </Text>
-              }
-            />
-            <Stat
-              label="This week"
-              value={thisWeek.length}
-              unit={`of ${weeklyGoal} days`}
-              icon={goalMet ? "trophy" : "barbell"}
-              onPress={() => router.navigate("/(tabs)/history")}
-              hint="Opens History"
-              description={`${goalMet ? "Weekly goal reached." : `${weeklyGoal - thisWeek.length} to go for your goal.`}${thisWeek.length ? ` Trained ${thisWeek.map((d) => d.name).join(", ")}.` : ""}`}
-              footer={<WeekStrip days={week} today={today} />}
-            />
-          </View>
+              <View style={[
+                { minWidth: 0, gap: 4, borderColor: colors.separator },
+                stackProgress
+                  ? { borderTopWidth: 1, paddingTop: 10 }
+                  : { flex: 1, borderLeftWidth: 1, paddingLeft: 12 },
+              ]}>
+                <View style={[s.row, { justifyContent: "space-between", flexWrap: "wrap", columnGap: 6 }]}>
+                  <Text style={s.caption}>This week</Text>
+                  <Text style={[s.caption, { color: goalMet ? colors.accentInk : colors.text }]}>
+                    {thisWeek.length} of {weeklyGoal} days
+                  </Text>
+                </View>
+                <WeekStrip days={week} today={today} />
+              </View>
+            </View>
+            <Icon name="chevron-forward" size={16} color={colors.tertiary} />
+          </PressableScale>
           <SectionTitle
             title="Routines"
             action={routines.length ? "New" : undefined}
@@ -343,17 +272,125 @@ export default function Home() {
               })}
             </View>
           ) : (
-            <View style={[s.card, { gap: 14 }]}>
-              <View style={[s.row, { gap: 14 }]}>
-                <IconCircle name="list" size={40} />
-                <View style={{ flex: 1 }}>
-                  <Text style={s.headline}>Build a routine</Text>
-                  <Text style={s.footnote}>Save the exercises you train together and start them in one tap.</Text>
-                </View>
+            <PressableScale
+              accessibilityRole="button"
+              accessibilityLabel="Create a routine"
+              onPress={addRoutine}
+              style={[s.card, s.row, { minHeight: 54, paddingHorizontal: 14, paddingVertical: 8, gap: 10 }]}
+            >
+              <IconCircle name="add" size={32} dim />
+              <Text style={[s.headline, { flex: 1 }]}>Create a routine</Text>
+              <Icon name="chevron-forward" size={16} color={colors.tertiary} />
+            </PressableScale>
+          )}
+          <SectionTitle
+            title="Muscle readiness"
+            action="About recovery"
+            onAction={() => Alert.alert(
+              "Recovery estimates",
+              "Logs add estimated muscle fatigue. Done-only counts as half a session; 30 total reps reaches the per-entry cap. Primary muscles count fully, secondary muscles half. Fatigue fades over 48–72 hours, depending on the muscle. Weight does not affect this estimate. These are estimates, not medical advice.",
+            )}
+          />
+          {figure && (
+            <View style={[s.card, { padding: 14 }]}>
+              <View style={{ alignSelf: "center", width: 200 }}>
+                <Segmented
+                  label="Body side"
+                  value={side}
+                  onChange={(next) => {
+                    setFocused(undefined);
+                    setSide(next);
+                  }}
+                  options={[
+                    { value: "front", title: "Front", accessibilityLabel: "Front body map" },
+                    { value: "back", title: "Back", accessibilityLabel: "Back body map" },
+                  ]}
+                />
               </View>
-              <Button secondary icon="add" title="Create a routine" onPress={addRoutine} />
+              {/* Keeps its space while hidden, so the body never shifts under the finger that tapped it. */}
+              <Animated.View
+                style={hintStyle}
+                pointerEvents="none"
+                accessibilityElementsHidden={!!focused}
+                importantForAccessibility={focused ? "no-hide-descendants" : "auto"}
+              >
+                <Text style={[s.footnote, { textAlign: "center", marginTop: 10 }]}>
+                  Tap a muscle to see its exercises
+                </Text>
+              </Animated.View>
+              <BodyMapFigure
+                key={model}
+                side={side}
+                turn={bodyMapTurn(body)}
+                view={figure}
+                tints={tints}
+                focused={focused}
+                onPressMuscle={select}
+                accessibilityLabel={`${label(side)} body${focused ? `, ${label(focused)} selected` : ""}`}
+                style={{ height: Math.min(height * 0.35, 380), marginTop: 6 }}
+              />
+              <View style={[s.row, { justifyContent: "center", flexWrap: "wrap", gap: 12, marginTop: 6 }]}>
+                {(["trained", "recovering", "almost", "ready"] as const).map((state) => (
+                  <View key={state} style={[s.row, { gap: 5 }]}>
+                    <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: stateColors[state] }} />
+                    <Text style={s.caption}>{stateNames[state]}</Text>
+                  </View>
+                ))}
+              </View>
+              {focused ? (
+                <Animated.View key={focused} entering={FadeIn.duration(motion.fast)}>
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() => open(focused)}
+                    style={({ pressed }) => ({
+                      marginTop: 14,
+                      padding: 12,
+                      gap: 8,
+                      borderRadius: 18,
+                      backgroundColor: pressed ? colors.surface3 : colors.surface2,
+                    })}
+                  >
+                    <View style={s.row}>
+                      <MuscleIcon
+                        muscle={focused}
+                        size={44}
+                        ring={colors.surface2}
+                        badge={{ color: stateColors[status[focused].state] }}
+                      />
+                      <View style={{ flex: 1 }}>
+                        <Text style={s.headline}>{label(focused)}</Text>
+                        <Text style={s.footnote}>
+                          {stateNames[status[focused].state]}
+                          {status[focused].readyInHours ? ` · ${readyIn(status[focused].readyInHours)}` : ""}
+                        </Text>
+                      </View>
+                      <Text style={[s.subhead, { color: colors.accentInk }]}>{counts[focused]} exercises</Text>
+                      <Icon name="chevron-forward" size={18} color={colors.accentInk} />
+                    </View>
+                    {lastTraining && (
+                      <Text style={s.footnote}>
+                        Last trained {trainingDayText(lastTraining.timestamp, now)} · {lastTraining.exerciseName}
+                      </Text>
+                    )}
+                  </Pressable>
+                </Animated.View>
+              ) : null}
             </View>
           )}
+          <PressableScale
+            accessibilityRole="button"
+            accessibilityLabel={entries.length ? `${readyShare}% of muscles ready. Open exercises.` : "Muscle readiness. Log a lift to start tracking. Open exercises."}
+            onPress={() => open()}
+            style={[s.row, { backgroundColor: colors.surface, borderRadius: 16, padding: 14, gap: 12 }]}
+          >
+            <Icon name="pulse" size={22} color={colors.ready} />
+            <View style={{ flex: 1 }}>
+              <Text style={s.headline}>Recovery estimate</Text>
+              <Text style={s.footnote}>{!entries.length ? "Log a lift to start tracking" : resting.length ? `Resting: ${resting.slice(0, 3).map(label).join(", ")}${resting.length > 3 ? ` +${resting.length - 3}` : ""}` : "All muscle groups ready"}</Text>
+            </View>
+            {entries.length > 0 && <Text style={[s.headline, { color: colors.ready }]}>{readyShare}%</Text>}
+            <Icon name="chevron-forward" size={16} color={colors.secondary} />
+          </PressableScale>
           {suggestions.length > 0 && (
             <>
               <SectionTitle title="Ready to train" />
@@ -391,21 +428,6 @@ export default function Home() {
               </View>
             </>
           )}
-          <SectionTitle title="Muscle readiness" />
-          <PressableScale
-            accessibilityRole="button"
-            accessibilityLabel={entries.length ? `${readyShare}% of muscles ready. Open exercises.` : "Muscle readiness. Log a lift to start tracking. Open exercises."}
-            onPress={() => open()}
-            style={[s.row, { backgroundColor: colors.surface, borderRadius: 16, padding: 14, gap: 12 }]}
-          >
-            <Icon name="pulse" size={22} color={colors.ready} />
-            <View style={{ flex: 1 }}>
-              <Text style={s.headline}>Recovery estimate</Text>
-              <Text style={s.footnote}>{!entries.length ? "Log a lift to start tracking" : resting.length ? `Resting: ${resting.slice(0, 3).map(label).join(", ")}${resting.length > 3 ? ` +${resting.length - 3}` : ""}` : "All muscle groups ready"}</Text>
-            </View>
-            {entries.length > 0 && <Text style={[s.headline, { color: colors.ready }]}>{readyShare}%</Text>}
-            <Icon name="chevron-forward" size={16} color={colors.secondary} />
-          </PressableScale>
           <SectionTitle title="Muscles" action="All exercises" onAction={() => open()} />
           <View style={[s.card, { padding: 0, overflow: "hidden" }]}>
             {muscles.map((item, index) => {

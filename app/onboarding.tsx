@@ -265,10 +265,10 @@ export default function Onboarding() {
               <View style={[s.card, { gap: 18, marginTop: 8 }]}>
                 {(
                   [
-                    ["body", "Recovery at a glance", "Your body map shows which muscles need rest"],
                     ["play", "Correct form", "Every exercise is a 3D loop from several angles"],
                     ["add", "One-tap logging", "Tap + on any exercise, add sets if you like"],
                     ["lock-closed", "Private by default", "No account. Your data stays on this device"],
+                    ["body", "Recovery estimates", "Your body map shows which muscles may need rest"],
                   ] as const
                 ).map(([icon, title, detail], i) => (
                   <Animated.View

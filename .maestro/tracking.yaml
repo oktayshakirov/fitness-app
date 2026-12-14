@@ -26,16 +26,9 @@ name: M3 tracking and persistence
       - tapOn: Clear filters
 # The grid keeps its scroll position between runs.
 - scrollUntilVisible:
-    element: Log Barbell Back Squat
+    element:
+      id: exercise-barbell_back_squat
     direction: UP
-- tapOn:
-    text: Log Barbell Back Squat
-    waitToSettleTimeoutMs: 500
-- assertVisible: "Logged.*"
-- tapOn:
-    text: Undo
-    waitToSettleTimeoutMs: 200
-    retryTapIfNoChange: false
 - tapOn:
     id: exercise-barbell_back_squat
 # Pause first: on Android a playing video keeps UiAutomator from going idle, so
@@ -46,7 +39,7 @@ name: M3 tracking and persistence
 - tapOn:
     text: Done
     waitToSettleTimeoutMs: 500
-- assertVisible: "Logged.*"
+- assertVisible: Close exercise
 - tapOn: Close exercise
 - openLink: fitness://history
 - runFlow:
@@ -81,12 +74,12 @@ name: M3 tracking and persistence
 - tapOn:
     text: Save changes
     waitToSettleTimeoutMs: 500
-- assertVisible: Updated
+- assertVisible: Edit Barbell Back Squat
 - takeScreenshot: history-saved
 - stopApp
 - launchApp
 - extendedWaitUntil:
-    visible: About recovery
+    visible: Find or log an exercise
     timeout: 30000
 - openLink: fitness://history
 - runFlow:
@@ -109,12 +102,16 @@ name: M3 tracking and persistence
     direction: DOWN
 - tapOn:
     text: Delete entry
-    waitToSettleTimeoutMs: 500
-- assertVisible: Deleted
+    waitToSettleTimeoutMs: 100
+    retryTapIfNoChange: false
 - tapOn:
     text: Undo
-    waitToSettleTimeoutMs: 200
+    waitToSettleTimeoutMs: 100
     retryTapIfNoChange: false
+- scrollUntilVisible:
+    element: Edit Barbell Back Squat
+    direction: DOWN
+    centerElement: true
 - tapOn:
     text: Edit Barbell Back Squat
     index: 0

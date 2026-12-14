@@ -19,7 +19,8 @@ import {
   logExercise,
   saveEntry,
 } from "../src/storage/store";
-import type { TrainingSet } from "../src/storage/types";
+import { maxTrainingSets, type TrainingSet } from "../src/storage/types";
+import { createSetDraft } from "../src/storage/quick-log";
 import { addDays, dayKey, dayLabel, onDay } from "../src/storage/calendar";
 import { setText, setsSummary } from "../src/storage/format";
 import { newBest } from "../src/storage/progress";
@@ -56,9 +57,13 @@ export default function LogSheet() {
   useScheme();
   const settings = useSettings();
   const [units] = useState(settings.units);
-  const { exerciseId, entryId } = useLocalSearchParams<{
+  const { exerciseId, entryId, mode, setCount, reps, weightKg } = useLocalSearchParams<{
     exerciseId?: string;
     entryId?: string;
+    mode?: string;
+    setCount?: string;
+    reps?: string;
+    weightKg?: string;
   }>();
   const original = getEntries().find((e) => e.id === entryId);
   const exercise = exercises.find(
@@ -66,18 +71,33 @@ export default function LogSheet() {
   );
   const last =
     original ?? getEntries().find((e) => e.exerciseId === exerciseId);
-  const [expanded, setExpanded] = useState(!!original?.sets.length);
+  const startWithSets = !original && mode === "sets";
+  const [expanded, setExpanded] = useState(!!original?.sets.length || startWithSets);
   // Stable row ids, so adding or removing a set animates the right row.
   const nextId = useRef(0);
-  const [sets, setSets] = useState(() =>
-    (last?.sets.length ? last.sets : [{ reps: 10, weightKg: 0 }]).map((s) => ({
-      id: nextId.current++,
-      reps: String(s.reps),
-      weight: weightText(s.weightKg, units),
-      originalWeight: s.weightKg,
-      originalDisplay: weightText(s.weightKg, units),
-    })),
-  );
+  const [sets, setSets] = useState(() => {
+    const draft = startWithSets && typeof setCount === "string" && typeof reps === "string"
+      ? createSetDraft(
+        Number(setCount),
+        Number(reps),
+        weightKg === undefined ? undefined : typeof weightKg === "string" && weightKg.trim() ? Number(weightKg) : NaN,
+      )
+      : undefined;
+    const previous = last?.sets.length ? last.sets : [{ reps: 10, weightKg: 0 }];
+    const initial = draft
+      ? Array.from({ length: draft.count }, () => ({ reps: draft.reps, weightKg: draft.weightKg }))
+      : startWithSets ? previous.slice(-1) : previous;
+    return initial.map((set) => {
+      const weight = set.weightKg === undefined ? "" : weightText(set.weightKg, units);
+      return {
+        id: nextId.current++,
+        reps: String(set.reps),
+        weight,
+        originalWeight: set.weightKg ?? 0,
+        originalDisplay: weight,
+      };
+    });
+  });
   const [note, setNote] = useState(original?.note ?? "");
   // The day this log counts for; never later than today.
   const [day, setDay] = useState(() => new Date(original?.timestamp ?? Date.now()));
@@ -317,7 +337,7 @@ export default function LogSheet() {
                   secondary
                   icon="add"
                   title="Add set"
-                  disabled={sets.length >= 100}
+                  disabled={sets.length >= maxTrainingSets}
                   onPress={() => setSets((rows) => [...rows, { ...rows[rows.length - 1]!, id: nextId.current++ }])}
                 />
               </Animated.View>

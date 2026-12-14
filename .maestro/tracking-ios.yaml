@@ -67,7 +67,7 @@ name: M3 iOS tracking with steppers
 - stopApp
 - launchApp
 - extendedWaitUntil:
-    visible: About recovery
+    visible: Find or log an exercise
     timeout: 30000
 - tapOn: "History.*"
 - scrollUntilVisible:
